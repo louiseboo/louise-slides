@@ -1,0 +1,114 @@
+{
+  "D": {
+    "name": "极简决策",
+    "trait": "干练",
+    "palette": "山岚墨绿",
+    "diagram": "strip",
+    "chart": "diff"
+  },
+  "B": {
+    "name": "商业快报",
+    "trait": "干练",
+    "palette": "勃艮第红",
+    "diagram": "offset",
+    "chart": "matrix"
+  },
+  "K": {
+    "name": "瑞士网格",
+    "trait": "理性",
+    "palette": "石墨电蓝",
+    "diagram": "strip",
+    "chart": "column"
+  },
+  "T": {
+    "name": "技术图解",
+    "trait": "理性",
+    "palette": "海盐蓝",
+    "diagram": "road",
+    "chart": "dumbbell"
+  },
+  "C": {
+    "name": "财经年鉴",
+    "trait": "沉稳",
+    "palette": "松绿薄荷",
+    "diagram": "strip",
+    "chart": "matrix"
+  },
+  "R": {
+    "name": "经典公报",
+    "trait": "沉稳",
+    "palette": "樱桃苔青",
+    "diagram": "folio",
+    "chart": "native"
+  },
+  "A": {
+    "name": "蓝墨图谱",
+    "trait": "好奇",
+    "palette": "莓粉靛蓝",
+    "diagram": "folio",
+    "chart": "native"
+  },
+  "M": {
+    "name": "试味手账",
+    "trait": "好奇",
+    "palette": "苔绿浅藤",
+    "diagram": "offset",
+    "chart": "native"
+  },
+  "L": {
+    "name": "时装画册",
+    "trait": "优雅",
+    "palette": "鸢尾紫",
+    "diagram": "offset",
+    "chart": "slope"
+  },
+  "N": {
+    "name": "展览图录",
+    "trait": "优雅",
+    "palette": "墨灰米白",
+    "diagram": "folio",
+    "chart": "native"
+  },
+  "J": {
+    "name": "早餐特集",
+    "trait": "温暖",
+    "palette": "朱红墨黑",
+    "diagram": "folio",
+    "chart": "native"
+  },
+  "G": {
+    "name": "烘焙纪实",
+    "trait": "温暖",
+    "palette": "深海陶粉",
+    "diagram": "strip",
+    "chart": "native"
+  },
+  "F": {
+    "name": "粉纸剪报",
+    "trait": "有趣",
+    "palette": "松墨樱粉",
+    "diagram": "offset",
+    "chart": "native"
+  },
+  "H": {
+    "name": "漫画分镜",
+    "trait": "有趣",
+    "palette": "墨黑朱红暖黄",
+    "diagram": "road",
+    "chart": "column"
+  },
+  "X": {
+    "name": "巨字海报",
+    "trait": "大胆",
+    "palette": "黑莓青柠",
+    "diagram": "offset",
+    "chart": "native"
+  },
+  "V": {
+    "name": "先锋视觉",
+    "trait": "大胆",
+    "palette": "油墨玫粉",
+    "diagram": "road",
+    "chart": "horizontal"
+  }
+}
