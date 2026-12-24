@@ -1,6 +1,6 @@
 # Louise Slides
 
-A presentation skill for mixed Chinese and English reports. Pick a design in the official gallery, then save a single editable HTML file.
+A presentation skill for mixed Chinese and English reports. Pick a design in the official gallery, then turn a Markdown outline or structured report into a single offline HTML file.
 
 [Download the English sample](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html) · [中文](README.md) · [Install](#try-it) · [Type specimens](docs/typography.png)
 
@@ -13,6 +13,17 @@ I work in food R&D. An early version of one of my slides had a gorgeous black-an
 I had used [Zara Zhang’s Frontend Slides](https://github.com/zarazhangrui/frontend-slides) for a long time. I wanted to keep the experience of choosing a layout by looking at it. For my own reports I also needed Chinese characters, English product names and percentages to sit comfortably on the same line. Then I tried putting a weekly progress table into two of my favorite designs. Both fell apart.
 
 Now the gallery lets you compare the same eight slides across sixteen styles. Start with whichever page usually gives you trouble.
+
+## One proposal, three ways to read it
+
+The same three changes to a pickup service, in the same colors. Click a slide to see the type at full size.
+
+| D · Executive Brief | M · Tasting Journal | F · Paper Collage |
+|---|---|---|
+| [![Aligned decision criteria](docs/report-D.jpg)](docs/report-D.jpg) | [![Two trials and one safeguard](docs/report-M.jpg)](docs/report-M.jpg) | [![One proposal per clipping](docs/report-F.jpg)](docs/report-F.jpg) |
+| Compare the criteria in one column | See which two changes to test | Discuss one proposal at a time |
+
+[Open the Chinese sample report](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html) · [Markdown outline](examples/report.md) · [Structured input](examples/report.json) · [All 13 content types](references/reports.md)
 
 ## Eight personalities
 
@@ -194,7 +205,7 @@ cd louise-slides
 python3 install.py --agent codex
 ```
 
-Use `--agent claude` for Claude Code, `--agent agents` for the shared skills directory or `--dir /path/to/skills` for another skills host. The installer opens an offline gallery unless you pass `--no-open`. File-copy installers can skip this step. Reload your agent's skills and ask it to use Louise Slides with your material.
+Use `--agent antigravity` for Antigravity installations under `~/.gemini/config/skills`, `--agent claude` for Claude Code, `--agent agents` for the shared skills directory or `--dir /path/to/skills` for another skills host. The installer opens an offline gallery unless you pass `--no-open`. File-copy installers can skip this step. Reload your agent's skills and ask it to use Louise Slides with your material.
 
 > Use Louise Slides for my weekly update. Open the installed preview.html first. I will send my template letter and palette before we build the report.
 
@@ -204,6 +215,9 @@ Use `--agent claude` for Claude Code, `--agent agents` for the shared skills dir
 
 ```sh
 python3 scripts/render.py --open-preview
+python3 scripts/render.py examples/report.md --style M --plan
+python3 scripts/render.py examples/report.md --style M --palette 苔绿浅藤 -o review.html
+python3 scripts/render.py examples/report.json --style F --palette 松墨樱粉 --presentation -o show.html
 python3 scripts/render.py examples/weekly.json --choose -o weekly.html
 python3 scripts/render.py examples/product.json --style F --palette 深海金橘 -o deck.html
 ```
@@ -212,7 +226,9 @@ python3 scripts/render.py examples/product.json --style F --palette 深海金橘
 
 ![Three palette previews on the same slide](docs/choose.png)
 
-The editor menus are in Chinese. Slide labels can be Chinese or English. Product reviews compare three percentage metrics across two groups. Project reports take 1–5 work items and three next steps. The included examples use simulated data. Supplied photos are embedded in full, including metadata. Review the result on the presenting device, especially when using rare characters. The 35 embedded font subsets give each template its own Chinese and Latin heading families. Click 中英字体 to see the full type comparison. See [input formats](references/input.md) and [tests](tests/README.md).
+Use a short Markdown outline for direct conversion. For a long document, have the agent prepare [sections](references/reports.md) first. The renderer separates costs, durations, dated plans, trends, dependencies, experiments and observations. Missing inputs produce a simpler layout and a review message. Text changes belong in the source. The reader includes the supporting material and search filters. Print and both exports can retain notes, links and original image metadata. Inspect them before sharing.
+
+The original gallery menus are in Chinese. Slide labels can be Chinese or English. Standard product reviews compare three percentage metrics across two groups. Project reports take 1–5 work items and three next steps. The included examples use simulated data. Supplied photos are embedded in full, including metadata. Review the result on the presenting device, especially when using rare characters. The 35 embedded font subsets give each template its own Chinese and Latin heading families. Click 中英字体 to see the full type comparison. See [input formats](references/input.md) and [tests](tests/README.md).
 
 Code under [MIT](LICENSE). Fonts under SIL OFL 1.1. [Credits and notices](NOTICES.md).
 

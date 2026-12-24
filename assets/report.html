@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="@@lang@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Louise Slides</title>
+<style id="fonts">@@fonts@@</style>
+<style>@@css@@</style>
+</head>
+<body>
+<header id="controls">
+ <b>Louise Slides</b>
+ <label class="select"><select id="style" aria-label="Style"></select></label>
+ <label class="select"><i id="swatch"></i><select id="pal" aria-label="Palette"></select></label>
+ <label class="pin"><input type="checkbox" id="lock"><span></span></label>
+ <div class="actions"><button id="read"></button><button id="print"></button><button id="save"></button><button id="export"></button><button id="present"></button></div>
+</header>
+<main>
+ <div id="stage" role="region" tabindex="-1" aria-label="Slides"></div>
+ <nav aria-label="Pages"><button class="arr" id="prev" aria-label="Previous">←</button><span id="position"></span><select id="jump" aria-label="Page"></select><button class="arr" id="next" aria-label="Next">→</button><button id="readOnly"></button><button id="full"></button></nav>
+</main>
+<section id="printExtra"></section>
+<dialog id="reader" aria-labelledby="readtitle">
+ <div class="tools"><h2 id="readtitle"></h2><button id="close"></button></div>
+ <div class="filter"><input type="search" id="search" autocomplete="off" aria-label="Search">
+ <select id="group" aria-label="Filter"></select><button id="reset"></button><span id="results" aria-live="polite"></span></div>
+ <div id="signals"></div>
+</dialog>
+<div id="announce" class="sr" aria-live="polite"></div>
+<noscript>请启用 JavaScript 打开汇报。This report needs JavaScript.</noscript>
+<script id="licenses" type="text/plain">@@license@@</script>
+<script id="payload" type="application/json">@@data@@</script>
+<script>
+@@engine@@
+@@js@@
+</script></body></html>

@@ -4,7 +4,7 @@ Run from the repository root with Python 3.9 or newer. These tests exercise the 
 
 ```sh
 python3 -m unittest discover -s tests
-python3 scripts/render.py -o gallery.html
+python3 scripts/render.py --preview -o gallery.html
 ```
 
 To compare the 128 product-demo pages with the reviewed baselines, install Playwright as a development dependency and use desktop Chrome.
@@ -21,7 +21,7 @@ For a deliberate layout change, inspect cover, diagram, photo, data, decision, r
 ## Manual integration check
 
 1. Run `python3 install.py --dir ./dist/skills` on a desktop. The gallery opens. Choose 粉纸剪报 and confirm three color previews appear. Select 深海金橘 and check the photo keeps its original color.
-2. Run `python3 scripts/render.py examples/weekly.json --choose -o weekly.html`. Check that the progress table appears in two styles. Choose 极简决策, then 石墨电蓝. Confirm and reopen the file. There should be three pages with 60% approved.
+2. Run `python3 scripts/render.py examples/weekly.json --choose -o weekly.html`. Verify that the official product gallery appears, without weekly content. Choose 极简决策, then 石墨电蓝. Confirm and reopen the file. There should be three pages with 60% approved.
 3. Save an editable copy and export a presentation. Reopen both without a server. Check navigation, selected colors and inline photos. Use simulated inputs only in regression fixtures.
 
 
@@ -35,3 +35,16 @@ CHROME=1 node tests/layout.cjs mixed.html --audit
 ```
 
 The audit checks all eight pages under 16 styles and verifies the font roles, numeric font assignment, bounds, missing translations and approval-rate calculation against the demonstration data. Keep the same five project statuses when adapting these fixtures.
+
+## Report checks
+
+```sh
+python3 scripts/render.py examples/report.md --style M --plan
+python3 scripts/render.py examples/report.json --style D -o example.html
+CHROME=1 node tests/report.cjs example.html
+CHROME=1 node tests/exports.cjs example.html gallery.html
+```
+
+The first browser check exercises every slide in 16 designs at nine window sizes, including phone portrait and landscape. It checks font sizes, visible text bounds, navigation, the palette engine, an empty search and reset. Use `SINGLE=M` during development. The second check saves and reopens an editable report and a single-design show, tests the reader and print media, and optionally exports three gallery templates. Use an example that contains no private data. Test custom material offline before sharing.
+
+Compare `python3 scripts/layouts.py tests/complete.json` with `python3 scripts/layouts.py tests/incomplete.json`. Dates, explicit dependencies, complete trend data and comparable costs enable visual layouts. Missing inputs fall back to durations or text. Keep tests for both paths whenever adding a layout. Automated geometry checks complement visual inspection, especially for SVG labels, photographs, fonts and PDF pagination.

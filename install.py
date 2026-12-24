@@ -15,6 +15,7 @@ targets = {
     'codex': Path(os.environ.get('CODEX_HOME',Path.home()/'.codex'))/'skills',
     'claude': Path.home()/'.claude/skills',
     'agents': Path.home()/'.agents/skills',
+    'antigravity': Path.home()/'.gemini/config/skills',
 }
 parser.add_argument('--agent', choices=targets, default='codex')
 parser.add_argument('--dir', type=Path, help='Custom parent skills directory')

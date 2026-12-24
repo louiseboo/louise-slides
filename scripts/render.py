@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an offline Louise Slides editor. Requires Python 3.9+."""
+"""Build an offline Louise Slides report or editor. Requires Python 3.9+."""
 import argparse
 import base64
 import html
@@ -85,16 +85,26 @@ def rows(obj, key, limits, count=3):
                 percent(v)
 
 
-def prepare(source, style=None, palette=None):
-    raw = load(source)
+def prepare(source, style=None, palette=None, lang_override=None):
+    if source.suffix.lower() in ('.md', '.markdown'):
+        from markdown_input import parse
+        raw = parse(read(source), lang_override or 'zh-CN')
+    else:
+        raw = load(source)
     check(isinstance(raw, dict), '需要 JSON 对象')
     lang = raw.get('lang', 'zh-CN')
     check(lang in ('zh-CN','en'), 'lang must be zh-CN or en')
+    if 'sections' in raw:
+        from report import prepare as prepare_report
+        check('weekly' not in raw and 'process' not in raw, 'Do not mix sections with a legacy product or weekly input')
+        return choose_design(prepare_report(raw, source.resolve().parent, photo), style, palette)
     product = 'title' in raw
     week = 'weekly' in raw
     check(product or week, '需要产品内容或 weekly')
     d = {'lang': lang, 'brand': raw.get('brand', 'Louise Slides'), 'sample': raw.get('sample', False),
          'pages': (PRODUCT.copy() if product else []) + (WEEK if week else [])}
+    if 'brand' not in raw and not d['sample']:
+        d['hideBrand'] = True
     label(d['brand'], 16, 'brand')
     check(isinstance(d['sample'], bool), 'sample 应为布尔值')
     folder = source.resolve().parent
@@ -150,6 +160,10 @@ def prepare(source, style=None, palette=None):
         d['weekly'] = data
         if not product:
             d.update(title=w['title'], name=w['owner'])
+    return choose_design(d, style, palette)
+
+
+def choose_design(d, style, palette):
     if style:
         code = next((k for k, v in STYLES.items() if style in (k, v['name'])), None)
         check(code, '未知模板，请运行 --list')
@@ -161,6 +175,9 @@ def prepare(source, style=None, palette=None):
 
 
 def assemble(data):
+    if data.get('kind') == 'report':
+        from report import assemble as build_report
+        return build_report(data, A, STYLES, PALETTES, uri, script_data)
     css = read(A/'styles.css')
     catalog = load(A/'styles.json')
     for code, t in load(A/'type.json').items():
@@ -230,6 +247,8 @@ def main():
     p.add_argument('--open-preview', action='store_true', help='Open the installed official gallery')
     p.add_argument('--choose', action='store_true', help='Open an interactive picker on loopback')
     p.add_argument('--no-open', action='store_true')
+    p.add_argument('--plan', action='store_true', help='Inspect page layouts and row IDs for Markdown or sections JSON, without writing HTML')
+    p.add_argument('--presentation', action='store_true', help='Only include the selected design in a Markdown or sections report')
     p.add_argument('--preview', action='store_true', help='Show a three-color preview on first selection')
     p.add_argument('--list', action='store_true')
     p.add_argument('--force', action='store_true', help='Replace an existing HTML output')
@@ -243,12 +262,27 @@ def main():
         for entry in PALETTES:
             print(entry['name'], *entry['c'])
         return
+    if args.plan:
+        from layouts import plan
+        check(args.source and not args.choose and not args.preview and not args.presentation, '--plan needs a report source alone')
+        d = prepare(args.source, args.style, args.palette, args.lang)
+        check(d.get('kind') == 'report', '--plan accepts Markdown and sections JSON')
+        print(json.dumps(plan({'style': d.get('startStyle', 'D'), 'sections': d['sections']}), ensure_ascii=False, indent=2))
+        return
     out = args.output.resolve()
-    check(out.suffix.lower() == '.html' and out != (A/'shell.html').resolve(), '请选择新的 HTML 文件')
+    check(out.suffix.lower() == '.html' and out not in ((A/'shell.html').resolve(), (A/'report.html').resolve()), '请选择新的 HTML 文件')
     if out == (ROOT/'preview.html').resolve():
         check(not args.source and args.preview and not any((args.style,args.palette,args.lang,args.choose,args.trait,args.chart,args.diagram)), 'preview.html is reserved for the official gallery')
     check(args.force or not out.exists(), '文件已存在，请换个文件名或使用 --force')
-    d = prepare(args.source or DEMO, args.style, args.palette)
+    d = prepare(args.source or DEMO, args.style, args.palette, args.lang)
+    if d.get('kind') == 'report':
+        check(not (args.preview or args.chart or args.diagram or args.trait),
+              'Use --open-preview for the gallery. Report layouts follow the supplied evidence.')
+        if args.presentation:
+            check(bool(args.style or args.choose), '--presentation requires --style or --choose')
+            d['presentation'] = True
+    else:
+        check(not args.presentation, 'Use the editor export for legacy product and weekly presentations')
     if args.lang:
         d['lang'] = args.lang
     for k in ('chart','diagram'):
@@ -266,9 +300,16 @@ def main():
             d.update(design=choice, startStyle=choice['ref'])
             print('已选择', STYLES[choice['ref']]['name'], choice['pal']['name'], flush=True)
         else:
+            check(not args.presentation, 'Selection timed out. No presentation was written.')
             print('等待结束，保留可手动选择的离线版本。')
+    if d.get('kind') == 'report':
+        from layouts import plan
+        route = plan({'style': d.get('startStyle', 'D'), 'sections': d['sections']})
+        for section, reason in route['checks']:
+            print(f'Layout review [{section}] {reason}', file=sys.stderr)
+    page = assemble(d)
     with out.open('w' if args.force else 'x', encoding='utf-8') as f:
-        f.write(assemble(d))
+        f.write(page)
     print(out)
 
 

@@ -28,6 +28,7 @@ const styles=[
  ['A','蓝墨图谱','专业 有品位','研发报告、感官测试','Folio Serif 与 Folio Sans','竖排书名、蓝墨水彩、页边书口与图注贯穿整册。标题行用宋体，表格和小字由黑体承接。']
 ];
 const swatches=JSON.parse($('#palettes').textContent);
+/* PALETTE_START */
 const paletteTokens=(()=>{
   const papers=new Map([
     ['#172b67#a91853',['#f8c9d7','#fffdf9']],
@@ -94,6 +95,7 @@ const paletteTokens=(()=>{
   };
 })();
 
+/* PALETTE_END */
 const tok=/Top\s*2\s*Box|[A-Za-z]\s*组|[A-Za-z]{1,5}\s?\d+(?:[.,]\d+)?(?:\s?(?:克|秒|分钟|%))|(?:[A-Za-z][A-Za-z0-9]*(?:(?:[.&/’'\-])[A-Za-z0-9]+)*)(?:[ \u00a0]?[+−-]?\d+(?:[.,]\d+)*(?:%|％)?)?|(?:[￥¥$]?[-+−]?\d+(?:[.,]\d+)*(?:[–~\-]\d+(?:\.\d+)?)?)(?:[ \u00a0]?(?:个百分[点]|分钟|小时|家写字楼店|家社区店|家门店|千克|公斤|毫升|万元|元|人|份|分|秒|日|周|月|年|克|杯|家|个|%|％|℃|°C|[kK]?[gmL]{1,2}|SKU|pp|[A-Za-z]+))?|模拟案例|复烤|盲评|静置|装袋|试行两周|酥脆度|好评率|交付时间|百分点/g;
 const chinese=c=>/[\u3400-\u9fff]/.test(c||'');
 function typeRun(value){
@@ -127,7 +129,7 @@ const block=(t,cl='',size=130)=>'<div class="flow '+cl+'" data-h="'+size+'">'+se
 const art=(name,cl='',alt='')=>'<img draggable="false" class="'+cl+(name==='morning'?' fabricPic':'')+'" alt="'+esc(alt)+'" src="'+assets[name]+'">';
 const originalDrawing=wordmark('currentColor','brandDrawing');
 const adaptiveMark=(light=false)=>'<b class="adaptive'+(light?' reversed':'')+'" role="img" aria-label="'+esc(d.brand)+'">'+originalDrawing+'</b>';
-const logo=(light=false)=>'<div class="brand">'+adaptiveMark(light)+art(light?'white':'black','original-logo',d.brand)+'</div>';
+const logo=(light=false)=>d.hideBrand?'<div class="brand" aria-hidden="true"></div>':'<div class="brand">'+adaptiveMark(light)+art(light?'white':'black','original-logo',d.brand)+'</div>';
 
 const mark=(i,cl)=>'<div class="scrap '+cl+'"><div style="transform:translate('+(-50*(i%2))+'%,'+(i>1?-50:0)+'%)">'+art('pieces')+'</div></div>';
 const info=k=>styles.find(r=>r[0]===k),num=n=>String(n).padStart(2,'0');
@@ -485,12 +487,38 @@ function themeFilters(t,p){
 }
 
 
+// Narrow screens retain the canvas and a readable text view of the current slide.
+function readingPage(id){
+ let heading='',groups=[],foot='';
+ if(id===0){heading=d.title;groups=[[d.sub,d.team,d.name]]}
+ if(id===1){heading=d.sceneTitle;groups=d.obs}
+ if(id===2){heading=d.dataTitle;groups=d.stats.map(([key,a,b])=>[key,d.labels[0]+' '+a+'%',d.labels[1]+' '+b+'%']);foot=d.study}
+ if(id===3){heading=d.decision;groups=d.steps}
+ if(id===4){heading=d.processTitle;groups=d.process}
+ if(id===5){
+  const w=weekData();heading=w.title;
+  groups=[[weekly.period,weekly.date,weekly.summary],[w.hits+' / '+w.total+' · '+w.pct+'%',w.delta,tr('目标 ','Target ')+weekly.target+'%'],[tr('需要支持','Support needed'),weekly.ask]];
+ }
+ if(id===6){heading=weekly.detailTitle;groups=weekly.projects.map(([project,phase,detail,status,owner,date])=>[project,phase+' · '+status,detail,owner+' · '+date]);foot=weekly.boundary}
+ if(id===7){heading=weekly.planTitle;groups=weekly.plans.map(([date,act,detail,owner])=>[act,date+' · '+owner,detail]);foot=weekly.decision}
+ const tag=demo();
+ return '<article class="readingPage"><div class="readPageNo">'+esc(tabs[id])+'　'+num(plan.indexOf(id)+1)+' / '+num(plan.length)+(tag?'　'+esc(tag):'')+'</div><h2>'+esc(heading)+'</h2>'+
+ groups.map(([first,...rest])=>'<div class="readItem"><strong>'+esc(first)+'</strong>'+rest.filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>').join('')+
+ (foot?'<p class="readSummary">'+esc(foot)+'</p>':'')+'</article>'
+}
+function mobileReading(){
+ const area=$('#mobileReading');
+ if(!area)return;
+ area.innerHTML=readingPage(page);
+ area.hidden=false;
+}
+
 function render(){
  syncReportUI();pageTools();
  paint(ui.pal);$('#big').innerHTML=current();
  $('#switcher').innerHTML=plan.map((i,ord)=>'<button data-page="'+i+'" aria-pressed="'+(i===page)+'">'+tabs[i]+'</button>').join('');
  $('#thumbs').innerHTML=plan.map((i,ord)=>'<button data-page="'+i+'" aria-pressed="'+(i===page)+'"><span class="frame">'+current(i)+'</span><small>'+num(ord+1)+'　'+tabs[i]+'</small></button>').join('');
- syncMeta();
+ syncMeta();mobileReading();
  $('.credits').textContent=page>=5?((weekly.sample?'模拟案例。':'')+'项目通过率按「已通过」、Passed 或 Approved 的项数占全部项目的比例计算。'):(page===1&&!d.photo?'场景为设计示意图。':page===0&&!d.hero?'封面为设计示意图。':'')+(d.sample?'数据为模拟案例。':'');
  all('#big .evidence').forEach(e=>{e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label','查看原图')});
  watch.disconnect();all('main .frame').forEach(e=>watch.observe(e));measure()
@@ -618,8 +646,8 @@ function instructions(){
  const drawingName=drawingChoices.find(a=>a[0]===(ui.drawing==='default'?defaultsArt[derived[k]||k]:ui.drawing))?.[1]||'模板原版';
  const t=catalog[k].type;
  return '请用 Louise Slides 生成'+(en?'英文':'中文')+' HTML 汇报。中文标题用 '+ (t.source||t.zh) +'，英文标题用 '+t.en+'，英文正文用 '+t.body+'，数字用 '+t.numbers+'。采用「'+templateLabel(k)+'」，主标签为「'+groupName(k)+'」。'+info(k)[5]+'\n'+(ui.lockup==='official'?'使用标准字标。':'使用项目字标，'+markNotes[k]+'，根据版面微调尺寸。')+'\n'+modeNames[ui.pal.mode]+'「'+ui.pal.name+'」 '+ui.pal.c.join(' / ')+'。统一纸张、线条、图表和装饰元素的颜色。'+
- '\n共 '+plan.length+' 页，依次为'+plan.map(i=>tabs[i]).join('、')+'。图表采用'+(chartChoices.find(c=>c[0]===ui.chart)?.[1]||'原版')+'，图解采用'+drawingName+'，插画采用'+ui.icons.map(i=>sketchNames[i]).join('、')+'。'+
- '\n复盘突出结果和差距，进度列明卡点和负责人，安排写清动作与日期。校对中文、英文和数字。保留食物的自然色泽和现场照片的完整构图。'
+ '\n图形偏好为'+(chartChoices.find(c=>c[0]===ui.chart)?.[1]||'原版')+'，图解偏好为'+drawingName+'。仅在资料支持时采用。'+
+ '\n用 Louise Slides 自带 scripts/render.py 生成。按原稿选择页面和页数，保留原始单位、时间、证据和缺失项。封面只写报告信息。真实照片不裁切，食物保留自然色泽。不要把示例内容、模板名、色号或操作记录写到报告里。'
 }
 
 function download(file,txt,type){
@@ -651,7 +679,7 @@ $('#infile').onchange=async e=>{
 };
 function save(){
  const clone=document.documentElement.cloneNode(true);clone.querySelector('#confirmChoice').hidden=true;clone.querySelector('#edit').hidden=false;
- for(const q of ['#groups','#tiles','#hTabs','#paletteTools','#extras','#big','#thumbs','#modal','#pagesPrint','#persona','#swatches','#palnav','#custom','#notice','#switcher','#chosenPal'])clone.querySelector(q).innerHTML='';
+ for(const q of ['#groups','#tiles','#hTabs','#paletteTools','#extras','#big','#mobileReading','#thumbs','#modal','#pagesPrint','#persona','#swatches','#palnav','#custom','#notice','#switcher','#chosenPal'])clone.querySelector(q).innerHTML='';
  clone.querySelector('#brandType').innerHTML='';clone.querySelector('#photo img').src=$('#brand img').src;
  clone.querySelector('#data').textContent=JSON.stringify({...d,picker:false,design:ui,weekly}).replaceAll('<','\\u003c');
  clone.querySelector('#inks')?.remove();clone.querySelector('body').className='';
@@ -948,15 +976,22 @@ document.fonts.ready.then(resize);
 
 function readOnlyViewer(){
  const frames=[...document.querySelectorAll('.viewOnly .frame')];let at=0;
+ document.body.classList.add('readable');
+ const pages=[...document.querySelectorAll('#mobileShow .readingPage')];
+ const prev=document.getElementById('readPrev'),nextPage=document.getElementById('readNext');
+ prev.onclick=()=>pos(at-1);nextPage.onclick=()=>pos(at+1);
  function pos(next){
  at=Math.min(Math.max(0,next),frames.length-1);
+ pages.forEach((el,i)=>el.hidden=i!==at);
+ prev.disabled=at===0;nextPage.disabled=at===pages.length-1;
+ if(matchMedia('(max-width:900px),(max-height:540px)').matches)window.scrollTo(0,0);
  frames.forEach((el,i)=>{el.classList.toggle('isActive',i===at);el.setAttribute('aria-hidden',String(i!==at))});
  }
  const scale=()=>frames.forEach(f=>{f.style.setProperty('--zoom',String(f.getBoundingClientRect().width/1440))});
  addEventListener('resize',scale);addEventListener('afterprint',scale);
  addEventListener('beforeprint',()=>frames.forEach(f=>f.style.setProperty('--zoom','1')));
  document.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.altKey||e.ctrlKey||e.metaKey||(e.key===' '&&e.target.closest('button')))return;
  if(['ArrowRight','PageDown',' '].includes(e.key)){pos(at+1);e.preventDefault()}
  if(['ArrowLeft','PageUp'].includes(e.key)){pos(at-1);e.preventDefault()}
  if(e.key==='Home')pos(0);
@@ -965,7 +1000,7 @@ function readOnlyViewer(){
  });
  let startX=0;
  document.addEventListener('pointerdown',e=>startX=e.clientX);
- document.addEventListener('pointerup',e=>{if(e.button!==0||window.getSelection().toString())return;const n=e.clientX-startX;pos(at+(Math.abs(n)>45?(n<0?1:-1):(e.clientX<innerWidth*.36?-1:1)))});
+ document.addEventListener('pointerup',e=>{if(e.button!==0||e.target.closest('#mobileShow')||window.getSelection().toString())return;const n=e.clientX-startX;pos(at+(Math.abs(n)>45?(n<0?1:-1):(e.clientX<innerWidth*.36?-1:1)))});
  pos(0);scale();document.fonts.ready.then(scale)
 }
 async function exportShow(){
@@ -984,9 +1019,10 @@ async function exportShow(){
  const style='<style>'+compact+
  '@media screen{body{margin:0;display:grid;place-items:center;background:#111214;overflow:hidden;min-height:100dvh;touch-action:pan-y}.viewOnly#pagesPrint{display:block;position:relative;width:min(100vw,177.77778dvh);aspect-ratio:16/9;isolation:isolate}.viewOnly .frame{position:absolute;inset:0;visibility:hidden;pointer-events:none}.viewOnly .frame.isActive{visibility:visible;pointer-events:auto}}@media print{#pagesPrint .slide{transform:none!important}#inks{display:block!important;position:absolute;top:0;width:0;height:0}}'+
  '</style>';
- const name=d.title+'_'+(en?ui.ref:templateLabel(ui.ref));
+ const name=d.title;
+ const reader='<div id="mobileShow"><div class="readNav"><button id="readPrev">'+tr('上一页','Previous')+'</button><button id="readNext">'+tr('下一页','Next')+'</button></div>'+plan.map(readingPage).join('')+'</div>';
  const lit=['fontLicense','typeLicense'].map(id=>$('#'+id)?.outerHTML||'').join('');
- const txt='<!doctype html><html lang="'+(en?'en':'zh-CN')+'" style=" '+esc(document.documentElement.style.cssText)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(name)+'</title>'+style+'</head><body>'+$ ('#inks').outerHTML+'<div id="pagesPrint" class="viewOnly">'+list.join('')+'</div>'+lit+'<scr'+'ipt>('+readOnlyViewer.toString()+')();</scr'+'ipt></body></html>';
+ const txt='<!doctype html><html lang="'+(en?'en':'zh-CN')+'" style=" '+esc(document.documentElement.style.cssText)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(name)+'</title>'+style+'</head><body>'+$ ('#inks').outerHTML+'<div id="pagesPrint" class="viewOnly">'+list.join('')+'</div>'+reader+lit+'<scr'+'ipt>('+readOnlyViewer.toString()+')();</scr'+'ipt></body></html>';
  download(name.replace(/[\\/:*?"<>|]/g,'')+'_放映.html',txt,'text/html;charset=utf-8');
  setNote('已导出全部 '+plan.length+' 页。点击或按方向键翻页，按 F 全屏。')
  }catch{setNote('放映文件未生成，请重新打开再试。')}

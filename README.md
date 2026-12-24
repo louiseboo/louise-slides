@@ -1,6 +1,6 @@
 # Louise Slides
 
-给 Codex、Claude Code 等 Agent 用的中英文汇报模板。选好风格和配色，得到一份可以改内容、可以离线放映的 HTML。
+给 Codex、Claude Code、Antigravity 等 Agent 用的中英文汇报模板。选好风格和配色，把 Markdown、项目进度或调研材料排成一份可以离线放映的 HTML。
 
 **[下载中文版试一试](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html)**　·　[English demo](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html)　·　[安装](#安装)　·　[English guide](README.en.md)
 
@@ -21,6 +21,19 @@
 所以这次我把同一份材料从头排到尾，连项目进度和下周安排也放进了模板库。你可以先翻到自己最难排的那一页，看看喜欢哪种。
 
 [![16 套模板，使用相同的黄油可颂模拟案例](docs/gallery.png)](docs/gallery.png)
+
+## 换了内容，内页怎么排？
+
+同一份「预约取货」提案，同一组松墨樱粉。把颜色固定住，就能看出版式的差别。
+
+| D　极简决策 | M　试味手账 | F　粉纸剪报 |
+|---|---|---|
+| [![三项选择对齐判断条件](docs/report-D.jpg)](docs/report-D.jpg) | [![按试做和保留分组](docs/report-M.jpg)](docs/report-M.jpg) | [![三张纸条分别讲清行动和条件](docs/report-F.jpg)](docs/report-F.jpg) |
+| 先比三项判断条件 | 先看哪两项要试，哪一项保留 | 一项一栏，逐个讨论 |
+
+写着「不超过 6,000 元」，图上只标上限。写着「试两周」，就画时长。等你补上起止日期，再排进日历。把原文和出处放进「阅读」，会上讲短版，散会后也能找到具体依据。
+
+[下载这份模拟报告，自己换风格](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html)　·　[看 Markdown 原稿](examples/report.md)　·　[看完整输入](examples/report.json)　·　[13 种内容怎么排](references/reports.md)
 
 ## 八种性格
 
@@ -246,6 +259,7 @@ python3 install.py --agent codex
 |---|---|
 | Codex | `python3 install.py --agent codex` |
 | Claude Code | `python3 install.py --agent claude` |
+| Antigravity（使用 `~/.gemini/config/skills` 的安装） | `python3 install.py --agent antigravity` |
 | 共享技能目录 | `python3 install.py --agent agents` |
 | 其他支持 SKILL.md 的工具 | `python3 install.py --dir /path/to/skills` |
 
@@ -259,6 +273,8 @@ python3 install.py --agent codex
 
 > 用「烘焙纪实」做产品汇报。门店照片保留完整画面，不要给食品加滤镜。数据页放两组的原始分数。
 
+> 用「试味手账」和苔绿浅藤做竞品汇报。先说本周要讨论的提议，再放证据、试点门槛和费用。链接和原始记录放进阅读页。
+
 > 用「技术图解」和海盐蓝做英文版。正文沿用我给的英文，保留 API、P95 和 ms 的写法。
 
 给了风格和配色就能直接生成。还没选好时，Agent 会打开安装目录的 `preview.html`。也可以双击同一份文件，点「复制给 AI」把选择发给 Agent。
@@ -267,6 +283,9 @@ python3 install.py --agent codex
 
 ```sh
 python3 scripts/render.py --open-preview
+python3 scripts/render.py examples/report.md --style M --plan
+python3 scripts/render.py examples/report.md --style M --palette 苔绿浅藤 -o review.html
+python3 scripts/render.py examples/report.json --style F --palette 松墨樱粉 --presentation -o show.html
 python3 scripts/render.py examples/weekly.json --choose -o weekly.html
 python3 scripts/render.py examples/product.json --style 粉纸剪报 --palette 深海金橘 -o product.html
 python3 scripts/render.py examples/english.json --style T --palette 海盐蓝 -o english.html
@@ -275,9 +294,13 @@ python3 scripts/render.py --list
 
 [输入格式](references/input.md) · [中文八页](examples/product.json) · [英文八页](examples/english.json) · [技术周报](examples/weekly.json)
 
-`--choose` 在本机 127.0.0.1 打开同一套官方样例，增加确认按钮。确认后写入文件并关闭监听。十分钟内没有确认会生成手动选择版。远程 Agent 可以直接提供官方预览文件。
+`--choose` 在本机 127.0.0.1 打开同一套官方样例，增加确认按钮。确认后写入文件并关闭监听。十分钟内没有确认会生成手动选择版。使用 `--presentation` 时，超时则停止，不擅自选风格。远程 Agent 可以直接提供官方预览文件。
 
 ## 保存和分享
+
+**通用报告**可以固定配色、换风格、查出处、按分组筛选、打印和导出。改文字时更新源文件，再生成一次。手机上按屏幕宽度重排。放映版保留全文阅读功能，筛选不会删除底稿。分享前请核对备注、链接和照片元数据。
+
+**原版产品与周报编辑器**支持直接改内容。手机上保留原画面，下方另有本页正文。
 
 | 我想做的事 | 编辑器里的操作 |
 |---|---|
@@ -292,7 +315,9 @@ python3 scripts/render.py --list
 
 完整样例有封面、图解、现场、数据、决策、复盘、进度、安排。产品汇报可单独生成，未提供现场照片时会略去现场页。周报也可单独生成三页。
 
-数据页比较两组、三项百分比。周报支持 1–5 个项目、3 项安排，状态为「已通过」、Passed 或 Approved 时计入通过率。金额报表、任意页数的自由排版和 PPTX 转换目前没有内置支持。
+原版数据页比较两组、三项百分比。原版周报支持 1–5 个项目、3 项安排，状态为「已通过」、Passed 或 Approved 时计入通过率。
+
+通用报告按内容分页。简短 Markdown 可直接导入，支持标题、段落、列表和简单表格。长篇材料建议让 Agent 先按[通用输入规范](references/reports.md)整理，核对来源，再生成报告。复杂表格、插图、引用和需要保留的注释请明确写入 JSON。直接导入不会替你核实事实或自动载入图片。目前输出为 HTML，可从浏览器打印成 PDF。
 
 ## 参与改进
 

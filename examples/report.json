@@ -1,0 +1,244 @@
+{
+  "title": "预约取货改版",
+  "sub": "高峰期，顾客能按约定的时间拿到订单吗？",
+  "team": "体验设计 · 产品评审",
+  "period": "2026.03",
+  "sample": true,
+  "sections": [
+    {
+      "id": "decision",
+      "intent": "decision",
+      "title": "先试两项改动，保留人工取货窗口",
+      "rows": [
+        {
+          "name": "预约时段",
+          "group": "试做",
+          "action": "下单时显示可选取货时段。",
+          "criterion": "按时取货率达到 90%",
+          "detail": "订单量与门店接单能力同时记录。"
+        },
+        {
+          "name": "状态提醒",
+          "group": "试做",
+          "action": "备货完成后，发一条到店提醒。",
+          "criterion": "每百单催单少于 3 次",
+          "detail": "单独核对未收到提醒的订单。"
+        },
+        {
+          "name": "现场取号",
+          "group": "保留",
+          "action": "没有提前预约的顾客仍可现场取号。",
+          "criterion": "现场等候时间不增加",
+          "detail": "比较同店、同一时段的等候时间。"
+        }
+      ],
+      "label": "本次提议"
+    },
+    {
+      "id": "evidence",
+      "intent": "evidence",
+      "title": "顾客在两个时刻拿不准",
+      "rows": [
+        {
+          "name": "下单时",
+          "fact": "到店时间已经确定，页面只给一个预计等待时长。",
+          "implication": "让顾客直接选取货时段。",
+          "source": "模拟访谈 01",
+          "group": "下单"
+        },
+        {
+          "name": "出发前",
+          "fact": "看到「已接单」后，顾客仍会打电话问有没有备好。",
+          "implication": "让「可以取货」成为独立状态。",
+          "source": "模拟访谈 02",
+          "group": "取货"
+        }
+      ]
+    },
+    {
+      "id": "trend",
+      "intent": "trend",
+      "title": "按时取货率到 85%，距离目标还差 5 个百分点",
+      "rows": [
+        {
+          "period": "2026-02-02",
+          "metric": "按时取货率",
+          "basis": "按约定时间取货的订单占比",
+          "unit": "%",
+          "cadence_days": 7,
+          "value": 76
+        },
+        {
+          "period": "2026-02-09",
+          "metric": "按时取货率",
+          "basis": "按约定时间取货的订单占比",
+          "unit": "%",
+          "cadence_days": 7,
+          "value": 79
+        },
+        {
+          "period": "2026-02-16",
+          "metric": "按时取货率",
+          "basis": "按约定时间取货的订单占比",
+          "unit": "%",
+          "cadence_days": 7,
+          "value": 82
+        },
+        {
+          "period": "2026-02-23",
+          "metric": "按时取货率",
+          "basis": "按约定时间取货的订单占比",
+          "unit": "%",
+          "cadence_days": 7,
+          "value": 85
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "intent": "comparison",
+      "title": "午间比晚间更容易延迟",
+      "rows": [
+        {
+          "name": "午间",
+          "value": 12,
+          "basis": "到店后等候时长",
+          "metric": "P90",
+          "unit": "min",
+          "period": "2026.02"
+        },
+        {
+          "name": "晚间",
+          "value": 8,
+          "basis": "到店后等候时长",
+          "metric": "P90",
+          "unit": "min",
+          "period": "2026.02"
+        }
+      ]
+    },
+    {
+      "id": "experiment",
+      "intent": "experiment",
+      "title": "给出取货时间，能少等几分钟？",
+      "rows": [
+        {
+          "name": "门店对照",
+          "hypothesis": "取货时段提前可选，午间到店的人流会更均匀。",
+          "measure": "比较试验期和对照期同一时段的等候时长 P90。",
+          "target": "低于 10 min"
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "intent": "cost",
+      "title": "两项有报价区间，测试设备只给了上限",
+      "rows": [
+        {
+          "name": "交互设计",
+          "min": 8000,
+          "max": 12000,
+          "currency": "CNY",
+          "basis": "前期含税估价"
+        },
+        {
+          "name": "开发联调",
+          "min": 18000,
+          "max": 24000,
+          "currency": "CNY",
+          "basis": "前期含税估价"
+        },
+        {
+          "name": "测试设备",
+          "min": null,
+          "max": 6000,
+          "currency": "CNY",
+          "basis": "前期含税估价"
+        }
+      ]
+    },
+    {
+      "id": "schedule",
+      "intent": "schedule",
+      "title": "3 月 4 日起，内容和设计可以并行",
+      "rows": [
+        {
+          "name": "内容梳理",
+          "start": "2026-03-02",
+          "end": "2026-03-05"
+        },
+        {
+          "name": "交互设计",
+          "start": "2026-03-04",
+          "end": "2026-03-08"
+        },
+        {
+          "name": "试用体验",
+          "start": "2026-03-09",
+          "end": "2026-03-11"
+        }
+      ]
+    },
+    {
+      "id": "dependency",
+      "intent": "dependency",
+      "title": "接口和客户端都就绪，才进入验收",
+      "rows": [
+        {
+          "id": "schema",
+          "name": "字段定义",
+          "sub": "Schema",
+          "requires": []
+        },
+        {
+          "id": "api",
+          "name": "接口适配",
+          "sub": "API",
+          "requires": [
+            "schema"
+          ]
+        },
+        {
+          "id": "client",
+          "name": "客户端联调",
+          "sub": "Client",
+          "requires": [
+            "schema"
+          ]
+        },
+        {
+          "id": "qa",
+          "name": "发布验收",
+          "sub": "Release",
+          "requires": [
+            "api",
+            "client"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sequence",
+      "intent": "sequence",
+      "title": "顾客从预约到取货，经过三步",
+      "rows": [
+        {
+          "name": "选时间",
+          "order": 1,
+          "text": "下单时选择能够到店的时段。"
+        },
+        {
+          "name": "收提醒",
+          "order": 2,
+          "text": "备货完成后，收到「可以取货」的通知。"
+        },
+        {
+          "name": "核对订单",
+          "order": 3,
+          "text": "出示取货码，核对商品与数量。"
+        }
+      ]
+    }
+  ]
+}

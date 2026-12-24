@@ -4,6 +4,8 @@ __pycache__/
 node_modules/
 *.html
 !assets/shell.html
+!assets/report.html
 *.log
 /.venv/
 /dist/
+.ruff_cache/

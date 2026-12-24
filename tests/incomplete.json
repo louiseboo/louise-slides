@@ -1,0 +1,127 @@
+{
+  "style": "K",
+  "sections": [
+    {
+      "id": "launch",
+      "intent": "schedule",
+      "rows": [
+        {
+          "id": "copy",
+          "name": "内容梳理",
+          "duration": 4,
+          "unit": "day"
+        },
+        {
+          "id": "design",
+          "name": "交互设计",
+          "duration": 5,
+          "unit": "day"
+        },
+        {
+          "id": "qa",
+          "name": "体验验收",
+          "duration": 3,
+          "unit": "day"
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "intent": "dependency",
+      "rows": [
+        {
+          "id": "schema",
+          "name": "字段定义",
+          "sub": "Schema"
+        },
+        {
+          "id": "api",
+          "name": "接口适配",
+          "sub": "API"
+        },
+        {
+          "id": "client",
+          "name": "客户端联调",
+          "sub": "Client"
+        },
+        {
+          "id": "gate",
+          "name": "发布验收",
+          "sub": "Release"
+        }
+      ]
+    },
+    {
+      "id": "lead",
+      "intent": "trend",
+      "rows": [
+        {
+          "id": "m1",
+          "period": "2026-03-02",
+          "metric": "valid-leads",
+          "unit": "条",
+          "basis": "去重后的周有效线索",
+          "value": 108,
+          "cadence_days": 7
+        },
+        {
+          "id": "m2",
+          "period": "2026-03-09",
+          "metric": "valid-leads",
+          "unit": "条",
+          "basis": "去重后的周有效线索",
+          "value": 126,
+          "cadence_days": 7
+        },
+        {
+          "id": "m3",
+          "period": "2026-03-16",
+          "metric": "valid-leads",
+          "unit": "条",
+          "basis": "去重后的周有效线索",
+          "value": null,
+          "cadence_days": 7
+        },
+        {
+          "id": "m4",
+          "period": "2026-03-23",
+          "metric": "valid-leads",
+          "unit": "条",
+          "basis": "去重后的周有效线索",
+          "value": 148,
+          "cadence_days": 7
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "intent": "cost",
+      "rows": [
+        {
+          "id": "p1",
+          "name": "供应商 A",
+          "min": 62000,
+          "max": 78000,
+          "currency": "CNY",
+          "basis": "同规格含税估价"
+        },
+        {
+          "id": "p2",
+          "name": "供应商 B",
+          "min": 6900,
+          "max": 8100,
+          "currency": "USD",
+          "basis": "同规格含税估价"
+        },
+        {
+          "id": "p3",
+          "name": "供应商 C",
+          "min": 51000,
+          "max": 72000,
+          "currency": "CNY",
+          "basis": "同规格含税估价"
+        }
+      ]
+    }
+  ]
+}

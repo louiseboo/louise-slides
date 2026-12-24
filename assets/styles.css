@@ -2057,3 +2057,25 @@ body.solo .live{width:min(100vw,177.77777778dvh);margin:auto;min-width:0}
 .slide[data-style=V] .npPair:lang(zh){transform:skewX(-2deg)}
 .typeCard{font-synthesis:none}
 .typeCard .typeNames{font-size:12px}
+
+/* The slide remains 16:9. The reader below it follows the same page and palette. */
+#mobileReading,#mobileShow{display:none}
+@media screen and (max-width:900px),screen and (max-height:540px){
+ body:not(.onHome):not(.solo) #mobileReading:not([hidden]),#mobileShow{display:block;background:var(--paper,#fff);color:var(--ink,#18211e);text-align:left;overflow-wrap:anywhere;min-width:0}
+ #mobileReading{margin-block:14px;border-top:3px solid currentColor}
+ body.readable{display:block!important;overflow:auto!important;background:var(--paper,#fff)!important;min-width:0!important;height:auto!important}
+ body.readable #pagesPrint.viewOnly{margin:0 auto}
+ #mobileShow{margin:auto;width:min(100%,48rem);padding-bottom:24px}
+ .readingPage{font:400 16px/1.62 var(--hei);padding:20px 18px}
+ .readingPage[hidden]{display:none}
+ .readingPage .readPageNo{font-size:14px;font-weight:600}
+ .readingPage h2{font:700 25px/1.35 var(--hei);margin:10px 0 18px;text-wrap:balance}
+ .readingPage .readItem{border-top:1px solid var(--grid,#ccc);padding:13px 0}
+ .readingPage .readItem strong{font-size:18px;font-weight:650}
+ .readingPage p{margin:4px 0;font:inherit}
+ .readingPage .readSummary{border-top:1px solid currentColor;padding-top:12px}
+ .readNav{display:flex;justify-content:space-between;gap:12px;padding:12px 18px 0}
+ .readNav button{display:block;min-width:90px;min-height:44px;padding:8px 14px;border:1px solid currentColor;border-radius:5px;color:inherit;font:600 16px/1.4 var(--hei);background:none}
+ .readNav button:disabled{opacity:.45}
+}
+@media print{#mobileShow,#mobileReading{display:none!important}}
