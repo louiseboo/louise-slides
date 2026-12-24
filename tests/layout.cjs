@@ -16,7 +16,11 @@ async function main(){
   const report=await page.evaluate(async()=>{
    await document.fonts.ready;
    await Promise.all([...document.fonts].map(f=>f.load()));
+   goHome(false);
+   selectedGroup=-1;homePage(0);
    const audit={}, problems=[];
+   const codes=all('#tiles .samtitle em').map(e=>e.textContent);
+   if(codes.join('')!==pathKeys.join(''))problems.push('template codes');
    const contracts = Object.fromEntries(Object.entries(catalog).map(([k,v])=>[k,{...v,pages:{}}]));
    for(const k of pathKeys){
     openTemplate(k);

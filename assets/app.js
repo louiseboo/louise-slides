@@ -418,7 +418,8 @@ const tabs=en?['Cover','Photo','Data','Decision','Steps','Review','Status','Plan
 let page=0,pass=0,playing=false,mono=false;
 const ui=d.design||{pal:swatches[0],ref:'J',tone:'base',lockup:'auto'};
 let tab=ui.pal.mode,free=false,sel=0;
-function mixName(){return flowName(ui.ref)+' · '+groupName(ui.ref)}
+const templateLabel=k=>k+'　'+flowName(k);
+function mixName(){return templateLabel(ui.ref)+' · '+groupName(ui.ref)}
 function paint(p,root=document.documentElement){
  const t=paletteTokens(p),a=t.ink,b=t.accent;
  const filter=paperInk(a,(p.mode==='mono'&&y(b)>.55)?t.hot:b),h=hue(a);
@@ -495,7 +496,7 @@ function render(){
  watch.disconnect();all('main .frame').forEach(e=>watch.observe(e));measure()
 }
 function syncMeta(){
- $('#mixname').textContent=flowName(ui.ref);
+ $('#mixname').textContent=templateLabel(ui.ref);
  const t=catalog[ui.ref].type;
  $('#typeNote').textContent='中文标题 '+ (t.source||t.zh) +'　英文标题 '+t.en+'　英文正文 '+t.body+'　数字 '+t.numbers;
  $('#caption').textContent=groupName(ui.ref)+'　/　'+ui.pal.name+'　/　'+(ui.lockup==='official'?'标准字标':markNotes[ui.ref]);
@@ -573,7 +574,7 @@ function previewDialog(title,html){
 modalEl.onclose=()=>{modalEl.className='';if(!modalEl.open){modalEl.innerHTML='';watch.disconnect();all('main .frame').forEach(e=>watch.observe(e));resize()}};
 function gallery(){goHome()}
 function syncReportUI(){
- $('#editorTitle').textContent=homeMode?'汇报设计':flowName(ui.ref);
+ $('#editorTitle').textContent=homeMode?'汇报设计':templateLabel(ui.ref);
  $('#edit').textContent='改内容'
 }
 document.addEventListener('click',e=>{
@@ -592,7 +593,7 @@ function homePage(n=plan[0]){
  $('#tiles').classList.toggle('allDesigns',!group);
  $('#tiles').innerHTML=keys.map((k,i)=>{
  const state=perDesign.get(k)||resetSpec(k),p=state.pal;
- return '<button class="sample" data-template="'+k+'"><span class="frame">'+homeSlide(k,state,homeView)+'</span><span class="samtitle"><b><em>'+num(pathKeys.indexOf(k)+1)+'</em>'+flowName(k)+'</b><span class="temInfo">'+(group?'<i style="background:'+paletteTokens(p).strip+'"></i>'+esc(p.name):groupName(k))+'</span></span></button>'
+ return '<button class="sample" data-template="'+k+'"><span class="frame">'+homeSlide(k,state,homeView)+'</span><span class="samtitle"><b><em>'+k+'</em>'+flowName(k)+'</b><span class="temInfo">'+(group?'<i style="background:'+paletteTokens(p).strip+'"></i>'+esc(p.name):groupName(k))+'</span></span></button>'
  }).join('');
  all('#tiles .sample').forEach(b=>{const k=b.dataset.template;paint((perDesign.get(k)||resetSpec(k)).pal,b);b.onclick=()=>openTemplate(k)});
  $('#homeNote').textContent=(homeView===0&&!d.hero?'封面为设计示意图。':homeView===1&&!d.photo?'场景为设计示意图。':'')+((homeView>=5?weekly.sample:d.sample)?'数据为模拟案例。':'')+'　选择模板后可改内容、配色和字标。';
@@ -602,21 +603,21 @@ function syncSeries(){syncReportUI();syncLock();syncMeta()}
 function compareSibling(){
  const keys=attributeOf(ui.ref)[1].split('');
  const sibling=k=>k===ui.ref?ui:{...(perDesign.get(k)||resetSpec(k)),pal:ui.pal,lockup:ui.lockup,icons:ui.icons};
- const t=keys.map(k=>'<button data-sibling="'+k+'"><span class="frame">'+homeSlide(k,sibling(k),page)+'</span><span class="refline"><b>'+flowName(k)+'</b><span>'+(k===ui.ref?'当前模板':'换成这套')+'</span></span></button>').join('');
+ const t=keys.map(k=>'<button data-sibling="'+k+'"><span class="frame">'+homeSlide(k,sibling(k),page)+'</span><span class="refline"><b>'+templateLabel(k)+'</b><span>'+(k===ui.ref?'当前模板':'换成这套')+'</span></span></button>').join('');
  previewDialog(groupName(ui.ref)+' · 同色比较','<div class="refgrid pairs">'+t+'</div>');
  all('[data-sibling]').forEach(btn=>btn.onclick=()=>{const k=btn.dataset.sibling;modalEl.close();if(k===ui.ref)return;perDesign.set(ui.ref,copyObj(ui));Object.assign(ui,copyObj(sibling(k)));activeTemplate=k;ui.ref=ui.origin=k;syncSeries();render()})
 }
 function comparePalette(){
  const choices=chips().map(p=>({name:p.name,desc:p.c.join(' / '),content:current(),p,act(){free=false;choosePal(p)}}));
  const markup='<div class="refgrid pairs">'+choices.map((v,i)=>'<button data-choice="'+i+'"><div class="frame">'+v.content+'</div><span class="refline"><b>'+v.name+'</b><span>'+v.desc+'</span></span></button>').join('')+'</div>';
- previewDialog(flowName(ui.ref)+' · 比较配色',markup);
+ previewDialog(templateLabel(ui.ref)+' · 比较配色',markup);
  all('[data-choice]').forEach((b,i)=>{paint(choices[i].p,b);b.onclick=()=>{modalEl.close();choices[i].act()}})
 }
 function instructions(){
  const k=ui.ref;
  const drawingName=drawingChoices.find(a=>a[0]===(ui.drawing==='default'?defaultsArt[derived[k]||k]:ui.drawing))?.[1]||'模板原版';
  const t=catalog[k].type;
- return '请用 Louise Slides 生成'+(en?'英文':'中文')+' HTML 汇报。中文标题用 '+ (t.source||t.zh) +'，英文标题用 '+t.en+'，英文正文用 '+t.body+'，数字用 '+t.numbers+'。采用「'+flowName(k)+'」，主标签为「'+groupName(k)+'」。'+info(k)[5]+'\n'+(ui.lockup==='official'?'使用标准字标。':'使用项目字标，'+markNotes[k]+'，根据版面微调尺寸。')+'\n'+modeNames[ui.pal.mode]+'「'+ui.pal.name+'」 '+ui.pal.c.join(' / ')+'。统一纸张、线条、图表和装饰元素的颜色。'+
+ return '请用 Louise Slides 生成'+(en?'英文':'中文')+' HTML 汇报。中文标题用 '+ (t.source||t.zh) +'，英文标题用 '+t.en+'，英文正文用 '+t.body+'，数字用 '+t.numbers+'。采用「'+templateLabel(k)+'」，主标签为「'+groupName(k)+'」。'+info(k)[5]+'\n'+(ui.lockup==='official'?'使用标准字标。':'使用项目字标，'+markNotes[k]+'，根据版面微调尺寸。')+'\n'+modeNames[ui.pal.mode]+'「'+ui.pal.name+'」 '+ui.pal.c.join(' / ')+'。统一纸张、线条、图表和装饰元素的颜色。'+
  '\n共 '+plan.length+' 页，依次为'+plan.map(i=>tabs[i]).join('、')+'。图表采用'+(chartChoices.find(c=>c[0]===ui.chart)?.[1]||'原版')+'，图解采用'+drawingName+'，插画采用'+ui.icons.map(i=>sketchNames[i]).join('、')+'。'+
  '\n复盘突出结果和差距，进度列明卡点和负责人，安排写清动作与日期。校对中文、英文和数字。保留食物的自然色泽和现场照片的完整构图。'
 }
@@ -853,7 +854,7 @@ function tryColors(){
  const names=[...new Set([ui.pal.name,...pairs[groupName(ui.ref)]])].slice(0,3);
  const list=names.map(n=>swatches.find(p=>p.name===n));
  const cards=list.map((p,i)=>'<button data-try="'+i+'"><span class="frame">'+current()+'</span><span class="refline"><b>'+esc(p.name)+'</b><i style="background:'+paletteTokens(p).strip+'"></i></span></button>').join('');
- previewDialog('选配色 · '+flowName(ui.ref),'<div class="refgrid paletteTrio">'+cards+'</div><button id="allInks" class="btn">查看全部 96 组</button>');
+ previewDialog('选配色 · '+templateLabel(ui.ref),'<div class="refgrid paletteTrio">'+cards+'</div><button id="allInks" class="btn">查看全部 96 组</button>');
  all('[data-try]').forEach((el,i)=>{paint(list[i],el);el.onclick=()=>{choosePal(list[i]);modalEl.close()}});
  $('#allInks').onclick=()=>{modalEl.close();$('#palbook').click()};
 }
@@ -861,7 +862,7 @@ function openTemplate(k,fromSave=false){
  if(!fromSave)Object.assign(ui,copyObj(perDesign.get(k)||resetSpec(k)));
  ui.ref=k;activeTemplate=k;ui.origin=k;ui.tone='base';if(fromSave||selectedGroup!==-1)selectedGroup=attributes.indexOf(attributeOf(k));ui.chart=ui.chart||resetSpec(k).chart;ui.drawing=ui.drawing||resetSpec(k).drawing;
  page=fromSave?plan[0]:(plan.includes(homeView)?homeView:plan[0]);homeMode=false;homeUI.hidden=true;$('main').hidden=false;document.body.classList.remove('onHome');
- $('#tiles').innerHTML='';$('#editorTitle').textContent=flowName(k);
+ $('#tiles').innerHTML='';$('#editorTitle').textContent=templateLabel(k);
  tab=ui.pal.mode;familyPick='全部色系';slicePage=Math.max(0,Math.floor(pool().findIndex(v=>v.name===ui.pal.name)/12));free=false;modeMemory.clear();
  $('#notice').textContent='';personality();palSelector();render();
  if(firstLook){
@@ -983,7 +984,7 @@ async function exportShow(){
  const style='<style>'+compact+
  '@media screen{body{margin:0;display:grid;place-items:center;background:#111214;overflow:hidden;min-height:100dvh;touch-action:pan-y}.viewOnly#pagesPrint{display:block;position:relative;width:min(100vw,177.77778dvh);aspect-ratio:16/9;isolation:isolate}.viewOnly .frame{position:absolute;inset:0;visibility:hidden;pointer-events:none}.viewOnly .frame.isActive{visibility:visible;pointer-events:auto}}@media print{#pagesPrint .slide{transform:none!important}#inks{display:block!important;position:absolute;top:0;width:0;height:0}}'+
  '</style>';
- const name=d.title+'_'+(en?ui.ref:flowName(ui.ref));
+ const name=d.title+'_'+(en?ui.ref:templateLabel(ui.ref));
  const lit=['fontLicense','typeLicense'].map(id=>$('#'+id)?.outerHTML||'').join('');
  const txt='<!doctype html><html lang="'+(en?'en':'zh-CN')+'" style=" '+esc(document.documentElement.style.cssText)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(name)+'</title>'+style+'</head><body>'+$ ('#inks').outerHTML+'<div id="pagesPrint" class="viewOnly">'+list.join('')+'</div>'+lit+'<scr'+'ipt>('+readOnlyViewer.toString()+')();</scr'+'ipt></body></html>';
  download(name.replace(/[\\/:*?"<>|]/g,'')+'_放映.html',txt,'text/html;charset=utf-8');
