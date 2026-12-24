@@ -17,6 +17,26 @@ class RenderTests(unittest.TestCase):
         self.file = Path(folder.name)/'input.json'
         self.raw = render.load(render.DEMO)
 
+    def test_installed_preview_opens_without_rendering(self):
+        from unittest.mock import patch
+        root = self.file.parent
+        page = root/'preview.html'
+        page.write_text('installed', encoding='utf-8')
+        with patch.object(render, 'ROOT', root), patch('webbrowser.open') as launch, patch.object(render, 'gallery') as build:
+            render.open_preview()
+            launch.assert_called_once_with(page.as_uri())
+            build.assert_not_called()
+
+    def test_weekly_picker_uses_official_gallery(self):
+        from unittest.mock import patch
+        out = self.file.with_suffix('.html')
+        with patch.object(sys, 'argv', ['render.py',str(ROOT/'examples/weekly.json'),'--choose','-o',str(out)]), patch('picker.choose',return_value=None) as choose, patch.object(render,'assemble',side_effect=render.script_data):
+            render.main()
+            data = json.loads(choose.call_args.args[0])
+            self.assertTrue(data.pop('picker'))
+            self.assertEqual(data,dict(render.prepare(render.DEMO),intro=True))
+            self.assertNotIn('可颂',out.read_text(encoding='utf-8'))
+
     def parse(self):
         self.file.write_text(json.dumps(self.raw),encoding='utf-8')
         return render.prepare(self.file)

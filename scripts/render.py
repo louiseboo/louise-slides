@@ -198,6 +198,25 @@ def recommend(d, hint=''):
     return '干练'
 
 
+def gallery(picker=False):
+    data = dict(prepare(DEMO), intro=True)
+    if picker:
+        data['picker'] = True
+    return assemble(data)
+
+
+def open_preview(no_open=False):
+    import webbrowser
+    path = ROOT / 'preview.html'
+    if not path.exists():
+        page = gallery()
+        with path.open('x', encoding='utf-8') as f:
+            f.write(page)
+    print(path.as_uri(), flush=True)
+    if not no_open:
+        webbrowser.open(path.as_uri())
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('source', nargs='?', type=Path)
@@ -208,12 +227,16 @@ def main():
     p.add_argument('--chart', choices=CHARTS)
     p.add_argument('--diagram', choices=DIAGRAMS)
     p.add_argument('--trait')
+    p.add_argument('--open-preview', action='store_true', help='Open the installed official gallery')
     p.add_argument('--choose', action='store_true', help='Open an interactive picker on loopback')
     p.add_argument('--no-open', action='store_true')
     p.add_argument('--preview', action='store_true', help='Show a three-color preview on first selection')
     p.add_argument('--list', action='store_true')
     p.add_argument('--force', action='store_true', help='Replace an existing HTML output')
     args = p.parse_args()
+    if args.open_preview:
+        open_preview(args.no_open)
+        return
     if args.list:
         for code, v in STYLES.items():
             print(code, v['name'], v['trait'], v['palette'])
@@ -222,6 +245,8 @@ def main():
         return
     out = args.output.resolve()
     check(out.suffix.lower() == '.html' and out != (A/'shell.html').resolve(), '请选择新的 HTML 文件')
+    if out == (ROOT/'preview.html').resolve():
+        check(not args.source and args.preview and not any((args.style,args.palette,args.lang,args.choose,args.trait,args.chart,args.diagram)), 'preview.html is reserved for the official gallery')
     check(args.force or not out.exists(), '文件已存在，请换个文件名或使用 --force')
     d = prepare(args.source or DEMO, args.style, args.palette)
     if args.lang:
@@ -236,7 +261,7 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     if args.choose:
         from picker import choose
-        choice = choose(assemble(dict(d, picker=True)), args.no_open)
+        choice = choose(gallery(picker=True), args.no_open)
         if choice:
             d.update(design=choice, startStyle=choice['ref'])
             print('已选择', STYLES[choice['ref']]['name'], choice['pal']['name'], flush=True)

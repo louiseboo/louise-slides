@@ -253,20 +253,20 @@ python3 install.py --agent codex
 
 ## 用自己的材料试试
 
-把材料交给 Agent，再告诉它你想先看哪一页。
+先看官方可颂样例，选好模板和颜色，再把材料交给 Agent。
 
-> 用 Louise Slides 做这周的项目汇报。先让我用进度表挑版式，负责人和日期都保留。颜色等我看了再选。
+> 用 Louise Slides 做这周的项目汇报。先打开自带的模板库，我选好再给你进度表。
 
 > 用「烘焙纪实」做产品汇报。门店照片保留完整画面，不要给食品加滤镜。数据页放两组的原始分数。
 
 > 用「技术图解」和海盐蓝做英文版。正文沿用我给的英文，保留 API、P95 和 ms 的写法。
 
-给了风格和配色就能直接生成。两项都没指定时，向导会根据标题和内容关键词推荐同一标签下的两套设计。可以随时切回全部 16 套。
+给了风格和配色就能直接生成。还没选好时，Agent 会打开安装目录的 `preview.html`。也可以双击同一份文件，点「复制给 AI」把选择发给 Agent。
 
 ### 直接运行
 
 ```sh
-python3 scripts/render.py --preview -o gallery.html
+python3 scripts/render.py --open-preview
 python3 scripts/render.py examples/weekly.json --choose -o weekly.html
 python3 scripts/render.py examples/product.json --style 粉纸剪报 --palette 深海金橘 -o product.html
 python3 scripts/render.py examples/english.json --style T --palette 海盐蓝 -o english.html
@@ -275,7 +275,7 @@ python3 scripts/render.py --list
 
 [输入格式](references/input.md) · [中文八页](examples/product.json) · [英文八页](examples/english.json) · [技术周报](examples/weekly.json)
 
-`--choose` 在本机 127.0.0.1 打开一次性选择页。确认后写入文件并关闭监听。十分钟内没有确认会生成手动选择版。远程 Agent 可以用 `--preview` 生成可下载的 HTML。
+`--choose` 在本机 127.0.0.1 打开同一套官方样例，增加确认按钮。确认后写入文件并关闭监听。十分钟内没有确认会生成手动选择版。远程 Agent 可以直接提供官方预览文件。
 
 ## 保存和分享
 

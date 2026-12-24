@@ -1,6 +1,6 @@
 # Louise Slides
 
-A presentation skill for mixed Chinese and English reports. Preview a design with your own numbers and photos, then save a single editable HTML file.
+A presentation skill for mixed Chinese and English reports. Pick a design in the official gallery, then save a single editable HTML file.
 
 [Download the English sample](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html) · [中文](README.md) · [Install](#try-it) · [Type specimens](docs/typography.png)
 
@@ -196,19 +196,19 @@ python3 install.py --agent codex
 
 Use `--agent claude` for Claude Code, `--agent agents` for the shared skills directory or `--dir /path/to/skills` for another skills host. The installer opens an offline gallery unless you pass `--no-open`. File-copy installers can skip this step. Reload your agent's skills and ask it to use Louise Slides with your material.
 
-> Use Louise Slides for my weekly update. Show me two layouts with the actual progress table, then let me pick the colors.
+> Use Louise Slides for my weekly update. Open the installed preview.html first. I will send my template letter and palette before we build the report.
 
 ![16 cover styles with the same sample](docs/gallery.png)
 
 ## Use the renderer directly
 
 ```sh
-python3 scripts/render.py examples/english.json --preview -o preview.html
+python3 scripts/render.py --open-preview
 python3 scripts/render.py examples/weekly.json --choose -o weekly.html
 python3 scripts/render.py examples/product.json --style F --palette 深海金橘 -o deck.html
 ```
 
-`--choose` opens a one-time picker on loopback. Choose a layout and preview three palettes side by side, or browse all 96. Confirming sends the design preferences back to your local process. It stops listening after confirmation or ten minutes. On remote machines, use `--preview` and download the generated HTML instead.
+`--choose` opens the official sample gallery with a confirmation button on loopback. Choose a layout and preview three palettes side by side, or browse all 96. Confirming sends the design preferences back to your local process. It stops listening after confirmation or ten minutes. On remote machines, download the same official preview.html instead.
 
 ![Three palette previews on the same slide](docs/choose.png)
 

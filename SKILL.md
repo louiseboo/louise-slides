@@ -9,17 +9,19 @@ Generate the actual HTML with the bundled renderer. Work from the directory cont
 
 ## Start with a visual choice
 
-1. Use the user's material. If they only want to explore, open `preview.html` in the skill folder if installed with the bundled installer. Otherwise run `python3 scripts/render.py --preview -o /absolute/path/preview.html` and open it locally. The first template click shows three color previews. Supply the link if opening a window is unavailable.
-2. For English slide labels use `"lang": "en"` in the JSON and follow [the English example](examples/english.json). Supply the requested language for the text itself. For mixed Chinese and English use the dominant language for slide labels. Do not translate product codes or change numbers. For an actual report, map verified content into a new UTF-8 JSON file using [the input guide](references/input.md). Do not leave demo numbers, food images, people, or company names in a real report. If content is missing, show the preview immediately and request the missing facts together. Do not force a weekly approval metric or percentage chart on unrelated data.
-3. When either style or color is undecided and desktop tools are available, **launch the picker automatically**. Run the following as a background process, keep its session alive, and show the printed local URL to the user if necessary. Never use a public server or tunnel.
+1. **Always show the official gallery first** for exploration or any undecided style or palette. From this skill directory run the following immediately, even for a weekly, English or mixed-language brief. Link the printed local file so the user can also click it manually.
 
 ```sh
-python3 scripts/render.py /absolute/path/report.json --choose -o /absolute/path/report.html
+python3 scripts/render.py --open-preview
 ```
 
-- Use `--trait 有趣` or another label when the brief makes one clear. The tool also uses local keyword rules. Style suggestions always come in pairs. The preview uses the user's content. Selecting a template opens three color options. The full palette, custom colors, page tabs, and template switcher remain available. One click on 确认风格和配色 returns the selection and builds the file. Wait for that response before claiming a selection. A timeout produces a manual editor.
-- Honor an explicit style with `--style 粉纸剪报` or a code, an explicit palette with `--palette 深海金橘`. If both are supplied, or the user asks you to choose, omit `--choose` and render directly with the chosen flags. Do not ask again. Run `python3 scripts/render.py --list` for exact names.
-- A remote agent's localhost may be unreachable. In a sandbox, deliver a downloadable `--preview` HTML with the user's JSON, or present two template names and three palette names with the [gallery](https://github.com/louiseboo/louise-slides#readme) and ask once. Accept an exported design-preference file through the editor's 导入偏好. Do not promise automatic opening where the host blocks it.
+2. This opens the installed [preview.html](preview.html). File-copy installs without it use the bundled product sample automatically. Keep all 16 covers and 8 pages. Never author a preview, make sample JSON, preselect a trait, substitute report content, or start a local server for this first step. If browser launch is blocked, attach the same file. In a remote sandbox without Python use the [official download](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html). Never claim a window opened without evidence.
+3. Ask for the template letter and palette name or the editor’s 复制给 AI text. The offline file does not send selections automatically. Wait for the reply. Skip the gallery if the user already supplied both choices or explicitly delegates both. Only if automatic selection return is explicitly requested and verified input is ready, use `--choose` instead of opening a second window. It shows the same official sample with a confirmation button. Keep the process alive until confirmation. Timeout is not confirmation.
+4. Only after selection, prepare verified material using [the input guide](references/input.md). Ask for missing facts together. No invented metrics or sample images in the report. Use `"lang":"en"` for English labels and the dominant language for mixed reports. Preserve codes, units and numbers. Use `--list` for names. Render the final file with the chosen values, for example
+
+```sh
+python3 scripts/render.py /absolute/path/report.json --style F --palette 深海金橘 -o /absolute/path/report.html
+```
 
 ## Compare type
 
