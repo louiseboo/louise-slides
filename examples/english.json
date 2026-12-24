@@ -1,0 +1,53 @@
+{
+  "lang":"en",
+  "art":"food",
+  "brand":"Louise Slides",
+  "sample":true,
+  "title":"Butter Croissant",
+  "sub":"Still crisp after 15 minutes?",
+  "team":"Food R&D",
+  "name":"Test Kitchen",
+  "processTitle":"How we ran the blind tasting",
+  "process":[
+    ["Reheat","A took 100 seconds. B took 120."],
+    ["Wait","Bag both samples and wait 15 minutes."],
+    ["Taste","100 people scored each sample on a five-point scale."]
+  ],
+  "sceneTitle":"What should we check at breakfast?",
+  "obs":[["Pairing","Coffee and a warm butter croissant."],["To verify","Does it stay crisp on the way to work?"]],
+  "ratio":1.78,
+  "dataTitle":"20 extra seconds lifted crispness ratings by 14 points",
+  "study":"100 tasters after 15 minutes. Top 2 Box counts ratings of 4 or 5 out of 5.",
+  "labels":["A · 100 s","B · 120 s"],
+  "metric":"Top 2 Box",
+  "stats":[["Crispness",62,76],["Aroma",74,75],["Overall",68,73]],
+  "decision":"Run a two-week pilot in six stores",
+  "steps":[["Stores","Alternate both times in three office and three local stores."],["Track","Time each order and check texture after takeaway."],["Rollout","Require a 10-point lift and at most 5 extra seconds per order."]],
+  "weekly":{
+    "title":"Croissant pilot",
+    "period":"W51",
+    "date":"Dec 14–20",
+    "owner":"Test Kitchen",
+    "prior":2,
+    "priorTotal":5,
+    "target":100,
+    "summary":"Crispness rose 14 points. We still need to time the morning rush.",
+    "ask":"Confirm six stores and their leads by Tuesday.",
+    "detailTitle":"Two checks left before launch",
+    "planTitle":"Finish the trial run by Friday",
+    "projects":[
+      ["Stores","Selection","Two local stores still needed","Pending","Ops","Dec 22"],
+      ["Speed","Rush hour","Compare both reheat times","Open","Lead","Dec 23"],
+      ["Reheat","Timing","100 and 120 seconds confirmed","Passed","R&D","Dec 16"],
+      ["Tasting","Takeaway","Crispness rose from 62% to 76%","Passed","R&D","Dec 17"],
+      ["Training","Checklist","Bagging and timing documented","Passed","Trainer","Dec 18"]
+    ],
+    "plans":[
+      ["Dec 22","Pick stores","Confirm the six store leads.","Ops"],
+      ["Dec 23","Time orders","Measure order to pickup during the rush.","Lead"],
+      ["Dec 25","Set dates","Check shifts and agree on follow-up dates.","R&D"]
+    ],
+    "decision":"Confirm the six stores for a two-week pilot.",
+    "boundary":"If orders take over 5 extra seconds, adjust bagging and retest."
+  }
+}

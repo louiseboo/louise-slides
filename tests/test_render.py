@@ -52,6 +52,13 @@ class RenderTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.parse()
 
+    def test_type_roles(self):
+        profiles = render.load(render.A/'type.json')
+        self.assertEqual(set(profiles), set(render.STYLES))
+        for role in ('zh','en'):
+            self.assertEqual(len({p[role] for p in profiles.values()}), 16)
+        self.assertEqual(render.prepare(ROOT/'examples/english.json')['lang'],'en')
+
     def test_embed(self):
         self.raw['title'] = '</script><b>'
         self.raw['design'] = dict(ref='unknown')
@@ -59,7 +66,7 @@ class RenderTests(unittest.TestCase):
         self.assertNotIn('design',d)
         self.assertNotIn('</script>',render.script_data(d))
         page = render.assemble(d)
-        self.assertEqual(page.count('data:font/woff2;base64,'),3)
+        self.assertEqual(page.count('data:font/woff2;base64,'),35)
         self.assertIn('SIL OPEN FONT LICENSE',page)
         self.assertNotIn('@@images@@',page)
 

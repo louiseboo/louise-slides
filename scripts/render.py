@@ -60,7 +60,7 @@ def photo(folder, obj, field):
 
 
 def label(s, n, field):
-    check(isinstance(s, str) and s.strip() and len(s) <= n, f'{field} 需要 1–{n} 个字符')
+    check(isinstance(s, str) and s.strip() and len(s) <= (n*2 if s.isascii() else n), f'{field} 超出可用长度或为空')
 
 
 def fields(obj, spec):
@@ -88,10 +88,12 @@ def rows(obj, key, limits, count=3):
 def prepare(source, style=None, palette=None):
     raw = load(source)
     check(isinstance(raw, dict), '需要 JSON 对象')
+    lang = raw.get('lang', 'zh-CN')
+    check(lang in ('zh-CN','en'), 'lang must be zh-CN or en')
     product = 'title' in raw
     week = 'weekly' in raw
     check(product or week, '需要产品内容或 weekly')
-    d = {'brand': raw.get('brand', 'Louise Slides'), 'sample': raw.get('sample', False),
+    d = {'lang': lang, 'brand': raw.get('brand', 'Louise Slides'), 'sample': raw.get('sample', False),
          'pages': (PRODUCT.copy() if product else []) + (WEEK if week else [])}
     label(d['brand'], 16, 'brand')
     check(isinstance(d['sample'], bool), 'sample 应为布尔值')
@@ -160,13 +162,21 @@ def prepare(source, style=None, palette=None):
 
 def assemble(data):
     css = read(A/'styles.css')
+    catalog = load(A/'styles.json')
+    for code, t in load(A/'type.json').items():
+        catalog[code]['type'] = t
+        css += (f'\n.slide[data-style="{code}"],.typeCard[data-style="{code}"]{{--cn-title:"{t["zh"]}";'
+                f'--en-title:"{t["en"]}";--en-body:"{t["body"]}";--digits:"{t["numbers"]}";'
+                f'--title-w:{t["weight"]};--track:{t["tracking"]}em;'
+                f'--latin-track:{min(t["tracking"] / 2, .012):.4f}em;--latin-weight:{t["latinWeight"]}}}')
     for p in sorted((A/'fonts').glob('*.woff2')):
         css = css.replace('@@'+p.stem+'@@', uri(p))
     imgs = {p.stem:uri(p) for p in sorted((A/'images').iterdir()) if p.suffix in ('.webp','.svg')}
     tokens = dict(css=css, js=read(A/'app.js'), images=script_data(imgs), data=script_data(data),
-                  palettes=script_data(PALETTES), catalog=script_data(STYLES))
+                  palettes=script_data(PALETTES), catalog=script_data(catalog))
     for k in ('fontLicense','typeLicense'):
         tokens[k] = read(A/f'fonts/{k}.txt')
+    tokens['typeLicense'] += '\n' + read(A/'fonts/additional.txt')
     shell = read(A/'shell.html')
     if data.get('startStyle'):
         shell = re.sub('<title>.*?</title>', lambda _: '<title>'+html.escape(data['title'])+' · Louise Slides</title>', shell)
@@ -192,6 +202,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('source', nargs='?', type=Path)
     p.add_argument('-o','--output', type=Path, default=Path('louise-slides.html'))
+    p.add_argument('--lang', choices=['zh-CN','en'], help='Slide labels only. Supply content in the desired language.')
     p.add_argument('--style')
     p.add_argument('--palette')
     p.add_argument('--chart', choices=CHARTS)
@@ -213,6 +224,8 @@ def main():
     check(out.suffix.lower() == '.html' and out != (A/'shell.html').resolve(), '请选择新的 HTML 文件')
     check(args.force or not out.exists(), '文件已存在，请换个文件名或使用 --force')
     d = prepare(args.source or DEMO, args.style, args.palette)
+    if args.lang:
+        d['lang'] = args.lang
     for k in ('chart','diagram'):
         if getattr(args,k):
             d[k] = getattr(args,k)

@@ -1,63 +1,240 @@
 # Louise Slides
 
-**一只可颂，16 种讲法。换成你最挤的那页周报，再挑一次。**
+给 Codex、Claude Code 等 Agent 用的中英文汇报模板。选好风格和配色，得到一份可以改内容、可以离线放映的 HTML。
 
-给中文汇报做的开源 Agent Skill。用自己的内容选版式、试配色，最后拿到一份能编辑、能离线放映的 HTML。
+**[下载中文版试一试](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html)**　·　[English demo](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html)　·　[安装](#安装)　·　[English guide](README.en.md)
 
-[**下载交互版，打开就能试**](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html)　·　[安装](#安装)　·　[设计规范](references/styles.md)　·　[English](README.en.md)
+![粉纸剪报换色，留意纸张、手绘圈、字标和底部八页缩略图](docs/demo.gif)
 
-![同一张粉纸剪报在调色板里切换多组颜色，可颂保留金黄色，整套页面同步换色](docs/demo.gif)
+我在公司做食品研发。有一回用 AI 做汇报，拿到一张特别好看的黑白照片。面粉扬在空中，光打在手上，很像纪录片。
 
-## 我为什么拿可颂试模板
+可颂也是黑的。
 
-我用了很久 Zara Zhang 的 [Frontend Slides](https://github.com/zarazhangrui/frontend-slides)。最喜欢的一点，是可以先看画面，再说自己喜欢什么。
+我想了半天，还是让它把可颂改回金黄色。毕竟我要说服大家吃一口。
 
-轮到我做中文产品汇报时，我经常卡在一句话上。
+[![烘焙纪实，保留金黄色酥皮的封面](docs/styles/G/01.jpg)](docs/styles/G/README.md)
 
-> B 组复烤多用 20 秒，酥脆度好评率提高 14 个百分点。
+之前我用了很久 Zara Zhang 的 [Frontend Slides](https://github.com/zarazhangrui/frontend-slides)。我很喜欢先看图再选风格的方式。换成自己的中文汇报，有几件事一直得手调。比如一行里同时有「酥脆度」、Top 2 Box 和 76%，三个部分的字重怎么配？一张随手拍的试验照，放进精心排过的版面，会不会显得格格不入？
 
-这里有中文、英文、数字、单位，还有一个得让人看清的结论。下一页可能是现场照，再下一页就要摆出五个项目、负责人和截止日。封面选得再漂亮，周报一放进去，字挤了，表散了，还是得重做。
+最让我受打击的是，有两套配色我明明都挺喜欢，一切到周报，哪套都不好看。
 
-于是我用同一只可颂，把这句话和后面的七页一起做了 16 遍。
+所以这次我把同一份材料从头排到尾，连项目进度和下周安排也放进了模板库。你可以先翻到自己最难排的那一页，看看喜欢哪种。
 
-![16 套模板使用同一份黄油可颂汇报](docs/gallery.png)
+[![16 套模板，使用相同的黄油可颂模拟案例](docs/gallery.png)](docs/gallery.png)
 
-## 先选你想怎么讲
+## 八种性格
 
-每种性格有两套版式。没想好时，向导会根据标题和内容关键词先推荐一对。可以直接切到数据页或进度页，再比较哪一套读得快。
+我不太想规定做金融的人该用哪套，做产品的人又该用哪套。做食品研发的我，自己就会在「有趣」和「干练」之间来回换。
 
-| 性格 | 第一套 | 第二套 |
-|---|---|---|
-| 干练 | D　极简决策 | B　商业快报 |
-| 理性 | K　瑞士网格 | T　技术图解 |
-| 沉稳 | C　财经年鉴 | R　经典公报 |
-| 好奇 | A　蓝墨图谱 | M　试味手账 |
-| 优雅 | L　时装画册 | N　展览图录 |
-| 温暖 | J　早餐特集 | G　烘焙纪实 |
-| 有趣 | F　粉纸剪报 | H　漫画分镜 |
-| 大胆 | X　巨字海报 | V　先锋视觉 |
+[干练](#干练)　[理性](#理性)　[沉稳](#沉稳)　[好奇](#好奇)　[优雅](#优雅)　[温暖](#温暖)　[有趣](#有趣)　[大胆](#大胆)　·　[直接看字体](#中英文字体)　[直接看配色](#配色)
 
-点一套，先在同一页并排试三组配色。喜欢粉色也可以做严肃汇报。
+每套下面放了一张封面和一张内页。点模板名可以翻完八页，也能看到英文封面。所有数字和图片都用于演示。
 
-![粉纸剪报的三套配色实景预览](docs/choose.png)
+### 干练
 
-## 看看封面之后
+我会先翻到要做决定的那一页。有人希望三句话听完就拍板，有人进会议室前已经在找那几个数。
 
-**数据页**　62% 到 76%，差值是 14 个百分点。这里让差值先被看见，旁边保留原始值和口径。
+#### [D　极简决策](docs/styles/D/README.md)
 
-![粉纸剪报数据页](docs/data.png)
+「建议在 6 家门店试行两周。」我想开会先讲这句话，就用这套。标题下留出一整块空白，再横排三件事，选哪些店、量什么、什么条件下推广。封面那一小截横线，到了决策页刚好可以拿来分栏。
 
-**项目周报**　换成搜索体验的进度表。看一眼 P95、480 ms、Android、QA 和日期，检查它们与中文能不能排在同一行。
+<p><a href="docs/styles/D/01.jpg"><img width="49%" src="docs/styles/D/01.jpg" alt="极简决策封面"></a>
+<a href="docs/styles/D/05.jpg"><img width="49%" src="docs/styles/D/05.jpg" alt="极简决策决策 · Decision"></a></p>
 
-![瑞士网格技术周报，项目、环节、进度、状态、负责人和日期](docs/weekly.png)
+中文标题 **Chill G Sans**　·　英文标题 Manrope　·　英文正文 Manrope　·　数字 Inter
 
-**调色板**　12 组首选、48 组撞色、18 组同色渐变、18 组三色组合。可以输入自己的色号。换色联动纸张、线条、状态和图表，实拍照片保留原色与完整构图。
+#### [B　商业快报](docs/styles/B/README.md)
 
-![96 组可切换配色](docs/palette.png)
+连封面都舍不得白放一页的人，大概会喜欢它。报头下直接排了三组数字。到第四页，三组数回到表格里，62% 和 76% 各有一列。有人追问怎么算出 14 个百分点，手指往左挪两格就能答。
+
+<p><a href="docs/styles/B/01.jpg"><img width="49%" src="docs/styles/B/01.jpg" alt="商业快报封面"></a>
+<a href="docs/styles/B/04.jpg"><img width="49%" src="docs/styles/B/04.jpg" alt="商业快报数据 · Results"></a></p>
+
+中文标题 **Chill Duan Hei Song**　·　英文标题 Newsreader　·　英文正文 Work Sans　·　数字 Roboto Mono
+
+### 理性
+
+同一轮试验里，酥脆度涨了 14 个百分点，黄油香气只涨了 1 个。两种画法会让人先注意到不同的事。
+
+#### [K　瑞士网格](docs/styles/K/README.md)
+
+把每一对柱子都放在同一条零线上，三项各自到了什么水平，一眼能比。粗黑标题、圆形底图、靠左的列头都卡在同一套网格上。换到下面的搜索周报，P95、毫秒和负责人也都能留在同一行。
+
+<p><a href="docs/styles/K/01.jpg"><img width="49%" src="docs/styles/K/01.jpg" alt="瑞士网格封面"></a>
+<a href="docs/styles/K/04.jpg"><img width="49%" src="docs/styles/K/04.jpg" alt="瑞士网格数据 · Results"></a></p>
+
+中文标题 **Folio Sans**　·　英文标题 Inter　·　英文正文 Inter　·　数字 Inter
+
+#### [T　技术图解](docs/styles/T/README.md)
+
+我会指给同事看中间那条几乎看不见的线。74% 到 75%，两个点快挨上了。再看上面那条长的，才知道多烤 20 秒主要改变了什么。封面用刻度圈住可颂切面，第二页把复烤、计时、盲评接在同一条线上。
+
+<p><a href="docs/styles/T/01.jpg"><img width="49%" src="docs/styles/T/01.jpg" alt="技术图解封面"></a>
+<a href="docs/styles/T/04.jpg"><img width="49%" src="docs/styles/T/04.jpg" alt="技术图解数据 · Results"></a></p>
+
+中文标题 **Chill DIN Gothic**　·　英文标题 IBM Plex Sans　·　英文正文 IBM Plex Sans　·　数字 Roboto Mono
+
+### 沉稳
+
+有些材料会在会后被翻很多遍。我会想，下一位打开它的人，是要找一行数字，还是要把整件事从头读完？
+
+#### [C　财经年鉴](docs/styles/C/README.md)
+
+这套最值得看的其实是进度表。待确认、待实测两行铺了底色，已经通过的三项安静地排在下面。环节、责任方、日期各占一列。封面用了大面积深色，翻到表格就换回浅纸面，方便顺着一行读到底。
+
+<p><a href="docs/styles/C/01.jpg"><img width="49%" src="docs/styles/C/01.jpg" alt="财经年鉴封面"></a>
+<a href="docs/styles/C/07.jpg"><img width="49%" src="docs/styles/C/07.jpg" alt="财经年鉴进度 · Progress"></a></p>
+
+中文标题 **Folio Serif**　·　英文标题 Libre Baskerville　·　英文正文 Libre Baskerville　·　数字 Inter
+
+#### [R　经典公报](docs/styles/R/README.md)
+
+如果这份建议要原样转给下一位同事，我更喜欢公报。细框把题名收在中间，到了决策页，三条建议按 01、02、03 逐行排开。会议里说「麻烦看第二条」，大家找得到同一个地方。
+
+<p><a href="docs/styles/R/01.jpg"><img width="49%" src="docs/styles/R/01.jpg" alt="经典公报封面"></a>
+<a href="docs/styles/R/05.jpg"><img width="49%" src="docs/styles/R/05.jpg" alt="经典公报决策 · Decision"></a></p>
+
+中文标题 **Chill Huo Fang Song**　·　英文标题 Lora　·　英文正文 Lora　·　数字 Manrope
+
+### 好奇
+
+我做研发很喜欢这两套。一个像翻图鉴，另一个像摊开试验当天的笔记本。
+
+#### [A　蓝墨图谱](docs/styles/A/README.md)
+
+我最早舍不得放掉的，就是这几根蓝色的线。竖排题名贴着书脊，可颂画在空白处。翻页后，烤箱、秒表和记录夹各有一个小格。想让人停下来看看样品的层次和试验顺序，我会选它。
+
+<p><a href="docs/styles/A/01.jpg"><img width="49%" src="docs/styles/A/01.jpg" alt="蓝墨图谱封面"></a>
+<a href="docs/styles/A/02.jpg"><img width="49%" src="docs/styles/A/02.jpg" alt="蓝墨图谱图解 · Method"></a></p>
+
+中文标题 **Ma Shan Zheng**　·　英文标题 Alegreya　·　英文正文 Newsreader　·　数字 IBM Plex Sans
+
+#### [M　试味手账](docs/styles/M/README.md)
+
+手账允许有一句「这件事还没弄清楚」。比如酥脆度已经测完了，早高峰到底会慢多少？把这个问题放在中间那张便签上，旁边留给结果和需要同事帮忙的事。手写体用到标题就停，下面的百分比照样排得很齐。
+
+<p><a href="docs/styles/M/01.jpg"><img width="49%" src="docs/styles/M/01.jpg" alt="试味手账封面"></a>
+<a href="docs/styles/M/06.jpg"><img width="49%" src="docs/styles/M/06.jpg" alt="试味手账复盘 · Review"></a></p>
+
+中文标题 **Folio Note**　·　英文标题 Caveat　·　英文正文 Work Sans　·　数字 Work Sans
+
+### 优雅
+
+我会先看手里的照片。有一张好看的竖图，和有一张能看清结构的切面图，选出来会是两套。
+
+#### [L　时装画册](docs/styles/L/README.md)
+
+「黄油」和「可颂」分在照片两侧。换成英文，Butter 和 Croissant 也会分开，长的那个词决定两边的字号。到了决策页，右半边依然留给照片。看完文字，视线还会回到那层酥皮上。
+
+<p><a href="docs/styles/L/01.jpg"><img width="49%" src="docs/styles/L/01.jpg" alt="时装画册封面"></a>
+<a href="docs/styles/L/05.jpg"><img width="49%" src="docs/styles/L/05.jpg" alt="时装画册决策 · Decision"></a></p>
+
+中文标题 **ZCOOL XiaoWei**　·　英文标题 Bodoni Moda　·　英文正文 Bodoni Moda　·　数字 Manrope
+
+#### [N　展览图录](docs/styles/N/README.md)
+
+这一张我会把可颂切开。切面放上展台，旁边只留编号和一行题名。数据页继续用展签的办法，酥脆度、香气、整体喜好各占一格，每格下方都有两组原始分数。
+
+<p><a href="docs/styles/N/01.jpg"><img width="49%" src="docs/styles/N/01.jpg" alt="展览图录封面"></a>
+<a href="docs/styles/N/04.jpg"><img width="49%" src="docs/styles/N/04.jpg" alt="展览图录数据 · Results"></a></p>
+
+中文标题 **Chill Jinshu Song**　·　英文标题 Cormorant Garamond　·　英文正文 Lora　·　数字 Roboto Mono
+
+### 温暖
+
+同一只可颂，坐在桌边的人和站在烤箱边的人，看到的画面很不一样。
+
+#### [J　早餐特集](docs/styles/J/README.md)
+
+咖啡、碎屑、伸进画面的一只手，我都想留下来。标题像杂志刊名，问题贴在一条斜纸上。做这套时我还为一块桌布返过工，换了整页的颜色，格子居然还是蓝的。现在示例里的格纹也会跟着换色。
+
+<p><a href="docs/styles/J/01.jpg"><img width="49%" src="docs/styles/J/01.jpg" alt="早餐特集封面"></a>
+<a href="docs/styles/J/06.jpg"><img width="49%" src="docs/styles/J/06.jpg" alt="早餐特集复盘 · Review"></a></p>
+
+中文标题 **Chill Round M**　·　英文标题 Archivo　·　英文正文 DM Sans　·　数字 Archivo
+
+#### [G　烘焙纪实](docs/styles/G/README.md)
+
+这只可颂一度跟背景一起变成了黑白的。我当时只觉得，谁还想吃啊？最后让手和面粉留在暗处，把酥皮的金黄还回来。现场页像一帧电影，说明排在照片下面，换成自己的试验照也能看全。
+
+<p><a href="docs/styles/G/01.jpg"><img width="49%" src="docs/styles/G/01.jpg" alt="烘焙纪实封面"></a>
+<a href="docs/styles/G/03.jpg"><img width="49%" src="docs/styles/G/03.jpg" alt="烘焙纪实现场 · Field notes"></a></p>
+
+中文标题 **LXGW ZhenKai**　·　英文标题 Fraunces　·　英文正文 Newsreader　·　数字 Work Sans
+
+### 有趣
+
+做一份好玩的调研，我会看手上最有意思的东西是什么。一句意料之外的回答，还是一个有先后的过程？
+
+#### [F　粉纸剪报](docs/styles/F/README.md)
+
+如果只能圈一个数，我会圈 +14。手绘圈、撕纸边、斜贴的小标题都在帮我做这件事。旁边的表格依旧端端正正。名字里的「粉」是第一版的纸色，换成深海金橘，还是这套剪报。
+
+<p><a href="docs/styles/F/01.jpg"><img width="49%" src="docs/styles/F/01.jpg" alt="粉纸剪报封面"></a>
+<a href="docs/styles/F/04.jpg"><img width="49%" src="docs/styles/F/04.jpg" alt="粉纸剪报数据 · Results"></a></p>
+
+中文标题 **ZCOOL QingKe HuangYou**　·　英文标题 Bricolage Grotesque　·　英文正文 Nunito　·　数字 Nunito
+
+#### [H　漫画分镜](docs/styles/H/README.md)
+
+封面的小格子里先有烤箱，再有秒表，最后才轮到那句「还酥吗？」。我喜欢它的复盘页。验收、进展、协作各占一格，读到最后一格，正好轮到我要请同事帮忙的事。
+
+<p><a href="docs/styles/H/01.jpg"><img width="49%" src="docs/styles/H/01.jpg" alt="漫画分镜封面"></a>
+<a href="docs/styles/H/06.jpg"><img width="49%" src="docs/styles/H/06.jpg" alt="漫画分镜复盘 · Review"></a></p>
+
+中文标题 **ZCOOL KuaiLe**　·　英文标题 Nunito　·　英文正文 Nunito　·　数字 Nunito
+
+### 大胆
+
+这两套我都会先把标题删短。区别在于，你想把哪一句话留在屏幕上，还是想让大家凑近看一眼产品？
+
+#### [X　巨字海报](docs/styles/X/README.md)
+
+「黄油可颂」四个字几乎撑满整行。到了复盘页，接替这四个字的是一个 60%。离屏幕最远的人先看到通过率，走近一点还能看到一共 5 项、通过 3 项。标题太长会吃掉这套设计的长处。
+
+<p><a href="docs/styles/X/01.jpg"><img width="49%" src="docs/styles/X/01.jpg" alt="巨字海报封面"></a>
+<a href="docs/styles/X/06.jpg"><img width="49%" src="docs/styles/X/06.jpg" alt="巨字海报复盘 · Review"></a></p>
+
+中文标题 **Chill K Sans**　·　英文标题 Oswald　·　英文正文 Archivo　·　数字 Archivo
+
+#### [V　先锋视觉](docs/styles/V/README.md)
+
+把酥皮放大到画面装不下，再用一条斜线切开标题和照片。第二页的三道斜杠沿用这个角度，把步骤隔开。适合手上有一张经得起放大的细节图。换成需要逐项核对的现场照，内页会保留整张。
+
+<p><a href="docs/styles/V/01.jpg"><img width="49%" src="docs/styles/V/01.jpg" alt="先锋视觉封面"></a>
+<a href="docs/styles/V/02.jpg"><img width="49%" src="docs/styles/V/02.jpg" alt="先锋视觉图解 · Method"></a></p>
+
+中文标题 **Smiley Sans**　·　英文标题 Space Grotesk　·　英文正文 Space Grotesk　·　数字 Space Grotesk
+
+## 中英文字体
+
+把颜色和照片都拿掉，比较一下同样的「黄油可颂」、Butter Croissant 和 62% → 76%。
+
+[![16 套模板的中英文标题、正文与数字字样](docs/typography.png)](docs/typography.png)
+
+16 套模板用了 16 款中文标题字和 16 款英文标题字。在预览里点 **中英字体** 就是这张表。点中一格，可以直接用那套字体和版式看自己的报告。
+
+我给「试味手账」配了两种手写体。中文标题用楷书，英文用 Caveat。写到 P95、320 ms、日期和负责人时，手写字就退场了。下面这张技术周报用的是「瑞士网格」，同一列数字里的 1 和 8 占的宽度一样。
+
+![搜索项目的技术周报，中英数字混排](docs/weekly.png)
+
+每套的中文标题、英文标题、英文正文、数字字体和默认字号都写在[字体与排版规范](references/styles.md)里。中文长段落和表格以 Folio Sans 为主，表格里需要按列比较的数字会用等宽数字。字库随 HTML 一起走，罕见字由设备补字。
+
+## 配色
+
+我会先用「同色对比」选版式，再点「比较配色」。这样很容易看出来，自己到底喜欢剪报，还是单纯喜欢那块粉色。
+
+![同一张剪报封面，三种纸色和墨色](docs/choose.png)
+
+第一次点模板会看到三种搭配。点「查看全部 96 组」可以试 12 组首选、48 组撞色、18 组同色渐变和 18 组三色组合。「自由配色」支持输入自己的色号。
+
+[![全部 96 组配色](docs/palette.png)](docs/palette.png)
 
 ## 安装
 
-需要 Python 3.9+ 和现代桌面浏览器。生成报告只用 Python 标准库。下载好的 HTML 可直接双击打开，无需 Python。
+**想先试用**，下载[中文示例](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html)或[英文示例](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html)，用桌面浏览器打开。两份都可以在本机编辑。英文版的幻灯片使用英文，编辑器菜单保留中文。
+
+**要装给 Agent**，需要 Git 和 Python 3.9 以上版本。在终端执行以下命令。
 
 ```sh
 git clone https://github.com/louiseboo/louise-slides.git
@@ -65,46 +242,62 @@ cd louise-slides
 python3 install.py --agent codex
 ```
 
-Claude Code 用 `python3 install.py --agent claude`，共享技能目录用 `python3 install.py --agent agents`。其他支持 SKILL.md 的 Agent 可指定 `--dir /path/to/skills`。脚本会在目标目录中新建 `louise-slides`，已有同名文件夹时停止，保留原文件。
+| 安装位置 | 在仓库目录执行 |
+|---|---|
+| Codex | `python3 install.py --agent codex` |
+| Claude Code | `python3 install.py --agent claude` |
+| 共享技能目录 | `python3 install.py --agent agents` |
+| 其他支持 SKILL.md 的工具 | `python3 install.py --dir /path/to/skills` |
 
-自带安装器会尝试打开本地预览。加 `--no-open` 只打印路径。直接复制仓库的安装工具可能不运行安装脚本。让 Agent 重新加载技能或新开会话，试试这样说。
+安装器会尝试打开本地预览。用 `--no-open` 可以只打印路径。只复制文件的安装工具可能跳过预览。让 Agent 重新加载技能或新开会话后即可使用。已有同名目录时安装器会停止，升级前请把旧目录移到技能目录以外，保留自己的报告。
 
-> 用 Louise Slides 把这份材料做成汇报。先让我看两套风格，选完再试颜色。
+## 用自己的材料试试
 
-有明确偏好时也可以直接指定。
+把材料交给 Agent，再告诉它你想先看哪一页。
 
-> 用 Louise Slides 做三页搜索项目周报。瑞士网格，石墨电蓝。保留原始数字和负责人。
+> 用 Louise Slides 做这周的项目汇报。先让我用进度表挑版式，负责人和日期都保留。颜色等我看了再选。
 
-## 不用 Agent 也能做
+> 用「烘焙纪实」做产品汇报。门店照片保留完整画面，不要给食品加滤镜。数据页放两组的原始分数。
+
+> 用「技术图解」和海盐蓝做英文版。正文沿用我给的英文，保留 API、P95 和 ms 的写法。
+
+给了风格和配色就能直接生成。两项都没指定时，向导会根据标题和内容关键词推荐同一标签下的两套设计。可以随时切回全部 16 套。
+
+### 直接运行
 
 ```sh
-# 先看 16 套设计。第一次点选后同时看三组配色
-python3 scripts/render.py --preview -o preview.html
-
-# 用周报内容打开选择窗口。确认后，文件写回当前目录
+python3 scripts/render.py --preview -o gallery.html
 python3 scripts/render.py examples/weekly.json --choose -o weekly.html
-
-# 已经有偏好时，直接出一份八页报告
 python3 scripts/render.py examples/product.json --style 粉纸剪报 --palette 深海金橘 -o product.html
-
-# 查看完整模板名和色号
+python3 scripts/render.py examples/english.json --style T --palette 海盐蓝 -o english.html
 python3 scripts/render.py --list
 ```
 
-[输入格式](references/input.md) · [八页示例](examples/product.json) · [三页周报](examples/weekly.json)
+[输入格式](references/input.md) · [中文八页](examples/product.json) · [英文八页](examples/english.json) · [技术周报](examples/weekly.json)
 
-`--choose` 只在本机 127.0.0.1 打开一次性选择页。确认后返回设计偏好并关闭监听，十分钟未操作会输出手动选择版。远程 Agent 可交付 `--preview` 生成的离线文件。编辑器的「另存报告」保留可编辑内容，「导出放映版」只带放映页面。方向键翻页，F 全屏，Esc 退出。
+`--choose` 在本机 127.0.0.1 打开一次性选择页。确认后写入文件并关闭监听。十分钟内没有确认会生成手动选择版。远程 Agent 可以用 `--preview` 生成可下载的 HTML。
 
-## 适用范围
+## 保存和分享
 
-- 完整示例有封面、图解、现场、数据、决策、复盘、进度、安排。可单独生成产品汇报或周报。真实产品报告无现场照片时省略现场页。
-- 数据页比较两组、三项百分比。周报记录 1–5 项进度、3 条安排，按「已通过」统计。金额表、任意页数的自由排版和 PPTX 转换目前没有内置支持。
-- 报告内嵌字库子集。罕见字由系统字体补位，分享前请在放映设备上检查。示例图片和数字均为模拟内容。用户照片以原文件嵌入，请留意照片元数据。
+| 我想做的事 | 编辑器里的操作 |
+|---|---|
+| 下周继续用这套设计 | 保存偏好。下次导入这个 JSON，保留模板、配色、图解和图表设置 |
+| 还要继续改内容 | 另存报告，保留编辑器、数据和图片 |
+| 发给同事放映 | 导出放映版，重新打开核对后再分享 |
+| 翻页或全屏 | 方向键翻页，F 全屏，Esc 退出 |
 
-## 一起把难排的那一页做好
+照片原文件会嵌入 HTML，分享前请检查照片元数据。需要整页现场证据时，上传自己的实拍图。示例照片仅作演示。
 
-最想收到的反馈是 **你试了哪一页，哪里挤了**。欢迎在 [Issues](https://github.com/louiseboo/louise-slides/issues) 贴一份脱敏例子，带上模板名、浏览器和屏幕尺寸。请勿上传真实客户资料或内部报告。
+## 目前能排哪些内容
 
-每套模板有[设计说明](references/styles.md)和[八页排版基准](references/layout)。修改后请跑[验证步骤](tests/README.md)。
+完整样例有封面、图解、现场、数据、决策、复盘、进度、安排。产品汇报可单独生成，未提供现场照片时会略去现场页。周报也可单独生成三页。
 
-代码采用 [MIT](LICENSE)。字体单独遵循 SIL OFL 1.1，详见[字体与素材说明](NOTICES.md)。
+数据页比较两组、三项百分比。周报支持 1–5 个项目、3 项安排，状态为「已通过」、Passed 或 Approved 时计入通过率。金额报表、任意页数的自由排版和 PPTX 转换目前没有内置支持。
+
+## 参与改进
+
+如果某一页在你的材料里排坏了，欢迎在 [Issues](https://github.com/louiseboo/louise-slides/issues) 贴上脱敏后的那一行文字，附上模板名、浏览器和屏幕尺寸。请保留原来的中英文和数字长度，方便复现。
+
+[Skill 入口](SKILL.md) · [模板参数](assets/styles.json) · [字型配置](assets/type.json) · [排版基准](references/layout) · [测试方法](tests/README.md)
+
+感谢 Zara Zhang 的 [Frontend Slides](https://github.com/zarazhangrui/frontend-slides) 带给我的启发。Louise Slides 独立开发。代码采用 [MIT](LICENSE)，内嵌字体遵循 SIL OFL 1.1，详见[字体与素材说明](NOTICES.md)。

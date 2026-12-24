@@ -2,6 +2,9 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
 const assets=JSON.parse($('#assets').textContent),d=JSON.parse($('#data').textContent);
+const en=d.lang==='en';
+const tr=(zh,english)=>en?english:zh;
+const passed=status=>['已通过','passed','approved'].includes(status.trim().toLowerCase());
 for(const key of Object.keys(assets)){
  const [h,b]=assets[key].split(',');const raw=atob(b),u=new Uint8Array(raw.length);
  for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i);
@@ -99,7 +102,7 @@ function typeRun(value){
  const before=m.index,word=m[0],end=before+word.length;
  out+=esc(s.slice(at,before));
  const glued=chinese(s[before-1])&&/^[a-zA-Z0-9%+￥¥$−]/.test(word),trail=chinese(s[end])&&/[a-zA-Z0-9%％]$/.test(word);
- let html=word.replace(/([A-Za-z0-9%％$￥¥°℃+−.,&’'/-]+(?:[ ]?[A-Za-z0-9%％$￥¥°℃+−.,&’'/-]+)*)/g,a=>'<span class="roman'+(/^\d{1,2}$/.test(a)?' twin':'')+'">'+esc(a)+'</span>');
+ let html=word.replace(/([A-Za-z0-9%％$￥¥°℃+−.,&’'/-]+(?:[ ]?[A-Za-z0-9%％$￥¥°℃+−.,&’'/-]+)*)/g,a=>'<span class="roman'+(/^\d{1,2}$/.test(a)?' twin':'')+'">'+esc(a).replace(/(?:[+−-]?\d+(?:[.,:/–-]\d+)*(?:%|％)?)/g,t=>'<span class="digits">'+t+'</span>')+'</span>');
  out+='<span class="unit'+(glued?' pre':'')+(trail?' post':'')+'">'+html+'</span>';at=end
  }
  return out+esc(s.slice(at))
@@ -128,8 +131,8 @@ const logo=(light=false)=>'<div class="brand">'+adaptiveMark(light)+art(light?'w
 
 const mark=(i,cl)=>'<div class="scrap '+cl+'"><div style="transform:translate('+(-50*(i%2))+'%,'+(i>1?-50:0)+'%)">'+art('pieces')+'</div></div>';
 const info=k=>styles.find(r=>r[0]===k),num=n=>String(n).padStart(2,'0');
-const flowName=k=>info(k)[1],photoNotes=()=>d.photo?'':d.sample?'场景示意图':'暂无实拍';
-const sign=()=>fit(d.name,'name'),demo=()=>d.sample?'模拟案例':'';
+const flowName=k=>info(k)[1],photoNotes=()=>d.photo?'':d.sample?tr('场景示意图','Illustration'):tr('暂无实拍','No photo');
+const sign=()=>fit(d.name,'name'),demo=()=>d.sample?tr('模拟案例','Example'):'';
 const manualName=()=>[d.team,demo()].filter(Boolean).join('　');
 const titleArt=()=>d.hero||!d.sample||!/(可颂|牛角|croissant)/i.test(d.title);
 const titleBlock=(title,sub)=>fit(title,'booktitle','h2')+fit(sub,'sub','h3');
@@ -146,7 +149,10 @@ function cover(k){
  if(k==='L')x=pic('couture','fabric')+logo()+fit(word1,'silk left','h2')+fit(word2,'silk right','h2')+fit(b,'sub')+personal;
  if(k==='M')x='<div class="leaf"></div><div class="holes"></div>'+logo()+r+personal+'<div class="pinned">'+pic('pastry','obj')+'</div>'+mark(2,'tape')+(own?'':'<div class="sketch">'+art('blue')+'</div>');
  if(k==='N')x=pic('gallery','bleed')+logo()+'<div class="specimen">01</div>'+r+personal;
- if(k==='F')x=art('paper','bleed torn')+pic('pastry','obj')+mark(2,'tape')+mark(3,'circle')+logo()+r+personal;
+ if(k==='F'){
+  const first=en&&word2?'<h2 class="fit booktitle splitTitle" data-h="190">'+typeRun(word1)+'<br>'+typeRun(word2)+'</h2>'+fit(b,'sub','h3'):r;
+  x=art('paper','bleed torn')+pic('pastry','obj')+mark(2,'tape')+mark(3,'circle')+logo()+first+personal
+ }
  if(k==='G')x=pic('cinema','bleed')+logo(true)+r+personal;
  if(k==='A')x=(own?main+other:'<div class="wood">'+art('blue')+'</div>')+logo()+r+personal+spine(d.team,1);
 
@@ -154,7 +160,7 @@ function cover(k){
 }
 function spine(t,n){return '<div class="spine"><i>'+num(n)+'</i><span>'+esc(t)+'</span>'+art('waves')+'</div>'}
 function hdr(k,p){
- const c=p===4?'过程图解':p===1?'现场记录':p===2?'数据对比':'行动建议';
+ const c=en?['Cover','Field notes','Results','Decision','Method'][p]:p===4?'过程图解':p===1?'现场记录':p===2?'数据对比':'行动建议';
  return '<div class="mast">'+logo(k==='G'||(k==='K'&&p===3))+fit(c,'cap')+fit(num(plan.indexOf(p)+1),'page')+'</div>'+(k==='A'?spine(c,plan.indexOf(p)+1):'')
 }
 function foot(k,p){
@@ -168,12 +174,12 @@ function dataPage(k){
  const [base,test]=d.labels,[item,a,b]=d.stats[0],gap=delta(a,b);
  const x=fit(d.dataTitle,'headline','h2')+fit(d.study,'method');
  const col=(m,v)=>'<div class="bar"><i style="width:'+v+'%"></i></div>';
- const header='<div class="line titles">'+fit((d.metric||'占比'))+'<span></span>'+fit(base)+fit(test)+fit('差值（百分点）')+'</div>';
+ const header='<div class="line titles">'+fit((d.metric||tr('占比','Rate')))+'<span></span>'+fit(base)+fit(test)+fit(tr('差值（百分点）','Gap (pp)'))+'</div>';
  const table='<div class="table">'+header+d.stats.map(([m,v,w])=>'<div class="line">'+fit(m)+'<div class="tracks">'+col(m,v)+col(m,w)+'</div>'+fit(v+'%')+fit(w+'%')+fit(delta(v,w))+'</div>').join('')+'</div>';
- const lead='<div class="lead">'+fit(item)+fit(gap,'keynum')+fit('个百分点')+(k==='F'?mark(3,'circle'):'')+'</div>';
- if(k==='G'||k==='L'||k==='N')return x+'<div class="vlist">'+d.stats.map(([m,v,w],i)=>'<div class="vcol">'+(k==='N'?fit(num(i+1),'fig'):'')+fit(m,'','h3')+'<div class="values">'+[v,w].map((n,j)=>'<div>'+fit(d.labels[j])+fit(n+'%','pct')+'</div>').join('')+'</div>'+fit(delta(v,w)+' 个百分点','change')+'</div>').join('')+'</div>';
+ const lead='<div class="lead">'+fit(item)+fit(gap,'keynum')+fit(tr('个百分点','pp'))+(k==='F'?mark(3,'circle'):'')+'</div>';
+ if(k==='G'||k==='L'||k==='N')return x+'<div class="vlist">'+d.stats.map(([m,v,w],i)=>'<div class="vcol">'+(k==='N'?fit(num(i+1),'fig'):'')+fit(m,'','h3')+'<div class="values">'+[v,w].map((n,j)=>'<div>'+fit(d.labels[j])+fit(n+'%','pct')+'</div>').join('')+'</div>'+fit(delta(v,w)+tr(' 个百分点',' pp'),'change')+'</div>').join('')+'</div>';
  if(k==='J'||k==='F'||k==='K')return x+lead+table;
- if(k==='M')return '<div class="leaf"></div><div class="holes"></div>'+x+table+fit(item+'  '+gap+' 个百分点','memo')+mark(2,'tape');
+ if(k==='M')return '<div class="leaf"></div><div class="holes"></div>'+x+table+fit(item+'  '+gap+tr(' 个百分点',' pp'),'memo')+mark(2,'tape');
  return x+table
 }
 function closePage(k){
@@ -185,7 +191,7 @@ function slide(k,p=page){
  const orig=derived[k]||k,fresh=!!derived[k];
  let body=p===0?(fresh?freshCover(k):cover(k)):hdr(orig,p)+(p===4?drawingPage(orig):p===1?field(orig):p===2?chartPage(orig,ui.chart):closePage(orig))+foot(orig,p);
  if(k==='R'&&p===3)body=body.replace('class="flow headline" data-h="240"','class="flow headline" data-h="133"');
- return '<section aria-label="'+flowName(k)+' '+tabs[p]+'" class="slide '+k+(fresh?' fresh'+(p===0?'':' '+orig):'')+' s'+p+(p===0&&titleArt()?' own':'')+(p===0&&d.title.length>5?' long':'')+(p===1&&d.ratio<1.5?' tall':'')+'">'+body+'</section>'
+ return '<section aria-label="'+(en?['Cover','Field notes','Results','Decision','Method'][p]:flowName(k)+' '+tabs[p])+'" class="slide '+k+(fresh?' fresh'+(p===0?'':' '+orig):'')+' s'+p+(p===0&&titleArt()?' own':'')+(p===0&&d.title.length>5?' long':'')+(p===1&&d.ratio<1.5?' tall':'')+'">'+body+'</section>'
 }
 const rgb=h=>h.slice(1).match(/../g).map(x=>parseInt(x,16));
 function hue(h){let [r,g,b]=rgb(h),m=Math.max(r,g,b),v=m-Math.min(r,g,b);return v===0?0:((m===r?(g-b)/v:m===g?2+(b-r)/v:4+(r-g)/v)*60+360)%360}
@@ -233,7 +239,7 @@ function modal(title,body,act=''){const m=$('#modal');m.innerHTML='<div class="b
 function getVal(path,obj){return path.split('.').reduce((o,i)=>o[i],obj)}
 function fileData(f){return new Promise((yes,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>yes(r.result);r.readAsDataURL(f)})}
 function edit(){
- const input=(k,l,n=26,num=false)=>'<label>'+l+'<input required data-path="'+k+'" '+(num?'type="number" min="0" max="100" step="0.1"':'maxlength="'+n+'"')+' value="'+esc(getVal(k,d))+'"></label>';
+ const input=(k,l,n=26,num=false)=>'<label>'+l+'<input required data-path="'+k+'" '+(num?'type="number" min="0" max="100" step="0.1"':'maxlength="'+(en?2*n:n)+'"')+' value="'+esc(getVal(k,d))+'"></label>';
  const pair=(a,b)=>'<div class="pair">'+a+b+'</div>';
  const file=(k,t)=>'<label>'+t+'<input data-f="'+k+'" type="file" accept="image/png,image/jpeg,image/webp"></label>'+(d[k]?'<label><input id="drop'+k+'" type="checkbox"> 移除现有图片</label>':'');
  modal('修改报告内容','<form id="form">'+pair(input('title','标题',22),input('sub','副标题',30))+pair(input('name','汇报人',18),input('team','团队',14))+'<label><input type="checkbox" id="demo" '+(d.sample?'checked':'')+'> 标注模拟案例</label>'+file('hero','封面照片')+'<small>换成其他食品时，请配上对应产品图。照片按原比例展示，空缺时使用几何线稿。</small><h3>图解</h3>'+input('processTitle','标题',36)+d.process.map((v,i)=>pair(input('process.'+i+'.0','步骤 '+(i+1),8),input('process.'+i+'.1','说明',38))).join('')+'<h3>现场</h3>'+input('sceneTitle','标题',30)+file('photo','现场原图')+d.obs.map((v,i)=>pair(input('obs.'+i+'.0','观察项',6),input('obs.'+i+'.1','记录',25))).join('')+'<h3>数据</h3>'+input('dataTitle','标题',45)+input('study','测评口径',54)+pair(input('labels.0','基准组',14),input('labels.1','比较组',14))+d.stats.map((s,i)=>input('stats.'+i+'.0','指标 '+(i+1),6)+pair(input('stats.'+i+'.1','基准值（%）',6,true),input('stats.'+i+'.2','比较值（%）',6,true))).join('')+'<small>差值按比较组减基准组计算。变更后请同时校对标题、样本和决策。</small><h3>决策</h3>'+input('decision','标题',28)+d.steps.map((s,i)=>pair(input('steps.'+i+'.0','事项',6),input('steps.'+i+'.1','内容',34))).join('')+'<small id="msg">只在本机预览，应用后另存 HTML。</small></form>','应用');
@@ -274,25 +280,25 @@ const libraryKeys=attributes.flatMap(v=>[...v[1]]),groupName=k=>attributeOf(k)[0
 let selectedGroup=d.design?attributes.findIndex(a=>a[1].includes(d.design.ref)):-1;
 
 function weekData(){
- const total=weekly.projects.length,hits=weekly.projects.filter(v=>v[3]==='已通过').length,missing=total-hits;
+ const total=weekly.projects.length,hits=weekly.projects.filter(v=>passed(v[3])).length,missing=total-hits;
  const pct=+(hits/total*100).toFixed(1),prior=+(weekly.prior/weekly.priorTotal*100).toFixed(1);
  const change=+(pct-prior).toFixed(1);
- const title=weekly.headline||(!missing?total+' 个项目全部通过验收':hits===0?total+' 个项目仍待验收':hits+' 项通过验收，'+missing+' 项需跟进');
- return {hits,total,missing,pct,prior,change,title,delta:change===0?'与上周持平':(change>0?'比上周提高 ':'比上周下降 ')+Math.abs(change)+' 个百分点',pending:weekly.projects.filter(v=>v[3]!=='已通过')}
+ const title=weekly.headline||(en?(missing?hits+' passed, '+missing+' open':total+' of '+total+' passed'):!missing?total+' 个项目全部通过验收':hits===0?total+' 个项目仍待验收':hits+' 项通过验收，'+missing+' 项需跟进');
+ return {hits,total,missing,pct,prior,change,title,delta:en?(change===0?'No change':(change>0?'+':'')+change+' pp vs. last week'):change===0?'与上周持平':(change>0?'比上周提高 ':'比上周下降 ')+Math.abs(change)+tr(' 个百分点',' pp'),pending:weekly.projects.filter(v=>!passed(v[3]))}
 }
 function weekSlide(k,n){
  const dark=k==='G'||k==='V',p=n-5;
- const chapter=['本周复盘','项目进度','下周安排'][p];
- return '<section aria-label="'+flowName(k)+' '+chapter+'" class="slide week w'+k+' wp'+p+'"><div class="weekHead"><div class="mark-set '+k+'">'+logo(dark)+'</div>'+fit(weekly.title,'wTitle')+fit(weekly.period,'wPeriod')+fit(weekly.date,'wDate')+'</div><div class="folioBody">'+(p===0?review(k):weekDetail(k,p))+'</div><div class="weekFoot">'+fit(chapter,'wChapter')+fit(weekly.sample?'模拟案例':'','wDemo')+fit(weekly.owner,'wOwner')+'<b>'+num(plan.indexOf(n)+1)+'　/　'+num(plan.length)+'</b></div></section>'
+ const chapter=(en?['Review','Progress','Next week']:['本周复盘','项目进度','下周安排'])[p];
+ return '<section aria-label="'+(en?'':flowName(k)+' ')+chapter+'" class="slide week w'+k+' wp'+p+'"><div class="weekHead"><div class="mark-set '+k+'">'+logo(dark)+'</div>'+fit(weekly.title,'wTitle')+fit(weekly.period,'wPeriod')+fit(weekly.date,'wDate')+'</div><div class="folioBody">'+(p===0?review(k):weekDetail(k,p))+'</div><div class="weekFoot">'+fit(chapter,'wChapter')+fit(weekly.sample?tr('模拟案例','Example'):'','wDemo')+fit(weekly.owner,'wOwner')+'<b>'+num(plan.indexOf(n)+1)+'　/　'+num(plan.length)+'</b></div></section>'
 }
 function editWeek(){
  const formData=structuredClone(weekly);
  while(formData.projects.length<5)formData.projects.push(['','','','','','']);
- const inp=(path,label,max,num=false,optional=false)=>'<label>'+label+'<input '+(optional?'':'required')+' data-w="'+path+'" '+(num?'type="number" min="'+(path==='prior'?0:1)+'" max="'+(path==='target'?100:9999)+'" step="1"':'maxlength="'+max+'"')+' value="'+esc(getVal(path,formData))+'"></label>';
+ const inp=(path,label,max,num=false,optional=false)=>'<label>'+label+'<input '+(optional?'':'required')+' data-w="'+path+'" '+(num?'type="number" min="'+(path==='prior'?0:1)+'" max="'+(path==='target'?100:9999)+'" step="1"':'maxlength="'+(en?2*max:max)+'"')+' value="'+esc(getVal(path,formData))+'"></label>';
  const group=(fields,cl='')=>'<div class="weekFields '+cl+'">'+fields.join('')+'</div>';
  const rows=formData.projects.map((r,i)=>'<section class="projectSlot"><h4><label><input type="checkbox" data-included="'+i+'" '+(i<weekly.projects.length?'checked':'')+'> 项目 '+num(i+1)+'</label></h4>'+group(['项目','环节','进展或卡点','状态','负责人','日期'].map((n,j)=>inp('projects.'+i+'.'+j,n,[10,8,30,5,7,8][j])),'projectLine')+'</section>').join('');
  const plans=weekly.plans.map((r,i)=>'<section><h4>行动 '+num(i+1)+'</h4>'+group(['日期','行动','说明','负责人'].map((n,j)=>inp('plans.'+i+'.'+j,n,[8,12,38,7][j])),'planLine')+'</section>').join('');
- const body='<form id="weekEdit"><div class="wFormTabs">'+['本周复盘','项目进度','下周安排'].map((t,i)=>'<button type="button" data-wtab="'+i+'">'+t+'</button>').join('')+'</div><div data-wpane="0">'+group([inp('title','页眉标题',16),inp('period','期号',9),inp('date','日期范围',20),inp('owner','汇报人',14)])+group([inp('prior','上周通过数',0,true),inp('priorTotal','上周项目数',0,true),inp('target','通过率目标（%）',0,true)])+inp('headline','本周标题（留空则根据项目状态生成）',24,false,true)+inp('summary','本周观察',52)+inp('ask','需要支持',33)+'<label><input type="checkbox" id="weekDemo" '+(weekly.sample?'checked':'')+'> 标注模拟案例</label><label>复盘配图（可选，默认沿用封面照片）<input type="file" id="wphoto" accept="image/jpeg,image/png,image/webp"></label><small>图谱、剪报、画册、图录、早餐特集和纪实封面使用配图，上传的照片完整保留。关闭模拟案例后不再显示示例食物图。</small>'+(weekly.photo?'<label><input id="wclear" type="checkbox"> 移除已上传的照片</label>':'')+'</div><div data-wpane="1">'+inp('detailTitle','项目进度标题',26)+'<small>勾选 1 至 5 个项目。状态填写「已通过」的项目计入通过率，其余计入跟进。首页数字自动更新，文字结论请同步校对。</small>'+rows+'</div><div data-wpane="2">'+inp('planTitle','下周安排标题',26)+plans+inp('decision','待决事项',45)+inp('boundary','执行条件',45)+'</div><p id="wfAlert" role="status"></p></form>';
+ const body='<form id="weekEdit"><div class="wFormTabs">'+['本周复盘','项目进度','下周安排'].map((t,i)=>'<button type="button" data-wtab="'+i+'">'+t+'</button>').join('')+'</div><div data-wpane="0">'+group([inp('title','页眉标题',16),inp('period','期号',9),inp('date','日期范围',20),inp('owner','汇报人',14)])+group([inp('prior','上周通过数',0,true),inp('priorTotal','上周项目数',0,true),inp('target','通过率目标（%）',0,true)])+inp('headline','本周标题（留空则根据项目状态生成）',24,false,true)+inp('summary','本周观察',52)+inp('ask','需要支持',33)+'<label><input type="checkbox" id="weekDemo" '+(weekly.sample?'checked':'')+'> 标注模拟案例</label><label>复盘配图（可选，默认沿用封面照片）<input type="file" id="wphoto" accept="image/jpeg,image/png,image/webp"></label><small>图谱、剪报、画册、图录、早餐特集和纪实封面使用配图，上传的照片完整保留。关闭模拟案例后不再显示示例食物图。</small>'+(weekly.photo?'<label><input id="wclear" type="checkbox"> 移除已上传的照片</label>':'')+'</div><div data-wpane="1">'+inp('detailTitle','项目进度标题',26)+'<small>勾选 1 至 5 个项目。状态填写「已通过」、Passed 或 Approved 的项目计入通过率，其余计入跟进。首页数字自动更新，文字结论请同步校对。</small>'+rows+'</div><div data-wpane="2">'+inp('planTitle','下周安排标题',26)+plans+inp('decision',tr('待决事项','Decision'),45)+inp('boundary',tr('执行条件','Limit'),45)+'</div><p id="wfAlert" role="status"></p></form>';
  modal('修改周报内容',body,'更新内容');
  const panel=i=>{all('[data-wtab]').forEach(b=>markActive(b,b.dataset.wtab==i));all('[data-wpane]').forEach(el=>el.hidden=el.dataset.wpane!=i)};
  panel(page-5);all('[data-wtab]').forEach(b=>b.onclick=()=>panel(+b.dataset.wtab));
@@ -347,22 +353,22 @@ function freshCover(k){
 
 function review(k){
  const v=weekData(), {hits,total,pct,prior,delta,title}=v;
- const metric='<div class="wrStat"><div class="wrStatIntro">'+fit('项目通过率')+fit(hits+' / '+total+' 项','wrRatio')+'</div><div class="wrAmount ' + (pct===100?'threeDigits':Number.isInteger(pct)?'':'decimal') + '">'+pct+'<small>%</small></div><div class="wrScale" style="grid-template-columns:repeat('+total+',1fr)">'+Array.from({length:total},(_,i)=>'<i class="'+(i<hits?'done':'')+'"></i>').join('')+'</div>'+fit(delta,'wrDelta')+'</div>';
+ const metric='<div class="wrStat"><div class="wrStatIntro">'+fit(tr('项目通过率','Pass rate'))+fit(hits+' / '+total+tr(' 项',''),'wrRatio')+'</div><div class="wrAmount ' + (pct===100?'threeDigits':Number.isInteger(pct)?'':'decimal') + '">'+pct+'<small>%</small></div><div class="wrScale" style="grid-template-columns:repeat('+total+',1fr)">'+Array.from({length:total},(_,i)=>'<i class="'+(i<hits?'done':'')+'"></i>').join('')+'</div>'+fit(delta,'wrDelta')+'</div>';
  const h=fit(title,'wrHeadline','h2'),story=block(weekly.summary,'wrCopy',k==='B'?191:'LGNJAMHF'.includes(k)?125:136).replace(/。(?=[^<])/g,'。<wbr>').replace(/。<wbr>/g,weekly.summary.length<=35&&!'HM'.includes(k)?'。<br>':'。'),action=block(weekly.ask,'wrRequest',98);
- const compare='<div class="wrPlot">'+[['上周',prior],['本周',pct],['目标',weekly.target]].map(([n,num],i)=>'<div class="wrPlotRow"><b>'+n+'</b><div><i style="width:'+num+'%"></i></div><strong>'+num+'%</strong></div>').join('')+'</div>';
- const support='<div class="wrSupport"><b>需要支持</b>'+action+'</div>';
+ const compare='<div class="wrPlot">'+[[tr('上周','Prior'),prior],[tr('本周','Now'),pct],[tr('目标','Goal'),weekly.target]].map(([n,num],i)=>'<div class="wrPlotRow"><b>'+n+'</b><div><i style="width:'+num+'%"></i></div><strong>'+num+'%</strong></div>').join('')+'</div>';
+ const support='<div class="wrSupport"><b>'+tr('需要支持','Help needed')+'</b>'+action+'</div>';
  const lead=weekly.headline?block(title,'wrLead','LGJN'.includes(k)?182:218):'<h2 class="wrLead">'+(title.includes('，')?title.split('，').map(t=>fit(t)).join(''):block(title,'',215))+'</h2>';
- const taskList='<div class="wrPending">'+(v.pending.length?v.pending:weekly.projects).slice(0,3).map(([n,step,c,s,owner,time])=>'<div>'+fit(n,'wrItem')+fit(s,'wrState')+fit(time,'wrDue')+'</div>').join('')+((v.pending.length||total)>3?'<small>完整列表见下一页</small>':'')+'</div>';
+ const taskList='<div class="wrPending">'+(v.pending.length?v.pending:weekly.projects).slice(0,3).map(([n,step,c,s,owner,time])=>'<div>'+fit(n,'wrItem')+fit(s,'wrState')+fit(time,'wrDue')+'</div>').join('')+((v.pending.length||total)>3?'<small>'+tr('完整列表见下一页','See next page')+'</small>':'')+'</div>';
  const pic=(weekly.photo||d.hero)?safePhoto(weekly.photo||d.hero,'wrReal'):weekly.sample&&!titleArt()?art(({J:'morning',G:'cinema',L:'couture',N:'gallery',F:'pastry',A:'blue'})[k]||'pastry','wrPic','黄油可颂示意图'):'';
  const main='<div class="wrMain">'+lead+story+'</div>';
- const caption='<div class="wrCaption">'+fit('通过率 '+pct+'%')+fit('上周 '+prior+'%')+'</div>';
+ const caption='<div class="wrCaption">'+fit(tr('通过率 ','Passed ')+pct+'%')+fit(tr('上周 ','Prior ')+prior+'%')+'</div>';
  const box=(layout,html)=>'<div class="wrReview wr-'+layout+'">'+html+'</div>';
  const strip=(a,b)=>'<div class="wrSide">'+a+b+'</div>';
  if(k==='D')return box('decision',main+metric+support);
  if(k==='B')return box('press',h+'<div class="pressGrid">'+strip(story,support)+strip(metric,compare)+'</div>');
  if(k==='C'||k==='K')return box('ledger',h+'<div class="wrLedger">'+metric+compare+'</div>'+strip(story,support));
  if(k==='T'||k==='R')return box('column',strip(lead,story+support)+strip(metric,taskList));
- if(k==='H'||k==='M')return box('journal',h+'<div class="wrScenes">'+strip('<b>01　验收</b>',metric)+strip('<b>02　进展</b>',story+taskList)+strip('<b>03　协作</b>',action+stamp(10))+'</div>');
+ if(k==='H'||k==='M')return box('journal',h+'<div class="wrScenes">'+strip('<b>'+tr('01　验收','01  Results')+'</b>',metric)+strip('<b>'+tr('02　进展','02  Progress')+'</b>',story+taskList)+strip('<b>'+tr('03　协作','03  Next')+'</b>',action+stamp(10))+'</div>');
  if(k==='F'||k==='A')return box('catalog',strip(lead,story+support)+strip('<div class="wrDraw">'+pic+'</div>',pic?caption:metric));
  if('LGNJ'.includes(k)&&pic)return box('photo','<div class="wrMedia">'+pic+'</div>'+strip(lead,caption+story+support));
  if(k==='X'||k==='V')return box('poster','<div class="wrPoster">'+metric+'</div>'+strip(lead,story+support));
@@ -376,18 +382,18 @@ function weekDetail(k,n){
  const title=phase?d.detailTitle:d.planTitle;
  const pane=(content)=>'<div class="wdStage wd-'+layout+'">'+content+'</div>';
  if(phase){
-  const p=d.projects, done=p.filter(v=>v[3]==='已通过').length, pending=p.length-done;
+  const p=d.projects, done=p.filter(v=>passed(v[3])).length, pending=p.length-done;
   const split=layout==='folio'||layout==='poster';
   const segments=title.split(/[，；]/);
   const heading=split?(segments.length===2&&segments.every(t=>t.length<=9)?'<h2 class="wdTitle wdSplit">'+segments.map(s=>fit(s,'wdPhrase')).join('')+'</h2>':block(title,'wdTitle',235)):fit(title,'wdTitle','h2');
-  const metric='<div class="wdMetric"><strong>'+String(pending).padStart(2,'0')+'</strong><span>项待跟进</span><span class="wdDone">'+done+' 项已通过</span></div>';
+  const metric='<div class="wdMetric"><strong>'+String(pending).padStart(2,'0')+'</strong><span>'+tr('项待跟进','open')+'</span><span class="wdDone">'+done+tr(' 项已通过',' passed')+'</span></div>';
   const headline='<div class="wdIntro">'+heading+metric+'</div>';
   const numCol=k!=='D'&&k!=='R'&&k!=='C';
   const tab=layout==='ledger';
-  const keys=tab?['项目','环节','本周进展','状态','责任方','日期']:['项目与环节','本周进展','状态','责任方与日期'];
+  const keys=en?(tab?['Project','Stage','Update','Status','Owner','Date']:['Project / stage','Update','Status','Owner / date']):tab?['项目','环节','本周进展','状态','责任方','日期']:['项目与环节','本周进展','状态','责任方与日期'];
   const cap='<div class="wdHeads wdGrid" role="row">'+keys.map(txt=>'<div role="columnheader">'+txt+'</div>').join('')+'</div>';
   const rows=p.map(([name,step,desc,status,by,date],i)=>{
-   const open=status!=='已通过',no=numCol?sn(i):'';
+   const open=!passed(status),no=numCol?sn(i):'';
    const first='<div class="wdName" role="cell">'+no+'<div class="wdWhat">'+fit(name,'wdSubject')+(tab?'':fit(step,'wdStep'))+'</div></div>';
    const stepNode=tab?'<div role="cell">'+fit(step,'wdStep')+'</div>':'';
    const note='<div role="cell">'+block(desc,'wdNarrative',split?75:tab?71:76)+'</div>';
@@ -395,20 +401,20 @@ function weekDetail(k,n){
    const pair=tab?'<div class="wdWho" role="cell">'+fit(by,'wdOwner')+'</div><div role="cell">'+fit(date,'wdDate')+'</div>':'<div class="wdWho" role="cell">'+fit(by,'wdOwner')+fit(date,'wdDate')+'</div>';
    return '<div class="wdRow wdGrid '+(open?'wdPending':'wdPassed')+'" role="row">'+first+stepNode+note+state+pair+'</div>'
   }).join('');
-  return pane(headline+'<div class="wdRecords'+(numCol?' wdIndexed':'')+'" style="--nrows:'+p.length+'" role="table" aria-label="项目明细">'+cap+rows+'</div>')
+  return pane(headline+'<div class="wdRecords'+(numCol?' wdIndexed':'')+'" style="--nrows:'+p.length+'" role="table" aria-label="'+tr('项目明细','Project details')+'" >'+cap+rows+'</div>')
  }
  const head='<div class="wdIntro">'+fit(title,'wdTitle','h2')+'</div>';
  const slots=d.plans.map(([date,action,desc,owner],i)=>
   '<div class="wdTask" role="listitem"><div class="wdDateBox">'+sn(i)+fit(date,'wdWhen')+'</div><div class="wdNext">'+fit(action,'wdAction','h3')+block(desc,'wdBrief',layout==='spread'?114:87)+'</div>'+fit(owner,'wdUnit')+'</div>'
  ).join('');
- const agenda='<div class="wdAgenda" role="list" aria-label="下周安排">'+slots+'</div>';
+ const agenda='<div class="wdAgenda" role="list" aria-label="'+tr('下周安排','Next week')+'" >'+slots+'</div>';
  const detail=(name,v)=>'<div class="wdCallout"><div class="wdKey">'+name+'</div>'+block(v,'wdValue',layout==='rail'?151:91)+'</div>';
- const decision='<div class="wdDecision">'+detail('待决事项',d.decision)+detail('执行条件',d.boundary)+'</div>';
+ const decision='<div class="wdDecision">'+detail(tr('待决事项','Decision'),d.decision)+detail(tr('执行条件','Limit'),d.boundary)+'</div>';
  return pane(head+agenda+decision)
 }
 
 const markNotes={"D": "中等字重 · 舒展", "B": "略粗 · 紧凑", "K": "略粗 · 紧凑", "T": "中等字重 · 舒展", "C": "细致 · 宽间距", "R": "中等字重 · 舒展", "A": "中等字重 · 均衡", "M": "中等字重 · 均衡", "L": "原字重 · 宽间距", "N": "细致 · 宽间距", "J": "略粗 · 放大", "G": "细致 · 舒展", "F": "略粗 · 放大", "H": "略粗 · 紧凑", "X": "略粗 · 放大", "V": "细致 · 宽间距"};
-const tabs=['封面','现场','数据','决策','图解','复盘','进度','安排'];
+const tabs=en?['Cover','Photo','Data','Decision','Steps','Review','Status','Plan']:['封面','现场','数据','决策','图解','复盘','进度','安排'];
 let page=0,pass=0,playing=false,mono=false;
 const ui=d.design||{pal:swatches[0],ref:'J',tone:'base',lockup:'auto'};
 let tab=ui.pal.mode,free=false,sel=0;
@@ -422,7 +428,7 @@ function paint(p,root=document.documentElement){
 }
 function showDesign(k,n,state=ui){
  const tag=state.lockup==='official'?'official':'auto';
- return slide(k,n).replace('class="slide ', 'data-style="'+k+'" data-tone="base" data-lockup="'+tag+'" class="slide ')
+ return slide(k,n).replace('class="slide ', 'lang="'+(en?'en':'zh-CN')+'" data-style="'+k+'" data-tone="base" data-lockup="'+tag+'" class="slide ')
 }
 function current(p=page){return showDesign(ui.ref,p)}
 const modeNames={classic:'首选',pair:'撞色',mono:'同色渐变',trio:'三色组合'};
@@ -484,12 +490,14 @@ function render(){
  $('#switcher').innerHTML=plan.map((i,ord)=>'<button data-page="'+i+'" aria-pressed="'+(i===page)+'">'+tabs[i]+'</button>').join('');
  $('#thumbs').innerHTML=plan.map((i,ord)=>'<button data-page="'+i+'" aria-pressed="'+(i===page)+'"><span class="frame">'+current(i)+'</span><small>'+num(ord+1)+'　'+tabs[i]+'</small></button>').join('');
  syncMeta();
- $('.credits').textContent=page>=5?((weekly.sample?'模拟案例。':'')+'项目通过率按「已通过」项数占全部项目的比例计算。'):(page===1&&!d.photo?'场景为设计示意图。':page===0&&!d.hero?'封面为设计示意图。':'')+(d.sample?'数据为模拟案例。':'');
+ $('.credits').textContent=page>=5?((weekly.sample?'模拟案例。':'')+'项目通过率按「已通过」、Passed 或 Approved 的项数占全部项目的比例计算。'):(page===1&&!d.photo?'场景为设计示意图。':page===0&&!d.hero?'封面为设计示意图。':'')+(d.sample?'数据为模拟案例。':'');
  all('#big .evidence').forEach(e=>{e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-label','查看原图')});
  watch.disconnect();all('main .frame').forEach(e=>watch.observe(e));measure()
 }
 function syncMeta(){
  $('#mixname').textContent=flowName(ui.ref);
+ const t=catalog[ui.ref].type;
+ $('#typeNote').textContent='中文标题 '+ (t.source||t.zh) +'　英文标题 '+t.en+'　英文正文 '+t.body+'　数字 '+t.numbers;
  $('#caption').textContent=groupName(ui.ref)+'　/　'+ui.pal.name+'　/　'+(ui.lockup==='official'?'标准字标':markNotes[ui.ref]);
 }
 function syncLock(){
@@ -607,7 +615,8 @@ function comparePalette(){
 function instructions(){
  const k=ui.ref;
  const drawingName=drawingChoices.find(a=>a[0]===(ui.drawing==='default'?defaultsArt[derived[k]||k]:ui.drawing))?.[1]||'模板原版';
- return '请制作一份可离线放映的中文 HTML 汇报。采用「'+flowName(k)+'」，主标签为「'+groupName(k)+'」。'+info(k)[5]+'\n'+(ui.lockup==='official'?'使用标准字标。':'使用项目字标，'+markNotes[k]+'，根据版面微调尺寸。')+'\n'+modeNames[ui.pal.mode]+'「'+ui.pal.name+'」 '+ui.pal.c.join(' / ')+'。统一纸张、线条、图表和装饰元素的颜色。'+
+ const t=catalog[k].type;
+ return '请用 Louise Slides 生成'+(en?'英文':'中文')+' HTML 汇报。中文标题用 '+ (t.source||t.zh) +'，英文标题用 '+t.en+'，英文正文用 '+t.body+'，数字用 '+t.numbers+'。采用「'+flowName(k)+'」，主标签为「'+groupName(k)+'」。'+info(k)[5]+'\n'+(ui.lockup==='official'?'使用标准字标。':'使用项目字标，'+markNotes[k]+'，根据版面微调尺寸。')+'\n'+modeNames[ui.pal.mode]+'「'+ui.pal.name+'」 '+ui.pal.c.join(' / ')+'。统一纸张、线条、图表和装饰元素的颜色。'+
  '\n共 '+plan.length+' 页，依次为'+plan.map(i=>tabs[i]).join('、')+'。图表采用'+(chartChoices.find(c=>c[0]===ui.chart)?.[1]||'原版')+'，图解采用'+drawingName+'，插画采用'+ui.icons.map(i=>sketchNames[i]).join('、')+'。'+
  '\n复盘突出结果和差距，进度列明卡点和负责人，安排写清动作与日期。校对中文、英文和数字。保留食物的自然色泽和现场照片的完整构图。'
 }
@@ -702,8 +711,8 @@ function chartPage(k,kind) {
     esc(chartChoices.find(([id])=>kind===id)[1])+'，百分比，差值为比较组减去基准组">'+html+'</div>';
   const nameCell=(r,i)=>'<div class="pl-name">'+(k==='N'?'<i aria-hidden="true">0'+(i+1)+'</i>':'')+
     fit(r.name,'pl-item')+'</div>';
-  const gapText=r=>fit(r.amount+' 个百分点','pl-gaptxt');
-  const headerGap=fit('差值（百分点）','pl-gaphead');
+  const gapText=r=>fit(r.amount+tr(' 个百分点',' pp'),'pl-gaptxt');
+  const headerGap=fit(tr('差值（百分点）','Gap (pp)'),'pl-gaphead');
   const numberCell=(r,t)=>fit(r.values[t],'pl-val pl-v'+t);
   const legend=(v,t)=>'<div class="pl-key pl-k'+t+'"><i aria-hidden="true"></i>'+fit(v)+'</div>';
   const series=legend(base,0)+legend(test,1);
@@ -711,7 +720,7 @@ function chartPage(k,kind) {
   const axis=ticks=>'<div class="pl-axis" aria-hidden="true">'+ticks.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>';
   const rule='<div class="pl-rule" aria-hidden="true"></div>';
   if(kind==='matrix'){
-    const header=[(d.metric||'占比'),base,test,'差值（百分点）'].map(t=>'<th scope="col">'+fit(t)+'</th>').join('');
+    const header=[(d.metric||tr('占比','Rate')),base,test,tr('差值（百分点）','Gap (pp)')].map(t=>'<th scope="col">'+fit(t)+'</th>').join('');
     return wrap('<table class="pl-table"><thead><tr>'+header+'</tr></thead><tbody>'+
       rows.map((r,i)=>'<tr><th scope="row">'+nameCell(r,i)+'</th>'+
         '<td style="--heat:'+r.a*.16+'%">'+numberCell(r,0)+'</td>'+
@@ -730,7 +739,7 @@ function chartPage(k,kind) {
       return '<section class="pl-panel">'+nameCell(r,i)+pair+
         '<div class="pl-chart" aria-hidden="true">'+rule+(column?bars:slope)+'</div>'+gapText(r)+'</section>';
     };
-    return wrap('<div class="pl-top">'+fit((d.metric||'占比'),'pl-kind')+series+'</div>'+
+    return wrap('<div class="pl-top">'+fit((d.metric||tr('占比','Rate')),'pl-kind')+series+'</div>'+
       '<div class="pl-panels">'+axis([...valueAxis].reverse())+rows.map(panel).join('')+'</div>');
   }
   // Diverging bars share one symmetric domain, including all-zero and all-negative series.
@@ -749,7 +758,7 @@ function chartPage(k,kind) {
     return '<i class="pl-cord" style="left:'+Math.min(r.a,r.b)+'%;width:'+Math.abs(r.a-r.b)+'%"></i>'+
       '<i class="pl-start" style="left:'+r.a+'%"></i><i class="pl-end" style="left:'+r.b+'%"></i>';
   };
-  return wrap('<div class="pl-row pl-top">'+fit((d.metric||'占比'),'pl-kind')+axis(ticks)+
+  return wrap('<div class="pl-row pl-top">'+fit((d.metric||tr('占比','Rate')),'pl-kind')+axis(ticks)+
     (changes?fit(base,'pl-hval')+fit(test,'pl-hval'):series)+headerGap+'</div>'+
     rows.map((r,i)=>'<div class="pl-row">'+nameCell(r,i)+
       '<div class="pl-track" aria-hidden="true">'+rule+figure(r)+'</div>'+
@@ -894,6 +903,23 @@ $('#palbook').onclick=()=>{
  all('[data-ink]').forEach(b=>b.onclick=()=>{free=false;familyPick='全部色系';modeMemory.set(tab,ui.pal);choosePal(swatches[+b.dataset.ink]);modalEl.close()})
 };
 
+function showTypeBook(){
+ const examples=pathKeys.map(k=>{
+  const t=catalog[k].type;
+  return '<button data-style="'+k+'" class="typeCard">'+
+   '<span class="typeLabel">'+k+'　'+flowName(k)+'</span>'+
+   '<span class="typeZh">黄油可颂</span><span class="typeEn">Butter Croissant</span>'+
+   '<span class="typeNum">62% → 76%</span>'+
+   '<span class="typeBody">Batch B · Taste test</span>'+
+   '<span class="typeNames">中文标题　'+ (t.source||t.zh) +'<br>英文标题　'+t.en+'<br>英文正文　'+t.body+'<br>数字　　　'+t.numbers+'</span></button>';
+ }).join('');
+ previewDialog('中英文字体 · 点选模板','<div class="typeGrid">'+examples+'</div>');
+ all('.typeCard').forEach(b=>b.onclick=()=>{
+  if(!homeMode){perDesign.set(activeTemplate,copyObj(ui));homeView=page}
+  modalEl.close();openTemplate(b.dataset.style)
+ });
+}
+$('#typeBook').onclick=showTypeBook;
 function validArt(v){return Array.isArray(v)&&v.length===3&&v.every(n=>Number.isInteger(n)&&n>=0&&n<24)}
 if(d.suggest&&!d.design)selectedGroup=attributes.findIndex(g=>g[0]===d.suggest);
 if(d.suggest&&!d.design&&!d.startStyle&&plan[0]===5)homeView=6;
@@ -951,12 +977,15 @@ async function exportShow(){
  frame.querySelectorAll('img').forEach(im=>{if(assetsMap.has(im.src))im.src=assetsMap.get(im.src)});
  frame.classList.toggle('isActive',i===0);return frame.outerHTML
  });
- const style='<style>'+document.querySelector('style').textContent+
+ const type=catalog[ui.ref].type;
+ const fonts=new Set(['Folio Sans','Folio Serif','Folio Note',type.zh,type.en,type.body,type.numbers]);
+ const compact=document.querySelector('style').textContent.replace(/@font-face\{font-family:"([^"]+)"[^}]*\}/g,(rule,family)=>fonts.has(family)?rule:'');
+ const style='<style>'+compact+
  '@media screen{body{margin:0;display:grid;place-items:center;background:#111214;overflow:hidden;min-height:100dvh;touch-action:pan-y}.viewOnly#pagesPrint{display:block;position:relative;width:min(100vw,177.77778dvh);aspect-ratio:16/9;isolation:isolate}.viewOnly .frame{position:absolute;inset:0;visibility:hidden;pointer-events:none}.viewOnly .frame.isActive{visibility:visible;pointer-events:auto}}@media print{#pagesPrint .slide{transform:none!important}#inks{display:block!important;position:absolute;top:0;width:0;height:0}}'+
  '</style>';
- const name=d.title+'_'+flowName(ui.ref);
+ const name=d.title+'_'+(en?ui.ref:flowName(ui.ref));
  const lit=['fontLicense','typeLicense'].map(id=>$('#'+id)?.outerHTML||'').join('');
- const txt='<!doctype html><html lang="zh-CN" style="'+esc(document.documentElement.style.cssText)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(name)+'</title>'+style+'</head><body>'+$ ('#inks').outerHTML+'<div id="pagesPrint" class="viewOnly">'+list.join('')+'</div>'+lit+'<scr'+'ipt>('+readOnlyViewer.toString()+')();</scr'+'ipt></body></html>';
+ const txt='<!doctype html><html lang="'+(en?'en':'zh-CN')+'" style=" '+esc(document.documentElement.style.cssText)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(name)+'</title>'+style+'</head><body>'+$ ('#inks').outerHTML+'<div id="pagesPrint" class="viewOnly">'+list.join('')+'</div>'+lit+'<scr'+'ipt>('+readOnlyViewer.toString()+')();</scr'+'ipt></body></html>';
  download(name.replace(/[\\/:*?"<>|]/g,'')+'_放映.html',txt,'text/html;charset=utf-8');
  setNote('已导出全部 '+plan.length+' 页。点击或按方向键翻页，按 F 全屏。')
  }catch{setNote('放映文件未生成，请重新打开再试。')}
