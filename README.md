@@ -1,8 +1,8 @@
 # Louise Slides
 
-把 Markdown、周报和提案做成一份**离线 HTML 幻灯片**。16 套版式，96 组配色，专为中文、英文和数字混排设计。
+把 Markdown、周报和提案做成一份**离线 HTML 幻灯片**。这款 Skill 为中文、英文和数字混排设计，提供 [16 套版式](#八种性格) 和 [96 组配色](#自由配色)。
 
-**[下载模板库](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html)** · [下载 10 页成品](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html) · [安装](#安装) · [自由配色](#自由配色) · [选风格](#八种性格) · [English](README.en.md)
+**[下载模板](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html)** · [看成品](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html) · [安装](#安装) · [自由配色](#自由配色) · [EN](README.en.md)
 
 <p><a href="docs/report-F.jpg"><img src="docs/report-F.jpg" width="49%" alt="产品评审，两个改动先试，一个窗口保留"></a>
 <a href="docs/weekly.png"><img src="docs/weekly.png" width="49%" alt="技术周报，搜索 P95 从 480 ms 降至 320 ms，另有两项待回归"></a><br>
@@ -18,8 +18,8 @@
 ```text
 请给当前 Agent 安装 Louise Slides。
 https://github.com/louiseboo/louise-slides
-打开自带的 preview.html，等我选好风格和配色，
-再用我的材料做报告。
+打开自带的 preview.html。
+等我选好风格和配色，再用我的材料做报告。
 ```
 
 <details>
@@ -62,13 +62,13 @@ Antigravity 默认装到 `~/.gemini/config/skills`。安装器会尝试打开模
 
 试试动图里的 **F 粉纸剪报**。在封面把主色调成靛蓝，强调色调成粉色。再切到 **数据**，加上第三个色号。底纸变成浅杏黄，圈出「+14」的那笔粉色还在。
 
-[![在 F 粉纸剪报中，在封面设置靛蓝和粉色，切到数据页用杏黄改变底色，最后指向保存偏好](docs/custom-colors.gif)](docs/custom-colors.gif)
+[![在 F 粉纸剪报的封面设置靛蓝和粉色，切到数据页用杏黄改变底色，最后指向保存偏好](docs/custom-colors.gif)](docs/custom-colors.gif)
 
-| 组合 | 从左到右填色号 | 下载 |
-|---|---|---|
-| <img src="docs/palettes/mono.png" width="87" alt="靛蓝渐变"> 同色渐变 | `#3347A4`　主色自动生成深浅层次 | [一色](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/mono.json) |
-| <img src="docs/palettes/pair.png" width="87" alt="靛蓝和粉色"> 撞色 | `#3347A4`　`#FF83AC`　粉色作强调色 | [双色](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/pair.json) |
-| <img src="docs/palettes/trio.png" width="87" alt="靛蓝、粉色和杏黄"> 三色组合 | `#3347A4`　`#FF83AC`　`#FFD880`　杏黄作辅助色 | [三色](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/trio.json) |
+| 下载 | 色号从左到右填写 |
+|---|---|
+| <a href="https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/mono.json"><img src="docs/palettes/mono.png" width="87" alt="靛蓝渐变"><br>渐变</a> | `#3347A4`<br>用主色生成渐变。 |
+| <a href="https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/pair.json"><img src="docs/palettes/pair.png" width="87" alt="靛蓝和粉色"><br>撞色</a> | `#3347A4` `#FF83AC`<br>粉色圈出重点。 |
+| <a href="https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/trio.json"><img src="docs/palettes/trio.png" width="87" alt="靛蓝、粉色和杏黄"><br>三色</a> | `#3347A4` `#FF83AC` `#FFD880`<br>加杏黄，内页底纸更暖。 |
 
 - **想试另一种搭配**，点「取互补色」生成强调色，点「交换」对调主色和强调色。选中某一格，拖动彩条就能调它的色相。
 - **想保留颜色换版式**，点「同色对比」看同组的两套模板。要保留版式换颜色，点「比较配色」。
@@ -107,7 +107,7 @@ Antigravity 默认装到 `~/.gemini/config/skills`。安装器会尝试打开模
 
 ## 同一页，三种讲法
 
-打开[预约取货改版](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html)，翻到第 2 页。选「松墨樱粉」，勾选「固定配色」，就能用同一组颜色试完 16 套版式。先看 D、M、F。
+打开[10 页成品《预约取货改版》](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html)，翻到第 2 页。选「松墨樱粉」，勾选「固定配色」，就能用同一组颜色试完 16 套版式。先看 D、M、F。
 
 <p><a href="docs/report-D.jpg"><img src="docs/report-D.jpg" width="32%" alt="D 极简决策，判断条件对齐"></a>
 <a href="docs/report-M.jpg"><img src="docs/report-M.jpg" width="32%" alt="M 试味手账，归为两项试做、一项保留"></a>

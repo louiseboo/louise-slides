@@ -1,8 +1,8 @@
 # Louise Slides
 
-Turn a project update, proposal or research brief into **one offline HTML presentation**. Choose from 16 layouts and 96 palettes, with typography for Chinese, English and numbers on the same slide.
+A presentation skill that turns a project update, proposal or research brief into **one offline HTML deck**. Choose from [16 layouts](#eight-personalities) and [96 palettes](#custom-colors), with typography for Chinese, English and numbers on the same slide.
 
-**[Download the gallery](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html)** · [10-slide report](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html) · [Install](#try-it) · [Custom colors](#custom-colors) · [16 styles](#eight-personalities) · [中文](README.md)
+**[Gallery](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html)** · [Report](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html) · [Install](#try-it) · [Colors](#custom-colors) · [中文](README.md)
 
 <p><a href="docs/campaign-en.png"><img src="docs/campaign-en.png" width="49%" alt="Email subject line test with a 20% and a 28% open rate"></a>
 <a href="docs/weekly.png"><img src="docs/weekly.png" width="49%" alt="Engineering update with Chinese text, API latency in ms and QA owners"></a><br>
@@ -61,11 +61,11 @@ Try **F · Paper Collage**. Use indigo and pink on the cover, then switch to **D
 
 [![The Paper Collage editor starts with indigo, adds pink and then adds apricot to the data page. The pointer shows the controls used.](docs/custom-colors.gif)](docs/custom-colors.gif)
 
-| Mode | HEX codes from left to right | Download |
-|---|---|---|
-| <img src="docs/palettes/mono.png" width="87" alt="Indigo gradient"> 同色渐变 | `#3347A4` sets the base for a gradient | [One](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/mono.json) |
-| <img src="docs/palettes/pair.png" width="87" alt="Indigo and pink"> 撞色 | `#3347A4` `#FF83AC` with a pink accent | [Two](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/pair.json) |
-| <img src="docs/palettes/trio.png" width="87" alt="Indigo, pink and apricot"> 三色组合 | `#3347A4` `#FF83AC` `#FFD880` with apricot as a supporting color | [Three](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/trio.json) |
+| JSON | HEX codes from left to right |
+|---|---|
+| <a href="https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/mono.json"><img src="docs/palettes/mono.png" width="87" alt="Indigo gradient"><br>Mono</a> | `#3347A4`<br>同色渐变 · One color creates a range of tones. |
+| <a href="https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/pair.json"><img src="docs/palettes/pair.png" width="87" alt="Indigo and pink"><br>Pair</a> | `#3347A4` `#FF83AC`<br>撞色 · Use indigo for titles and pink for highlights. |
+| <a href="https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/trio.json"><img src="docs/palettes/trio.png" width="87" alt="Indigo, pink and apricot"><br>Trio</a> | `#3347A4` `#FF83AC` `#FFD880`<br>三色组合 · Keep the titles and highlights, then add apricot to the paper. |
 
 - **Tune a color.** Select a field and drag the hue slider. Use 取互补色 for a complementary accent or 交换 to swap the first two colors.
 - **Compare designs.** 同色对比 keeps the colors while comparing two styles in the same pair. 比较配色 keeps the layout and previews other palettes.
