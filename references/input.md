@@ -16,7 +16,13 @@
 
 `icons` 是按步骤排列的三个编号。0–11 是烤箱、打蛋器、擀面杖、外带杯、计时器、麦穗、厨房秤、温度计、面包刀、纸袋、记录夹、咖啡枝。12–23 是检索、分析、审核、目标、交付、时间、趋势、预算、文件、协同、日程、迭代。默认使用通用线条，`"art": "food"` 启用食品图解默认值。
 
-`--chart` 可选 native、column、dumbbell、diff、horizontal、matrix、slope。`--diagram` 可选 default、folio、strip、offset、road。指定的选择优先。`--trait` 仅决定初始推荐，`--style` 固定初始版式，`--palette` 按唯一名称匹配。选项保存在生成文件内。
+`--chart` 可选 native、column、dumbbell、diff、horizontal、matrix、slope。`--diagram` 可选 default、folio、strip、offset、road。指定的选择优先。`--trait` 仅决定初始推荐，`--style` 固定初始版式，`--palette` 接受预设名或「复制给 AI」中的色号。选项保存在生成文件内。
+
+预设用全名，例如 `--palette 松墨樱粉`。自选色按主色、强调色、辅助色的顺序写，每个色号都用六位 HEX。用 `/` 分开，给整组加引号。一个色号生成同色渐变，两个生成撞色，三个生成三色组合。这个写法也适用于 Markdown、通用报告和周报。
+
+```sh
+python3 scripts/render.py examples/report.md --style F --palette '#3347A4 / #FF83AC / #FFD880' -o custom.html
+```
 
 示范布局在桌面 Chromium 校验。手机打开编辑器或导出的放映版，可在原画面下阅读本页正文。超长英文、罕见汉字、极端图片比例需在目标设备复核。
 

@@ -1,0 +1,23 @@
+{
+  "pal": {
+    "name": "自选三色组合",
+    "mode": "trio",
+    "c": [
+      "#3347A4",
+      "#FF83AC",
+      "#FFD880"
+    ]
+  },
+  "ref": "F",
+  "tone": "base",
+  "lockup": "auto",
+  "icons": [
+    0,
+    4,
+    10
+  ],
+  "chart": "native",
+  "drawing": "default",
+  "origin": "F",
+  "version": 3
+}

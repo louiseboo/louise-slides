@@ -99,7 +99,15 @@ async function main() {
     await p.waitForSelector('html[data-ready=yes]');
     const ids = await p.locator('#style option').evaluateAll((els) => els.map((e) => e.value));
     assert.equal(ids.length, 16);
-    assert.equal(await p.locator('#pal option').count(), 96);
+    const options = await p.locator('#pal option').evaluateAll((els) => els.map((e) => e.value));
+    const custom = options.filter((v) => /^自选(同色渐变|撞色|三色组合)$/.test(v));
+    assert.equal(new Set(options).size, options.length);
+    assert.equal(options.length - custom.length, 96);
+    assert.ok(custom.length <= 1);
+    if (custom.length) {
+      assert.equal(await p.inputValue('#pal'), custom[0]);
+      assert.ok(await p.locator('#lock').isChecked());
+    }
     const one = process.env.SINGLE;
     await p.keyboard.press('ArrowRight');
     assert.equal(await p.locator('#jump').inputValue(), '1');

@@ -169,8 +169,17 @@ def choose_design(d, style, palette):
         check(code, '未知模板，请运行 --list')
         d['startStyle'] = code
     if palette:
-        check(any(p['name'] == palette for p in PALETTES), '未知配色，请运行 --list')
-        d['startPalette'] = palette
+        if any(p['name'] == palette for p in PALETTES):
+            d['startPalette'] = palette
+        else:
+            # Accept the HEX sequence from the gallery's “复制给 AI” button.
+            colors = [s.strip().upper() for s in palette.split('/')]
+            check(1 <= len(colors) <= 3 and all(re.fullmatch(r'#[0-9A-F]{6}', c) for c in colors),
+                  '请使用 --list 中的配色名，或用 / 分隔 1 至 3 个 #RRGGBB 色号')
+            mode, name = {1: ('mono', '自选同色渐变'), 2: ('pair', '自选撞色'),
+                          3: ('trio', '自选三色组合')}[len(colors)]
+            d['customPalette'] = {'name': name, 'mode': mode, 'c': colors}
+            d['startPalette'] = name
     return d
 
 
@@ -240,7 +249,7 @@ def main():
     p.add_argument('-o','--output', type=Path, default=Path('louise-slides.html'))
     p.add_argument('--lang', choices=['zh-CN','en'], help='Slide labels only. Supply content in the desired language.')
     p.add_argument('--style')
-    p.add_argument('--palette')
+    p.add_argument('--palette', help='Preset name or 1–3 #RRGGBB colors separated by / (quote the whole value)')
     p.add_argument('--chart', choices=CHARTS)
     p.add_argument('--diagram', choices=DIAGRAMS)
     p.add_argument('--trait')
@@ -290,13 +299,15 @@ def main():
             d[k] = getattr(args,k)
     if args.preview:
         d['intro'] = True
-    if args.trait or args.choose or (args.source and not args.style):
+    if args.trait or args.choose or (args.source and not args.style and not args.preview):
         d['suggest'] = recommend(d,args.trait)
     out.parent.mkdir(parents=True, exist_ok=True)
     if args.choose:
         from picker import choose
         choice = choose(gallery(picker=True), args.no_open)
         if choice:
+            d.pop('customPalette', None)
+            d.pop('startPalette', None)
             d.update(design=choice, startStyle=choice['ref'])
             print('已选择', STYLES[choice['ref']]['name'], choice['pal']['name'], flush=True)
         else:

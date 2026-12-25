@@ -850,7 +850,7 @@ const homeUI=$('#home'),perDesign=new Map();
 let homeMode=false,activeTemplate=ui.origin||ui.ref||'J',homeView=plan[0];
 function resetSpec(k){
  const {palette:name,diagram:layout,chart}=catalog[k];
- const pal=swatches.find(p=>p.name===(d.startPalette||name));
+ const pal=d.customPalette||swatches.find(p=>p.name===(d.startPalette||name));
  const drawing=layout===defaultsArt[derived[k]||k]?'default':layout;
  return {tone:'base',lockup:'auto',ref:k,origin:k,icons:initIcons.slice(),pal:copyObj(pal),chart:d.chart||chart,drawing:d.diagram||drawing}
 }
@@ -891,8 +891,10 @@ function openTemplate(k,fromSave=false){
  ui.ref=k;activeTemplate=k;ui.origin=k;ui.tone='base';if(fromSave||selectedGroup!==-1)selectedGroup=attributes.indexOf(attributeOf(k));ui.chart=ui.chart||resetSpec(k).chart;ui.drawing=ui.drawing||resetSpec(k).drawing;
  page=fromSave?plan[0]:(plan.includes(homeView)?homeView:plan[0]);homeMode=false;homeUI.hidden=true;$('main').hidden=false;document.body.classList.remove('onHome');
  $('#tiles').innerHTML='';$('#editorTitle').textContent=templateLabel(k);
- tab=ui.pal.mode;familyPick='全部色系';slicePage=Math.max(0,Math.floor(pool().findIndex(v=>v.name===ui.pal.name)/12));free=false;modeMemory.clear();
+ tab=ui.pal.mode;familyPick='全部色系';slicePage=Math.max(0,Math.floor(pool().findIndex(v=>v.name===ui.pal.name)/12));
+ free=tab!=='classic'&&!swatches.some(p=>p.name===ui.pal.name&&p.mode===tab);modeMemory.clear();
  $('#notice').textContent='';personality();palSelector();render();
+ if(fromSave)firstLook=false;
  if(firstLook){
   firstLook=false;
   requestAnimationFrame(()=>{if(!homeMode&&!modalEl.open)tryColors()});
@@ -967,7 +969,6 @@ if(d.picker && location.hostname==='127.0.0.1'){
 if(d.design)openTemplate(activeTemplate,true);
 else if(d.startStyle){
  Object.assign(ui,resetSpec(d.startStyle));
- if(d.startPalette)ui.pal=copyObj(swatches.find(p=>p.name===d.startPalette));
  if(d.chart)ui.chart=d.chart;
  if(d.diagram)ui.drawing=d.diagram;
  openTemplate(ui.ref,true);

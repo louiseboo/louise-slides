@@ -27,6 +27,17 @@ class RenderTests(unittest.TestCase):
             launch.assert_called_once_with(page.as_uri())
             build.assert_not_called()
 
+    def test_english_preview_starts_with_all_styles(self):
+        from unittest.mock import patch
+        out = self.file.with_suffix('.html')
+        args = ['render.py', str(ROOT/'examples/english.json'), '--preview', '-o', str(out)]
+        with patch.object(sys, 'argv', args), patch.object(render, 'assemble', side_effect=render.script_data):
+            render.main()
+        data = render.load(out)
+        self.assertEqual(data['lang'], 'en')
+        self.assertTrue(data['intro'])
+        self.assertNotIn('suggest', data)
+
     def test_weekly_picker_uses_official_gallery(self):
         from unittest.mock import patch
         out = self.file.with_suffix('.html')
@@ -48,6 +59,25 @@ class RenderTests(unittest.TestCase):
             d = render.prepare(render.DEMO,name['name'],name['palette'])
             self.assertEqual(d['startStyle'],code)
             self.assertEqual(d['pages'],[0,4,1,2,3,5,6,7])
+
+    def test_gallery_color_codes(self):
+        for value, mode, count in [
+            ('#3347a4', 'mono', 1),
+            ('#3347A4 / #FF83AC', 'pair', 2),
+            ('#3347A4 / #FF83AC / #FFD880', 'trio', 3),
+        ]:
+            for src in (render.DEMO, ROOT/'examples/weekly.json', ROOT/'examples/report.md',
+                        ROOT/'examples/report.json'):
+                d = render.prepare(src, 'F', value)
+                p = d['customPalette']
+                self.assertEqual(p['c'], ['#3347A4', '#FF83AC', '#FFD880'][:count])
+                self.assertEqual((p['mode'], d['startPalette']), (mode, p['name']))
+        self.assertEqual(len(render.PALETTES), 96)
+        self.assertNotIn('customPalette', render.prepare(render.DEMO, 'F', '松墨樱粉'))
+        for invalid in ('#111', '#11223Z', '#3347A4 / ', 'bad', '#111111/#222222/#333333/#444444',
+                        '#3347A4<script>', '#3347A4/###'):
+            with self.assertRaises(ValueError):
+                render.prepare(render.DEMO, 'F', invalid)
 
     def test_week(self):
         d = render.prepare(ROOT/'examples/weekly.json')

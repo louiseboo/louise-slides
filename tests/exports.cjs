@@ -85,7 +85,33 @@ async function run() {
       await q.close();
     }
     if (process.argv[3]) {
-      await p.goto(file(process.argv[3]));
+      const gallery = file(process.argv[3]);
+      await p.goto(gallery);
+      await p.click('[data-template="F"]');
+      await p.waitForSelector('#modal[open]');
+      assert.equal(await p.locator('[data-try]').count(), 3);
+      await p.keyboard.press('Escape');
+      await p.click('#free');
+      await p.click('#palnav [data-mode="trio"]');
+      const colors = ['#3347A4', '#FF83AC', '#FFD880'];
+      for (const [i, hex] of colors.entries()) await p.fill('#hex' + i, hex);
+      await p.click('#prefs');
+      const prefs = path.join(dir, 'colors.json');
+      const pending = p.waitForEvent('download');
+      await p.click('#apply');
+      await (await pending).saveAs(prefs);
+      assert.deepEqual(JSON.parse(await fs.readFile(prefs, 'utf8')).pal.c, colors);
+      // Import on a fresh gallery before clicking a template.
+      await p.reload();
+      await p.setInputFiles('#infile', prefs);
+      await p.waitForSelector('#hex2');
+      assert.equal(await p.locator('#modal').isVisible(), false);
+      for (const [i, hex] of colors.entries()) assert.equal(await p.inputValue('#hex' + i), hex);
+      await p.click('#compare');
+      await p.click('[data-sibling="H"]');
+      await p.click('#prefs');
+      assert.ok((await p.inputValue('#preftext')).includes(colors.join(' / ')));
+      await p.reload();
       for (const code of ['M', 'F', 'K']) {
         if (!(await p.locator('[data-template="' + code + '"]').count()))
           await p.locator('[data-group="-1"]').click();

@@ -180,12 +180,14 @@ def assemble(data, assets, styles, palettes, uri, script_data):
         if group not in routes:
             routes[group] = plan(dict(style=k, sections=d["sections"]))["pages"]
         style.update(type=typ[k], route=group)
-    if d.get("design"):
-        d["startStyle"] = d["design"]["ref"]
-        selected = d["design"]["pal"]
+    selected = d.pop("customPalette", None)
+    design = d.pop("design", None)
+    if design:
+        d["startStyle"] = design["ref"]
+        selected = design["pal"]
+    if selected:
         d["startPalette"] = selected["name"]
         palettes = [p for p in palettes if p["name"] != selected["name"]] + [selected]
-        d.pop("design")
     code = d.get("startStyle") or "D"
     if d.get("presentation"):
         catalog = {code: catalog[code]}

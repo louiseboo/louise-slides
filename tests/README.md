@@ -18,6 +18,8 @@ With Playwright's own Chromium installed, omit `CHROME=1`. The check loads all 3
 
 For a deliberate layout change, inspect cover, diagram, photo, data, decision, review, progress and plan at presentation size first. After visual review, regenerate using `CHROME=1 node tests/layout.cjs gallery.html --record` and inspect changes to `references/layout` and `references/styles.md` before committing.
 
+The optional gallery argument to `tests/exports.cjs` also exercises the first palette dialog, a custom three-color download, import on a fresh gallery and a side-by-side style switch.
+
 ## Manual integration check
 
 1. Run `python3 install.py --dir ./dist/skills` on a desktop. The gallery opens. Choose 粉纸剪报 and confirm three color previews appear. Select 深海金橘 and check the photo keeps its original color.

@@ -1,236 +1,210 @@
 # Louise Slides
 
-A presentation skill for mixed Chinese and English reports. Pick a design in the official gallery, then turn a Markdown outline or structured report into a single offline HTML file.
+Turn a project update, proposal or research brief into **one offline HTML presentation**. Choose from 16 layouts and 96 palettes, with typography for Chinese, English and numbers on the same slide.
 
-[Download the English sample](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html) · [中文](README.md) · [Install](#try-it) · [Type specimens](docs/typography.png)
+**[Download the gallery](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html)** · [10-slide report](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html) · [Install](#try-it) · [Custom colors](#custom-colors) · [16 styles](#eight-personalities) · [中文](README.md)
 
-![The paper collage style in five color settings](docs/demo.gif)
+<p><a href="docs/campaign-en.png"><img src="docs/campaign-en.png" width="49%" alt="Email subject line test with a 20% and a 28% open rate"></a>
+<a href="docs/weekly.png"><img src="docs/weekly.png" width="49%" alt="Engineering update with Chinese text, API latency in ms and QA owners"></a><br>
+<a href="docs/budget.png"><img src="docs/budget.png" width="49%" alt="Budget review showing two quotes and a spending cap"></a>
+<a href="docs/styles/G/README.md"><img src="docs/styles/G/en.jpg" width="49%" alt="A photographic product cover from Bakery Documentary"></a></p>
 
-I work in food R&D. An early version of one of my slides had a gorgeous black-and-white shot of a baker. Flour hung in the air. Light fell across the baker’s fingers. There was just one problem. The croissant was gray, too.
-
-[![The crust stays golden in Bakery Documentary](docs/styles/G/en.jpg)](docs/styles/G/README.md)
-
-I had used [Zara Zhang’s Frontend Slides](https://github.com/zarazhangrui/frontend-slides) for a long time. I wanted to keep the experience of choosing a layout by looking at it. For my own reports I also needed Chinese characters, English product names and percentages to sit comfortably on the same line. Then I tried putting a weekly progress table into two of my favorite designs. Both fell apart.
-
-Now the gallery lets you compare the same eight slides across sixteen styles. Start with whichever page usually gives you trouble.
-
-## One proposal, three ways to read it
-
-The same three changes to a pickup service, in the same colors. Click a slide to see the type at full size.
-
-| D · Executive Brief | M · Tasting Journal | F · Paper Collage |
-|---|---|---|
-| [![Aligned decision criteria](docs/report-D.jpg)](docs/report-D.jpg) | [![Two trials and one safeguard](docs/report-M.jpg)](docs/report-M.jpg) | [![One proposal per clipping](docs/report-F.jpg)](docs/report-F.jpg) |
-| Compare the criteria in one column | See which two changes to test | Discuss one proposal at a time |
-
-[Open the Chinese sample report](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html) · [Markdown outline](examples/report.md) · [Structured input](examples/report.json) · [All 13 content types](references/reports.md)
-
-## Eight personalities
-
-[Direct](#direct) · [Analytical](#analytical) · [Measured](#measured) · [Curious](#curious) · [Elegant](#elegant) · [Warm](#warm) · [Playful](#playful) · [Bold](#bold)
-
-Each pair below shows an English cover and a Chinese interior page. Click the name for a full walkthrough. The editor controls are in Chinese. Choose `lang: en` in the input JSON for English slide labels and supply your own English text. All example data are simulated.
-
-### Direct
-
-#### [D · Executive Brief](docs/styles/D/README.md)
-
-Put the decision in the headline. Three ruled columns hold the stores, the measures and the condition for rollout. The short line on the cover returns as the divider.
-
-<p><a href="docs/styles/D/en.jpg"><img width="49%" src="docs/styles/D/en.jpg" alt="Executive Brief cover"></a>
-<a href="docs/styles/D/05.jpg"><img width="49%" src="docs/styles/D/05.jpg" alt="Executive Brief · 决策 · Decision"></a></p>
-
-Chinese **Chill G Sans** · English headings Manrope · Body Manrope · Figures Inter
-
-#### [B · Business Bulletin](docs/styles/B/README.md)
-
-The first slide already carries all three results. The table puts the two raw scores beside each change, so a reader can trace the 14-point gain back to 62% and 76%.
-
-<p><a href="docs/styles/B/en.jpg"><img width="49%" src="docs/styles/B/en.jpg" alt="Business Bulletin cover"></a>
-<a href="docs/styles/B/04.jpg"><img width="49%" src="docs/styles/B/04.jpg" alt="Business Bulletin · 数据 · Results"></a></p>
-
-Chinese **Chill Duan Hei Song** · English headings Newsreader · Body Work Sans · Figures Roboto Mono
-
-### Analytical
-
-#### [K · Swiss Grid](docs/styles/K/README.md)
-
-A shared zero makes the heights of all three pairs comparable. Strong left edges and tabular figures also work for a dense engineering update with P95 latency and owners.
-
-<p><a href="docs/styles/K/en.jpg"><img width="49%" src="docs/styles/K/en.jpg" alt="Swiss Grid cover"></a>
-<a href="docs/styles/K/04.jpg"><img width="49%" src="docs/styles/K/04.jpg" alt="Swiss Grid · 数据 · Results"></a></p>
-
-Chinese **Folio Sans** · English headings Inter · Body Inter · Figures Inter
-
-#### [T · Technical Drawing](docs/styles/T/README.md)
-
-The two dots at 74% and 75% almost touch. Compare that with the long connector above them. The dial on the cover and the timeline on page two introduce that same precision.
-
-<p><a href="docs/styles/T/en.jpg"><img width="49%" src="docs/styles/T/en.jpg" alt="Technical Drawing cover"></a>
-<a href="docs/styles/T/04.jpg"><img width="49%" src="docs/styles/T/04.jpg" alt="Technical Drawing · 数据 · Results"></a></p>
-
-Chinese **Chill DIN Gothic** · English headings IBM Plex Sans · Body IBM Plex Sans · Figures Roboto Mono
-
-### Measured
-
-#### [C · Financial Yearbook](docs/styles/C/README.md)
-
-The dark cover opens onto a light ledger. Two shaded rows keep unresolved work in sight as the eye travels from the project name to the owner and the date.
-
-<p><a href="docs/styles/C/en.jpg"><img width="49%" src="docs/styles/C/en.jpg" alt="Financial Yearbook cover"></a>
-<a href="docs/styles/C/07.jpg"><img width="49%" src="docs/styles/C/07.jpg" alt="Financial Yearbook · 进度 · Progress"></a></p>
-
-Chinese **Folio Serif** · English headings Libre Baskerville · Body Libre Baskerville · Figures Inter
-
-#### [R · Classic Bulletin](docs/styles/R/README.md)
-
-The centered title and fine border give way to numbered clauses. A colleague reading the deck later can find the exact condition you called “point two.”
-
-<p><a href="docs/styles/R/en.jpg"><img width="49%" src="docs/styles/R/en.jpg" alt="Classic Bulletin cover"></a>
-<a href="docs/styles/R/05.jpg"><img width="49%" src="docs/styles/R/05.jpg" alt="Classic Bulletin · 决策 · Decision"></a></p>
-
-Chinese **Chill Huo Fang Song** · English headings Lora · Body Lora · Figures Manrope
-
-### Curious
-
-#### [A · Ink Atlas](docs/styles/A/README.md)
-
-A vertical title runs along the spine beside a pastry study. The oven, timer and clipboard each get a plate of their own, much like specimens in a field guide.
-
-<p><a href="docs/styles/A/en.jpg"><img width="49%" src="docs/styles/A/en.jpg" alt="Ink Atlas cover"></a>
-<a href="docs/styles/A/02.jpg"><img width="49%" src="docs/styles/A/02.jpg" alt="Ink Atlas · 图解 · Method"></a></p>
-
-Chinese **Ma Shan Zheng** · English headings Alegreya · Body Newsreader · Figures IBM Plex Sans
-
-#### [M · Tasting Journal](docs/styles/M/README.md)
-
-One note can hold an open question while the result sits beside it. Hand lettering stays in the heading. Work Sans takes over for the measurements and dates.
-
-<p><a href="docs/styles/M/en.jpg"><img width="49%" src="docs/styles/M/en.jpg" alt="Tasting Journal cover"></a>
-<a href="docs/styles/M/06.jpg"><img width="49%" src="docs/styles/M/06.jpg" alt="Tasting Journal · 复盘 · Review"></a></p>
-
-Chinese **Folio Note** · English headings Caveat · Body Work Sans · Figures Work Sans
-
-### Elegant
-
-#### [L · Fashion Spread](docs/styles/L/README.md)
-
-Butter and Croissant sit on opposite sides of the photograph. Both sides take their size from the longer word. The decision slide keeps a tall image alongside the proposal.
-
-<p><a href="docs/styles/L/en.jpg"><img width="49%" src="docs/styles/L/en.jpg" alt="Fashion Spread cover"></a>
-<a href="docs/styles/L/05.jpg"><img width="49%" src="docs/styles/L/05.jpg" alt="Fashion Spread · 决策 · Decision"></a></p>
-
-Chinese **ZCOOL XiaoWei** · English headings Bodoni Moda · Body Bodoni Moda · Figures Manrope
-
-#### [N · Exhibition Catalogue](docs/styles/N/README.md)
-
-A cross-section sits on a plinth beside a small inventory number. The results use the same exhibit-label structure, with a pair of scores beneath each numbered measure.
-
-<p><a href="docs/styles/N/en.jpg"><img width="49%" src="docs/styles/N/en.jpg" alt="Exhibition Catalogue cover"></a>
-<a href="docs/styles/N/04.jpg"><img width="49%" src="docs/styles/N/04.jpg" alt="Exhibition Catalogue · 数据 · Results"></a></p>
-
-Chinese **Chill Jinshu Song** · English headings Cormorant Garamond · Body Lora · Figures Roboto Mono
-
-### Warm
-
-#### [J · Breakfast Magazine](docs/styles/J/README.md)
-
-The coffee, crumbs and reaching hand stay in the shot. A magazine masthead leaves room for the breakfast scene. Even the gingham in the example changes with the palette.
-
-<p><a href="docs/styles/J/en.jpg"><img width="49%" src="docs/styles/J/en.jpg" alt="Breakfast Magazine cover"></a>
-<a href="docs/styles/J/06.jpg"><img width="49%" src="docs/styles/J/06.jpg" alt="Breakfast Magazine · 复盘 · Review"></a></p>
-
-Chinese **Chill Round M** · English headings Archivo · Body DM Sans · Figures Archivo
-
-#### [G · Bakery Documentary](docs/styles/G/README.md)
-
-An early version turned the pastry gray along with the room. The crust now keeps its color. Field notes sit under a complete photograph, like subtitles below a film still.
-
-<p><a href="docs/styles/G/en.jpg"><img width="49%" src="docs/styles/G/en.jpg" alt="Bakery Documentary cover"></a>
-<a href="docs/styles/G/03.jpg"><img width="49%" src="docs/styles/G/03.jpg" alt="Bakery Documentary · 现场 · Field notes"></a></p>
-
-Chinese **LXGW ZhenKai** · English headings Fraunces · Body Newsreader · Figures Work Sans
-
-### Playful
-
-#### [F · Paper Collage](docs/styles/F/README.md)
-
-Circle the one number worth discussing. Torn edges and a tilted label frame the finding, while the source values stay in a straight table. The collage works in other colors too.
-
-<p><a href="docs/styles/F/en.jpg"><img width="49%" src="docs/styles/F/en.jpg" alt="Paper Collage cover"></a>
-<a href="docs/styles/F/04.jpg"><img width="49%" src="docs/styles/F/04.jpg" alt="Paper Collage · 数据 · Results"></a></p>
-
-Chinese **ZCOOL QingKe HuangYou** · English headings Bricolage Grotesque · Body Nunito · Figures Nunito
-
-#### [H · Comic Panels](docs/styles/H/README.md)
-
-The oven and timer set up the question on the cover. The weekly review follows the same reading order through three panels, ending with the request for help.
-
-<p><a href="docs/styles/H/en.jpg"><img width="49%" src="docs/styles/H/en.jpg" alt="Comic Panels cover"></a>
-<a href="docs/styles/H/06.jpg"><img width="49%" src="docs/styles/H/06.jpg" alt="Comic Panels · 复盘 · Review"></a></p>
-
-Chinese **ZCOOL KuaiLe** · English headings Nunito · Body Nunito · Figures Nunito
-
-### Bold
-
-#### [X · Type Poster](docs/styles/X/README.md)
-
-Four Chinese characters fill the width. On the review slide a single 60% takes their place. The numerator and denominator remain close by. Short headlines work best here.
-
-<p><a href="docs/styles/X/en.jpg"><img width="49%" src="docs/styles/X/en.jpg" alt="Type Poster cover"></a>
-<a href="docs/styles/X/06.jpg"><img width="49%" src="docs/styles/X/06.jpg" alt="Type Poster · 复盘 · Review"></a></p>
-
-Chinese **Chill K Sans** · English headings Oswald · Body Archivo · Figures Archivo
-
-#### [V · Avant-Garde](docs/styles/V/README.md)
-
-A diagonal separates the enlarged pastry from the offset title. The same angle marks the three steps on the next slide. Uploaded field photos retain their full frame.
-
-<p><a href="docs/styles/V/en.jpg"><img width="49%" src="docs/styles/V/en.jpg" alt="Avant-Garde cover"></a>
-<a href="docs/styles/V/02.jpg"><img width="49%" src="docs/styles/V/02.jpg" alt="Avant-Garde · 图解 · Method"></a></p>
-
-Chinese **Smiley Sans** · English headings Space Grotesk · Body Space Grotesk · Figures Space Grotesk
-
-## Chinese, English and numbers
-
-![16 type specimens](docs/typography.png)
+Start with the slide you find hardest to lay out. Open the gallery in a desktop browser and choose **Status** to compare the same table across 16 designs. Try **Photo** to see how each handles a full image. The gallery has English slides and Chinese controls. The 10-slide sample report is in Chinese. All examples use simulated data.
 
 ## Try it
 
-Use Python 3.9+ with a modern desktop browser. Report generation uses only the Python standard library.
+To install, paste this into Codex, Claude Code or Antigravity. You can also explore the downloads above without installing anything.
+
+```text
+Install Louise Slides from https://github.com/louiseboo/louise-slides
+for this agent. Open the bundled preview.html and wait for my choice
+of style and colors before building the deck.
+```
+
+<details>
+<summary><strong>Install from a terminal</strong> · Codex, Claude Code, Antigravity and other skill hosts</summary>
+
+You need Git and Python 3.9 or later. Clone the repository, then run the command for your host.
 
 ```sh
 git clone https://github.com/louiseboo/louise-slides.git
 cd louise-slides
-python3 install.py --agent codex
 ```
 
-Use `--agent antigravity` for Antigravity installations under `~/.gemini/config/skills`, `--agent claude` for Claude Code, `--agent agents` for the shared skills directory or `--dir /path/to/skills` for another skills host. The installer opens an offline gallery unless you pass `--no-open`. File-copy installers can skip this step. Reload your agent's skills and ask it to use Louise Slides with your material.
+| Host | Run from the repository root |
+|---|---|
+| Codex | `python3 install.py --agent codex` |
+| Claude Code | `python3 install.py --agent claude` |
+| Antigravity | `python3 install.py --agent antigravity` |
+| Shared skills folder | `python3 install.py --agent agents` |
+| Custom skills folder | `python3 install.py --dir /path/to/skills` |
 
-> Use Louise Slides for my weekly update. Open the installed preview.html first. I will send my template letter and palette before we build the report.
+The Antigravity target uses `~/.gemini/config/skills`. The installer tries to open the gallery. Add `--no-open` to print the path only. If the target directory already exists, the installer stops. Keep your files and move the old folder outside the skills directory before upgrading.
 
-![16 cover styles with the same sample](docs/gallery.png)
+Reload your agent’s skills or open a new session. If your installer just copies files, ask the agent to run `python3 scripts/render.py --open-preview` from the skill directory. The [bundled gallery](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html) uses Chinese slides. The [English example](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html) uses the same designs.
+
+</details>
+
+Choose a style and colors. Click **复制给 AI** (Copy for AI) and paste the result into the chat with your source material. If you know the style and palette, you can ask directly.
+
+```text
+Use Louise Slides with K (Swiss Grid) and 石墨电蓝 for this weekly update.
+Write in English for the release team. Lead with the blockers, then list
+the owner and next check for each. Preserve P95 and ms.
+```
+
+## Custom colors
+
+[Download the gallery](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html), choose a style and click one of the suggested palettes. In the left panel choose **自由配色** (Custom colors). Select a mode, then click a swatch or paste a HEX code into each box.
+
+Try **F · Paper Collage**. Use indigo and pink on the cover, then switch to **Data** (数据) and add apricot. The paper turns pale yellow while the hand-drawn circle around +14 stays pink.
+
+[![The Paper Collage editor starts with indigo, adds pink and then adds apricot to the data page. The pointer shows the controls used.](docs/custom-colors.gif)](docs/custom-colors.gif)
+
+| Mode | HEX codes from left to right | Download |
+|---|---|---|
+| <img src="docs/palettes/mono.png" width="87" alt="Indigo gradient"> 同色渐变 | `#3347A4` sets the base for a gradient | [One](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/mono.json) |
+| <img src="docs/palettes/pair.png" width="87" alt="Indigo and pink"> 撞色 | `#3347A4` `#FF83AC` with a pink accent | [Two](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/pair.json) |
+| <img src="docs/palettes/trio.png" width="87" alt="Indigo, pink and apricot"> 三色组合 | `#3347A4` `#FF83AC` `#FFD880` with apricot as a supporting color | [Three](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/trio.json) |
+
+- **Tune a color.** Select a field and drag the hue slider. Use 取互补色 for a complementary accent or 交换 to swap the first two colors.
+- **Compare designs.** 同色对比 keeps the colors while comparing two styles in the same pair. 比较配色 keeps the layout and previews other palettes.
+- **Apply your colors to a report.** Click 复制给 AI and paste the result into the chat. It includes the style letter, type settings and exact HEX sequence.
+- **Reuse a choice.** Select 保存偏好 → 下载偏好文件 to save a JSON file. Choose 导入偏好 next time. The three downloads above use F (Paper Collage) and contain design settings only.
+
+<details>
+<summary><strong>See all 96 presets</strong> · 12 favorites, 48 contrasting pairs, 18 gradients and 18 three-color combinations</summary>
+
+Click 全部配色 to browse the full set. Start with a preset and use 自由配色 to adjust one color. Paper, text, charts and accents follow the palette. Photographs retain their original colors.
+
+[![All 96 presets](docs/palette.png)](docs/palette.png)
+
+[Compare three palettes](docs/choose.png) · [Watch a full-page change](docs/demo.gif) · [Look up HEX codes](assets/palettes.json) · [Preference files](docs/palettes)
+
+</details>
+
+## Bring your own material
+
+Tell the agent **who will see the slides, what they need to decide and which details must survive the edit**. These examples give you a starting point.
+
+| Source | What to ask for |
+|---|---|
+| [Marketing test](examples/campaign.en.md) | Give open rate and signups a slide each. Keep the number of emails delivered per group. Should we switch subject lines? |
+| [Product proposal](examples/report.json) | Start with the two decisions we need today. Put interview evidence next and keep quotes and sources in the reader. |
+| [Budget review](docs/budget.png) | Show quote ranges and spending limits separately. Keep the equipment cap as an upper bound. |
+| [Engineering update](examples/weekly.json) | Separate the Android and iOS issues. Keep API names and units intact and list who will retest each issue and when. |
+| [Product trial](examples/english.json) | Show each field photo in full. Compare the two raw scores and include test conditions and sample size. |
+
+**Would you switch to subject line B?** Each group received 2,000 emails. B got 160 more unique opens and just one extra signup. If signups are the goal, I’d run another test before switching.
+
+<p><a href="docs/campaign-en.png"><img src="docs/campaign-en.png" width="49%" alt="Open rates were 20% and 28%"></a>
+<a href="docs/signups-en.png"><img src="docs/signups-en.png" width="49%" alt="Signups were 50 and 51"></a></p>
+
+[English Markdown](examples/campaign.en.md) · [中文示例](examples/campaign.md) · [Build all four slides](#use-the-renderer-directly)
+
+## One proposal, three ways to read it
+
+Open the [pickup proposal](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html) on slide 2. Select 松墨樱粉 and check 固定配色 (Lock palette). You can now compare all 16 layouts in the same colors. Start with D, M and F.
+
+<p><a href="docs/report-D.jpg"><img src="docs/report-D.jpg" width="32%" alt="D aligns the three criteria in a column"></a>
+<a href="docs/report-M.jpg"><img src="docs/report-M.jpg" width="32%" alt="M groups two trials and one safeguard"></a>
+<a href="docs/report-F.jpg"><img src="docs/report-F.jpg" width="32%" alt="F puts one proposal on each clipping"></a></p>
+
+**D** lines up the acceptance criteria. **M** leads with the two changes to try and the one service to keep. **F** gives each proposal a clipping of its own so the team can discuss them one at a time.
+
+[Full 10-slide input](examples/report.json) · [Shorter 6-slide outline](examples/report.md) · [13 content types](references/reports.md)
+
+## Eight personalities
+
+One research project might call for a playful debrief and a direct request for funding. Pick the tone you want. Each link opens an English cover, eight sample slides in Chinese and the type choices for that design.
+
+[![Sixteen styles applied to one product brief](docs/gallery.png)](docs/gallery.png)
+
+### Direct
+
+[D · Executive Brief](docs/styles/D/README.md) leads with a recommendation. Rules and whitespace separate actions from decision criteria.<br>
+[B · Business Bulletin](docs/styles/B/README.md) leads with the numbers. Three headline metrics sit beneath a newspaper masthead.
+
+### Analytical
+
+[K · Swiss Grid](docs/styles/K/README.md) aligns columns and bars along a common baseline for comparing levels.<br>
+[T · Technical Drawing](docs/styles/T/README.md) uses scales and paired dots to show which measures moved furthest.
+
+### Measured
+
+[C · Financial Yearbook](docs/styles/C/README.md) pairs a dark cover with light tables. Shaded rows draw attention to open items and their owners.<br>
+[R · Classic Bulletin](docs/styles/R/README.md) uses fine borders and numbered proposals that readers can refer to in discussion.
+
+### Curious
+
+[A · Ink Atlas](docs/styles/A/README.md) arranges numbered illustrations like specimens, with a spine and a vertical title.<br>
+[M · Tasting Journal](docs/styles/M/README.md) pairs observations with open questions on handwritten notes and aligns the figures below.
+
+### Elegant
+
+[L · Fashion Spread](docs/styles/L/README.md) splits a headline around a portrait photograph.<br>
+[N · Exhibition Catalogue](docs/styles/N/README.md) gives each object a label, then repeats those labels alongside the data.
+
+### Warm
+
+[J · Breakfast Magazine](docs/styles/J/README.md) keeps the surroundings in the photograph and tilts a short headline across it.<br>
+[G · Bakery Documentary](docs/styles/G/README.md) uses directional light on the cover and puts captions below full field photographs.
+
+### Playful
+
+[F · Paper Collage](docs/styles/F/README.md) circles a finding in ink and keeps the raw scores close by.<br>
+[H · Comic Panels](docs/styles/H/README.md) tells the story one frame at a time and saves the last frame for the next step.
+
+### Bold
+
+[X · Type Poster](docs/styles/X/README.md) fills the screen with a short statement or a single key figure.<br>
+[V · Avant-Garde](docs/styles/V/README.md) pairs a tight cover crop with diagonal dividers that carry into process slides.
+
+## Chinese, English and numbers
+
+A line like “搜索 P95 从 480 ms 降到 320 ms” needs legible Chinese, Latin letters and units. Each style has a distinct Chinese and English heading pair, with separate choices for body text and numbers. Tables use tabular figures where alignment matters.
+
+Choose **中英字体** to compare all 16 using the same text. The HTML embeds 35 font subsets. Rare characters fall back to fonts on the presenting device.
+
+[Type specimens](docs/typography.png) · [Engineering example](docs/weekly.png) · [Fonts, weights and sizes](references/styles.md)
 
 ## Use the renderer directly
 
+From the repository root, run this with Python 3.9 or later. It builds the four-slide marketing example with the custom colors in the animation.
+
+```sh
+python3 scripts/render.py examples/campaign.en.md --lang en --style F --palette '#3347A4 / #FF83AC / #FFD880' -o campaign.html
+```
+
+<details>
+<summary><strong>More commands</strong> · preview, check the plan, choose a palette or export a show</summary>
+
 ```sh
 python3 scripts/render.py --open-preview
+python3 scripts/render.py --list
 python3 scripts/render.py examples/report.md --style M --plan
 python3 scripts/render.py examples/report.md --style M --palette 苔绿浅藤 -o review.html
 python3 scripts/render.py examples/report.json --style F --palette 松墨樱粉 --presentation -o show.html
 python3 scripts/render.py examples/weekly.json --choose -o weekly.html
-python3 scripts/render.py examples/product.json --style F --palette 深海金橘 -o deck.html
+python3 scripts/render.py examples/english.json --style T --palette 海盐蓝 -o english.html
 ```
 
-`--choose` opens the official sample gallery with a confirmation button on loopback. Choose a layout and preview three palettes side by side, or browse all 96. Confirming sends the design preferences back to your local process. It stops listening after confirmation or ten minutes. On remote machines, download the same official preview.html instead.
+Use a preset name or pass the one to three HEX codes from 复制给 AI as a single quoted `--palette` value separated by slashes. `--lang en` changes labels. Supply the prose in the language you want to present.
 
-![Three palette previews on the same slide](docs/choose.png)
+For automatic handoff, use `--choose` with a prepared input. The official sample gallery opens on `127.0.0.1` with a 确认风格和配色 button. The local process stops listening after confirmation or ten minutes. A timeout leaves a manual selection file, or stops without writing a show when `--presentation` is set. In the offline gallery, paste the choice into the chat yourself.
 
-Use a short Markdown outline for direct conversion. For a long document, have the agent prepare [sections](references/reports.md) first. The renderer separates costs, durations, dated plans, trends, dependencies, experiments and observations. Missing inputs produce a simpler layout and a review message. Text changes belong in the source. The reader includes the supporting material and search filters. Print and both exports can retain notes, links and original image metadata. Inspect them before sharing.
+</details>
 
-The original gallery menus are in Chinese. Slide labels can be Chinese or English. Standard product reviews compare three percentage metrics across two groups. Project reports take 1–5 work items and three next steps. The included examples use simulated data. Supplied photos are embedded in full, including metadata. Review the result on the presenting device, especially when using rare characters. The 35 embedded font subsets give each template its own Chinese and Latin heading families. Click 中英字体 to see the full type comparison. See [input formats](references/input.md) and [tests](tests/README.md).
+## Save and share
 
-Code under [MIT](LICENSE). Fonts under SIL OFL 1.1. [Credits and notices](NOTICES.md).
+- **General reports** support full-text search, source notes, filters and printing. To change the text, edit the source and render again. Direct Markdown import handles simple outlines and tables. Use [structured sections](references/reports.md) for images, quotes and complex material. Importing a file does not verify facts or fetch images.
+- **Product and weekly editors** support direct edits through 改内容. Use 另存报告 for a copy you can edit later. Product comparisons take two groups and three percentages. Weekly updates take one to five projects and three next steps. See [input formats](references/input.md).
+- **Present or share** with 导出放映版 (Export show), or print to PDF from your browser. Use the arrow keys to move, F for full screen and Esc to leave. Check notes, links and photo metadata before sharing. They can remain in an exported show.
 
+## Contributing
 
-![96 palettes](docs/palette.png)
+If a slide breaks, please [open an issue](https://github.com/louiseboo/louise-slides/issues) with a sanitized example, style letter, browser and window size. Keeping the approximate lengths of Chinese text, English words and numbers helps reproduce layout issues.
+
+[Skill entry point](SKILL.md) · [Styles](assets/styles.json) · [Type profiles](assets/type.json) · [Layout baselines](references/layout) · [Tests](tests/README.md)
+
+Zara Zhang’s [Frontend Slides](https://github.com/zarazhangrui/frontend-slides) inspired the visual selection workflow. Louise Slides is an independent project. Code under [MIT](LICENSE). Embedded fonts use SIL OFL 1.1. See [credits and notices](NOTICES.md).

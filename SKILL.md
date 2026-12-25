@@ -34,6 +34,8 @@ python3 scripts/render.py /absolute/path/report.json --style F --plan
 python3 scripts/render.py /absolute/path/report.json --style F --palette 深海金橘 -o /absolute/path/report.html
 ```
 
+For a preset, pass its exact palette name. For a custom palette from 复制给 AI, pass the HEX codes in the given order as one quoted argument, e.g. `--palette '#3347A4 / #FF83AC / #FFD880'`. One code sets a tonal gradient, two set primary and accent, and three add a supporting color. Keep the user's chosen layout. Do not approximate a custom palette with a preset or open a second picker.
+
 Replace the source with the user's .md file for direct import. Add `--presentation` for a single-style report with reader and notes when the user wants a show file. In the original product and weekly forms use 导出放映版. The report renderer handles page breaks and uses the same palette and typography across devices. Never replace the supplied template CSS or edit the generated HTML to work around copy length. Split the source into coherent sections, shorten the headline or move supporting material into `notes`, then render again.
 
 ## Compare type

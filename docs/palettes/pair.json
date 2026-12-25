@@ -1,0 +1,22 @@
+{
+  "pal": {
+    "name": "自选撞色",
+    "mode": "pair",
+    "c": [
+      "#3347A4",
+      "#FF83AC"
+    ]
+  },
+  "ref": "F",
+  "tone": "base",
+  "lockup": "auto",
+  "icons": [
+    0,
+    4,
+    10
+  ],
+  "chart": "native",
+  "drawing": "default",
+  "origin": "F",
+  "version": 3
+}

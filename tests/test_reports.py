@@ -229,6 +229,18 @@ hidden
         self.assertNotIn("黄油可颂", html)
         self.assertTrue(2 <= html.count("data:font/woff2;base64,") < 35)
 
+    def test_custom_palette_survives_presentation_export(self):
+        d = render.prepare(self.outline, "F", "#3347a4 / #ff83ac / #ffd880")
+        html = render.assemble(dict(d, presentation=True))
+        payload = json.loads(
+            re.search('<script id="payload" type="application/json">(.*?)</script>', html, re.S)[1]
+        )
+        self.assertEqual(payload["palettes"], [d["customPalette"]])
+        self.assertEqual(payload["startPalette"], "自选三色组合")
+        self.assertEqual(list(payload["catalog"]), ["F"])
+        self.assertNotIn("customPalette", payload)
+        self.assertEqual(len(render.PALETTES), 96)
+
     def test_long_paragraph_kept(self):
         lead = "The morning group had less time to collect orders. "
         paragraph = lead + "Long supporting notes. " * 18
