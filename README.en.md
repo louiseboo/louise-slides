@@ -1,8 +1,8 @@
 <p align="center"><a name="louise-slides" href="#eight-personalities"><picture>
-  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@fef5ae6c4896e1077a0af4be7725c214bc9b75b0/docs/louise-slides-en-mobile-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@fef5ae6c4896e1077a0af4be7725c214bc9b75b0/docs/louise-slides-en-still.webp">
-  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@fef5ae6c4896e1077a0af4be7725c214bc9b75b0/docs/louise-slides-en-mobile.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@fef5ae6c4896e1077a0af4be7725c214bc9b75b0/docs/louise-slides-en.webp" width="100%" alt="Louise Slides · Paper Collage, Swiss Grid, Tasting Journal, Financial Yearbook and Ink Atlas">
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides-en-mobile-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides-en-still.webp">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides-en-mobile.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides-en.webp" width="100%" alt="Louise Slides · Paper Collage, Swiss Grid, Tasting Journal, Financial Yearbook and Ink Atlas">
 </picture></a></p>
 
 <p align="center"><strong><a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html">Download gallery</a></strong> &nbsp;·&nbsp; <a href="#your-first-weekly-deck">Install</a> &nbsp;·&nbsp; <a href="README.md">中文</a></p>
@@ -16,13 +16,15 @@ So I laid out the same progress table 16 ways. Open the gallery in a desktop bro
 I use Louise Slides for presentations in Chinese and English. To try it, give Codex, Claude Code or Antigravity your notes or a Markdown file along with this prompt.
 
 ```text
-Install this skill from GitHub
+Install from GitHub
 louiseboo/louise-slides
-Open the bundled preview.html.
-Wait for my layout and colors.
-Turn my weekly update into one
-offline HTML deck. Start with
-open items, owners and dates.
+Open its preview.html.
+Let me choose the layout
+and colors first.
+Make an offline HTML
+deck from my notes.
+Start with open issues,
+owners and review dates.
 ```
 
 Click **复制给 AI** (Copy for AI) and paste the result into your chat. It includes the layout, type settings and colors. The English gallery has English slides and Chinese controls.
@@ -78,8 +80,8 @@ The Chinese name for **Paper Collage**, 粉纸剪报, comes from the pink paper 
 Start with one of the [96 palettes](docs/palette.png) or make your own. Pick **F**, choose a suggested palette, then click **自由配色** on the left. Click a swatch or paste a HEX code.
 
 <p><a href="docs/custom-colors.gif"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@fef5ae6c4896e1077a0af4be7725c214bc9b75b0/docs/palette-still.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@fef5ae6c4896e1077a0af4be7725c214bc9b75b0/docs/palette-demo.webp" width="100%" alt="Custom colors in Paper Collage with indigo type, a pink circle and apricot paper">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/palette-still.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/palette-demo.webp" width="100%" alt="Custom colors in Paper Collage with indigo type, a pink circle and apricot paper">
 </picture></a></p>
 
 Watch the **+14** on the data slide. When you add the third color, the paper turns apricot and the circle stays pink.
@@ -107,7 +109,7 @@ Download one of the files above and use 导入偏好 (Import preferences) in the
 
 Each pair includes two designs. Click a name to see an English cover, eight Chinese sample slides and the fonts behind them.
 
-[![One butter croissant on 16 different covers](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@fef5ae6c4896e1077a0af4be7725c214bc9b75b0/docs/overview.webp)](docs/gallery.png)
+[![One butter croissant on 16 different covers](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/overview.webp)](docs/gallery.png)
 
 <a name="direct"></a>**Direct**　[D · Executive Brief](docs/styles/D/README.md) puts a proposal for a two-week trial above the sites, metrics and success criteria. [B · Business Bulletin](docs/styles/B/README.md) fits three results under the masthead on the cover.
 

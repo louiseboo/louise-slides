@@ -12,39 +12,39 @@ Ma Shan Zheng | Alegreya | Newsreader | IBM Plex Sans | 莓粉靛蓝
 
 ## 英文封面 · English cover
 
-![Ink Atlas](en.jpg)
+[![Ink Atlas](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/A/en.jpg)](en.jpg)
 
 ## 01　封面 · Cover
 
-![蓝墨图谱 封面 · Cover](01.jpg)
+[![蓝墨图谱 封面 · Cover](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/A/01.jpg)](01.jpg)
 
 ## 02　图解 · Method
 
-![蓝墨图谱 图解 · Method](02.jpg)
+[![蓝墨图谱 图解 · Method](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/A/02.jpg)](02.jpg)
 
 ## 03　现场 · Field notes
 
-![蓝墨图谱 现场 · Field notes](03.jpg)
+[![蓝墨图谱 现场 · Field notes](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/A/03.jpg)](03.jpg)
 
 ## 04　数据 · Results
 
-![蓝墨图谱 数据 · Results](04.jpg)
+[![蓝墨图谱 数据 · Results](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/A/04.jpg)](04.jpg)
 
 ## 05　决策 · Decision
 
-![蓝墨图谱 决策 · Decision](05.jpg)
+[![蓝墨图谱 决策 · Decision](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/A/05.jpg)](05.jpg)
 
 ## 06　复盘 · Review
 
-![蓝墨图谱 复盘 · Review](06.jpg)
+[![蓝墨图谱 复盘 · Review](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/A/06.jpg)](06.jpg)
 
 ## 07　进度 · Progress
 
-![蓝墨图谱 进度 · Progress](07.jpg)
+[![蓝墨图谱 进度 · Progress](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/A/07.jpg)](07.jpg)
 
 ## 08　安排 · Next week
 
-![蓝墨图谱 安排 · Next week](08.jpg)
+[![蓝墨图谱 安排 · Next week](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/A/08.jpg)](08.jpg)
 
 ## 生成这一套 · Render this style
 

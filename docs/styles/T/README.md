@@ -12,39 +12,39 @@ Chill DIN Gothic | IBM Plex Sans | IBM Plex Sans | Roboto Mono | 海盐蓝
 
 ## 英文封面 · English cover
 
-![Technical Drawing](en.jpg)
+[![Technical Drawing](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/T/en.jpg)](en.jpg)
 
 ## 01　封面 · Cover
 
-![技术图解 封面 · Cover](01.jpg)
+[![技术图解 封面 · Cover](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/T/01.jpg)](01.jpg)
 
 ## 02　图解 · Method
 
-![技术图解 图解 · Method](02.jpg)
+[![技术图解 图解 · Method](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/T/02.jpg)](02.jpg)
 
 ## 03　现场 · Field notes
 
-![技术图解 现场 · Field notes](03.jpg)
+[![技术图解 现场 · Field notes](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/T/03.jpg)](03.jpg)
 
 ## 04　数据 · Results
 
-![技术图解 数据 · Results](04.jpg)
+[![技术图解 数据 · Results](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/T/04.jpg)](04.jpg)
 
 ## 05　决策 · Decision
 
-![技术图解 决策 · Decision](05.jpg)
+[![技术图解 决策 · Decision](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/T/05.jpg)](05.jpg)
 
 ## 06　复盘 · Review
 
-![技术图解 复盘 · Review](06.jpg)
+[![技术图解 复盘 · Review](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/T/06.jpg)](06.jpg)
 
 ## 07　进度 · Progress
 
-![技术图解 进度 · Progress](07.jpg)
+[![技术图解 进度 · Progress](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/T/07.jpg)](07.jpg)
 
 ## 08　安排 · Next week
 
-![技术图解 安排 · Next week](08.jpg)
+[![技术图解 安排 · Next week](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/T/08.jpg)](08.jpg)
 
 ## 生成这一套 · Render this style
 

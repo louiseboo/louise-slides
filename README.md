@@ -1,8 +1,8 @@
 <p align="center"><a name="louise-slides" href="#八种性格"><picture>
-  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@fef5ae6c4896e1077a0af4be7725c214bc9b75b0/docs/louise-slides-mobile-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@fef5ae6c4896e1077a0af4be7725c214bc9b75b0/docs/louise-slides-still.webp">
-  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@fef5ae6c4896e1077a0af4be7725c214bc9b75b0/docs/louise-slides-mobile.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@fef5ae6c4896e1077a0af4be7725c214bc9b75b0/docs/louise-slides.webp" width="100%" alt="Louise Slides · 粉纸剪报、瑞士网格、试味手账、财经年鉴和蓝墨图谱">
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides-mobile-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides-still.webp">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides-mobile.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides.webp" width="100%" alt="Louise Slides · 粉纸剪报、瑞士网格、试味手账、财经年鉴和蓝墨图谱">
 </picture></a></p>
 
 <p align="center"><strong><a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html">下载模板库</a></strong> &nbsp;·&nbsp; <a href="#把周报做成幻灯片">安装 Skill</a> &nbsp;·&nbsp; <a href="README.en.md">English</a></p>
@@ -13,15 +13,16 @@
 
 ## <a name="安装"></a>把周报做成幻灯片
 
-把这段话和周报一起发给 Codex、Claude Code 或 Antigravity。中文、英文、混排的 Markdown 都可以。
+把这段话和周报一起发给 Codex、Claude Code 或 Antigravity。中英文混排的 Markdown 也可以。
 
 ```text
-请安装 GitHub 上的 Louise Slides。
-仓库是 louiseboo/louise-slides
-先打开自带的 preview.html。
-等我选好版式和颜色，再做幻灯片。
-周报先讲卡在哪、谁跟进、哪天复查。
-做好后给我一个离线 HTML 文件。
+请从 GitHub 安装
+louiseboo/louise-slides
+打开自带的 preview.html。
+等我选好版式和配色，
+再做离线 HTML 幻灯片。
+周报先讲还没解决的问题，
+写清谁跟进、哪天复查。
 ```
 
 点「**复制给 AI**」，把选择贴回对话。下周可以直接说「用 Louise Slides，K 瑞士网格配石墨电蓝」。
@@ -77,8 +78,8 @@ cd louise-slides
 从 [96 组配色](docs/palette.png)里挑一组就能用。要自己调，选 **F**，点一组推荐色，再打开左侧的「**自由配色**」。点色块挑颜色，或直接填 HEX 色号。
 
 <p><a href="docs/custom-colors.gif"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@fef5ae6c4896e1077a0af4be7725c214bc9b75b0/docs/palette-still.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@fef5ae6c4896e1077a0af4be7725c214bc9b75b0/docs/palette-demo.webp" width="100%" alt="自由配色演示，靛蓝标题、粉色手绘圈和杏黄底纸">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/palette-still.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/palette-demo.webp" width="100%" alt="自由配色演示，靛蓝标题、粉色手绘圈和杏黄底纸">
 </picture></a></p>
 
 留意数据页的 **+14**。从两色换到三色，底纸变成了杏黄，圈住数字的那一笔还是粉色。
@@ -106,7 +107,7 @@ cd louise-slides
 
 每种性格两套设计。点模板名，可以翻完八页，看看英文封面和字体搭配。
 
-[![同一个黄油可颂，16 种封面排法](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@fef5ae6c4896e1077a0af4be7725c214bc9b75b0/docs/overview.webp)](docs/gallery.png)
+[![同一个黄油可颂，16 种封面排法](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/overview.webp)](docs/gallery.png)
 
 <a name="干练"></a>**干练**　[D 极简决策](docs/styles/D/README.md) 把「建议先试两周」放在最上面，下面留给试点、指标和通过条件。[B 商业快报](docs/styles/B/README.md) 连封面也用来报数，报头下面就能读到三组结果。
 

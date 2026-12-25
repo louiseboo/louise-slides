@@ -12,39 +12,39 @@ Chill K Sans | Oswald | Archivo | Archivo | 黑莓青柠
 
 ## 英文封面 · English cover
 
-![Type Poster](en.jpg)
+[![Type Poster](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/X/en.jpg)](en.jpg)
 
 ## 01　封面 · Cover
 
-![巨字海报 封面 · Cover](01.jpg)
+[![巨字海报 封面 · Cover](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/X/01.jpg)](01.jpg)
 
 ## 02　图解 · Method
 
-![巨字海报 图解 · Method](02.jpg)
+[![巨字海报 图解 · Method](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/X/02.jpg)](02.jpg)
 
 ## 03　现场 · Field notes
 
-![巨字海报 现场 · Field notes](03.jpg)
+[![巨字海报 现场 · Field notes](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/X/03.jpg)](03.jpg)
 
 ## 04　数据 · Results
 
-![巨字海报 数据 · Results](04.jpg)
+[![巨字海报 数据 · Results](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/X/04.jpg)](04.jpg)
 
 ## 05　决策 · Decision
 
-![巨字海报 决策 · Decision](05.jpg)
+[![巨字海报 决策 · Decision](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/X/05.jpg)](05.jpg)
 
 ## 06　复盘 · Review
 
-![巨字海报 复盘 · Review](06.jpg)
+[![巨字海报 复盘 · Review](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/X/06.jpg)](06.jpg)
 
 ## 07　进度 · Progress
 
-![巨字海报 进度 · Progress](07.jpg)
+[![巨字海报 进度 · Progress](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/X/07.jpg)](07.jpg)
 
 ## 08　安排 · Next week
 
-![巨字海报 安排 · Next week](08.jpg)
+[![巨字海报 安排 · Next week](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/X/08.jpg)](08.jpg)
 
 ## 生成这一套 · Render this style
 
