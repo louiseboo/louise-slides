@@ -5,31 +5,43 @@
   <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides-en.webp" width="100%" alt="Louise Slides · Paper Collage, Swiss Grid, Tasting Journal, Financial Yearbook and Ink Atlas">
 </picture></a></p>
 
-<p align="center"><strong><a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html">Download gallery</a></strong> &nbsp;·&nbsp; <a href="#your-first-weekly-deck">Install</a> &nbsp;·&nbsp; <a href="README.md">中文</a></p>
+<p align="center"><strong>Turn weekly updates, proposals and field notes into slides in English, Chinese or both.</strong><br>
+Louise Slides is a skill for AI assistants. Pick a layout and colors, then get one HTML file you can present offline.</p>
 
-I couldn’t choose between two color palettes on the first set of covers. Then I tried them on my weekly report. I didn’t like either one.
+<p align="center"><strong><a href="docs/progress.en.md">16 layouts</a></strong> · <a href="#your-first-weekly-deck">Start</a> · <a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html">Download</a> · <a href="README.md">中文</a></p>
 
-So I laid out the same progress table 16 ways. Open the gallery in a desktop browser and click **Status** to see them side by side. Pick the layout first. You can [change the colors](#custom-colors) later.
+## I start with slide 7
+
+I usually spend more time fixing the status table than choosing the cover. Five project updates go in, names and dates wrap, and I’m back to adjusting column widths.
+
+[Frontend Slides](https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/SKILL.md#L134-L189) offers three title slides by default. With **Louise Slides**, I click **Status**, the seventh sample slide, to compare the same table in 16 layouts.
+
+- **For a team check-in**, I use **K · Swiss Grid**. Follow the two blue rows to find who owns each open item and when it’s due.
+- **For a quick count**, I use **X · Type Poster**. The **02** on the left is big enough to read from the back row.
+
+Each design has eight sample slides. Try **Photo** to check captions, or see [how Chinese text, P95 and milliseconds fit on one line](docs/weekly.png). You can try [96 palettes](#custom-colors) without switching layouts.
 
 ## <a name="try-it"></a>Your first weekly deck
 
-I use Louise Slides for presentations in Chinese and English. To try it, give Codex, Claude Code or Antigravity your notes or a Markdown file along with this prompt.
+**1. Share your notes.** Attach a weekly update or Markdown file in Codex, Claude Code or Antigravity and send this prompt.
 
 ```text
 Install from GitHub
 louiseboo/louise-slides
 Open its preview.html.
-Let me choose the layout
-and colors first.
-Make an offline HTML
+Wait for my layout
+and color choices.
+Make an English HTML
 deck from my notes.
 Start with open issues,
 owners and review dates.
 ```
 
-Click **复制给 AI** (Copy for AI) and paste the result into your chat. It includes the layout, type settings and colors. The English gallery has English slides and Chinese controls.
+**2. Choose a layout and palette.** The bundled gallery uses Chinese sample data. Click 进度 (Status), choose a design, then pick a palette. For English samples, [download the English gallery](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html) (about 47 MB) and open it in a desktop browser. Its slides are in English and the controls are in Chinese.
 
-Next week, you can send the new notes along with “Use Louise Slides, K · Swiss Grid, with the 石墨电蓝 palette.”
+**3. Send your choice back.** Click **复制给 AI** (Copy for AI) and paste the settings into the chat. If you used the Chinese gallery, ask for the final slides in English. Open the finished HTML file in a browser and use the arrow keys to present.
+
+Next week, send fresh notes with “Use Louise Slides, K · Swiss Grid, palette 石墨电蓝.” You can also [save your brand colors](#custom-colors) for reuse.
 
 <details>
 <summary>Install from a terminal or reopen the gallery</summary>
@@ -60,7 +72,7 @@ Reload skills or start a new session. If the gallery didn't open, run `python3 s
 
 ## Proposals, budgets and field notes
 
-Open the [10-slide pickup proposal](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html) (in Chinese). On slide 2, choose 松墨樱粉 and check 固定配色 (Lock palette). Switch from D to M to F.
+To try three layouts with one color palette, download the [10-slide pickup proposal](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html) (in Chinese) and open it in a browser. On slide 2, choose 松墨樱粉 and check 固定配色 (Lock palette). Switch from D to M to F.
 
 [D · Executive Brief](docs/report-D.jpg) lines up the acceptance criteria. [M · Tasting Journal](docs/report-M.jpg) groups the same ideas into two changes to test and one service to keep. [F · Paper Collage](docs/report-F.jpg) gives each idea a slip of paper.
 
@@ -75,7 +87,7 @@ The examples use fictional data. The original proposal is available as [ten slid
 
 ## Custom colors
 
-The Chinese name for **Paper Collage**, 粉纸剪报, comes from the pink paper in the first design. You can change every bit of pink.
+Keep the layout and try your team’s colors. A change of palette updates the type, charts, paper and accents together. Field photos keep their original colors.
 
 Start with one of the [96 palettes](docs/palette.png) or make your own. Pick **F**, choose a suggested palette, then click **自由配色** on the left. Click a swatch or paste a HEX code.
 
@@ -99,7 +111,7 @@ Download one of the files above and use 导入偏好 (Import preferences) in the
 
 全部配色 opens 12 favorites, 48 contrasting pairs, 18 gradients and 18 trios. Start with one you like, then drag the hue slider. Click 取互补色 to suggest a complementary accent or 交换 to swap the first two colors.
 
-比较配色 compares palettes on one layout. 同色对比 keeps your colors and shows the two designs in the same pair. Type, paper, charts and accents change together. Field photos keep their original colors.
+比较配色 compares palettes on one layout. 同色对比 keeps your colors and shows the two designs in the same pair.
 
 [Three side by side](docs/choose.png) · [Watch a full slide change](docs/demo.gif) · [HEX values](assets/palettes.json) · [Preference files](docs/palettes)
 
@@ -107,7 +119,7 @@ Download one of the files above and use 导入偏好 (Import preferences) in the
 
 ## Eight personalities
 
-Each pair includes two designs. Click a name to see an English cover, eight Chinese sample slides and the fonts behind them.
+Two designs share each personality. Click a name for its English cover, eight Chinese sample slides and type settings. [Compare the status tables](docs/progress.en.md)
 
 [![One butter croissant on 16 different covers](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/overview.webp)](docs/gallery.png)
 
@@ -115,7 +127,7 @@ Each pair includes two designs. Click a name to see an English cover, eight Chin
 
 <a name="analytical"></a>**Analytical**　[K · Swiss Grid](docs/styles/K/README.md) starts the bars at zero so you can compare heights. [T · Technical Drawing](docs/styles/T/README.md) connects before and after readings. The dots for 74% and 75% almost touch.
 
-<a name="measured"></a>**Measured**　[C · Financial Yearbook](docs/styles/C/README.md) shades open items across the table, all the way to the owner and due date. [R · Classic Bulletin](docs/styles/R/README.md) numbers each proposal so everyone can turn to item two.
+<a name="measured"></a>**Measured**　[C · Financial Yearbook](docs/styles/C/README.md) shades alternate rows so you can follow an item across to its owner and due date. [R · Classic Bulletin](docs/styles/R/README.md) numbers each proposal so everyone can turn to item two.
 
 <a name="curious"></a>**Curious**　[A · Ink Atlas](docs/styles/A/README.md) pairs a vertical title along the spine with numbered drawings of samples and tools. [M · Tasting Journal](docs/styles/M/README.md) leaves a paper note for the next question beside each observation.
 
@@ -129,7 +141,7 @@ Each pair includes two designs. Click a name to see an English cover, eight Chin
 
 ## Chinese, English and numbers
 
-[搜索 P95 从 480 ms 降到 320 ms](docs/weekly.png) puts Chinese, an abbreviation, two numbers and a unit on one line. Click 中英字体 in the gallery to compare all 16 treatments of the same text.
+[P95 从 480 ms 降至 320 ms](docs/weekly.png) puts Chinese, an abbreviation, two numbers and a unit on one line. Click 中英字体 in the gallery to compare how all 16 designs set a bilingual label and the percentages 62% → 76%.
 
 Each design specifies Chinese and English headings, body text and numerals. The HTML embeds 35 font subsets. Rare characters use fonts on the presenting device.
 
@@ -176,7 +188,5 @@ With `--choose` the script opens the official gallery on `127.0.0.1`. Click 确�
 Found a line that wraps badly? A [reproducible example](https://github.com/louiseboo/louise-slides/issues) helps. Remove private details, keep the text and numbers close to their original lengths, and include the template letter, browser and screen size.
 
 [Skill](SKILL.md) · [Style data](assets/styles.json) · [Type settings](assets/type.json) · [Layouts](references/layout) · [Tests](tests/README.md)
-
-I used Zara Zhang’s [Frontend Slides](https://github.com/zarazhangrui/frontend-slides) for a long time. It gave me the idea of letting people see the designs before making a choice.
 
 Louise Slides is an independent project. Code is available under [MIT](LICENSE). Embedded fonts use SIL OFL 1.1. See [credits and licenses](NOTICES.md).

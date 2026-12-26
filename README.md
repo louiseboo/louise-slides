@@ -5,27 +5,41 @@
   <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides.webp" width="100%" alt="Louise Slides · 粉纸剪报、瑞士网格、试味手账、财经年鉴和蓝墨图谱">
 </picture></a></p>
 
-<p align="center"><strong><a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html">下载模板库</a></strong> &nbsp;·&nbsp; <a href="#把周报做成幻灯片">安装 Skill</a> &nbsp;·&nbsp; <a href="README.en.md">English</a></p>
+<p align="center"><strong>让 AI 把周报、提案和调研笔记排成幻灯片</strong><br>
+Louise Slides 是一款中英文排版 Skill，生成的 HTML 可以离线放映。</p>
 
-光看封面，两套配色我都喜欢。换成周报就不纠结了，两套都不好看。
+<p align="center"><strong><a href="docs/progress.md">一张表，16 种排法</a></strong> · <a href="#把周报做成幻灯片">怎么用</a> · <a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html">下载</a> · <a href="README.en.md">EN</a></p>
 
-后来我把同一张进度表排了 **16 遍**。用电脑浏览器打开模板库，点「进度」选版式，[颜色](#自由配色)可以另挑。
+## 选模板时，我先翻到第 7 页
+
+做周报，我最怕封面挑好了，五行项目进度一放进去，负责人和日期挤成两行，又得回头调字号、改列宽。
+
+[Frontend Slides](https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/SKILL.md#L134-L189) 默认先给三版封面。用 **Louise Slides**，点第 7 页「进度」，就能拿同一张示例表对照 16 套版式。
+
+- **逐项核对，选 K 瑞士网格**。顺着两行蓝底，找到负责人和复查日期。
+- **先报总数，选 X 巨字海报**。待办数 **02** 放大靠左，后排也看得清。
+
+每套有八页样张。做调研，先看「现场」的照片和图注。做技术周报，看看[「P95 从 480 ms 降至 320 ms」](docs/weekly.png)怎么混排。每套版式都能搭配 [96 组配色](#自由配色)，也能用自己的品牌色。
 
 ## <a name="安装"></a>把周报做成幻灯片
 
-把这段话和周报一起发给 Codex、Claude Code 或 Antigravity。中英文混排的 Markdown 也可以。
+**1. 把原稿发给 AI。** 在 Codex、Claude Code 或 Antigravity 里附上周报或 Markdown 文件，复制这段话一起发。
 
 ```text
 请从 GitHub 安装
 louiseboo/louise-slides
 打开自带的 preview.html。
 等我选好版式和配色，
-再做离线 HTML 幻灯片。
-周报先讲还没解决的问题，
+再生成离线 HTML 幻灯片。
+先讲没解决的事，
 写清谁跟进、哪天复查。
 ```
 
-点「**复制给 AI**」，把选择贴回对话。下周可以直接说「用 Louise Slides，K 瑞士网格配石墨电蓝」。
+**2. 选版式和配色。** 在弹出的模板库里点「进度」，选一套，再选颜色。预览用的是模拟数据。想先自己试，可以[下载离线模板库](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html)（约 47 MB），用电脑浏览器打开。
+
+**3. 把选择贴回对话。** 点「**复制给 AI**」，把版式、字体和配色发给助手。拿到 HTML 文件后，用浏览器打开，按方向键翻页。
+
+下周直接发新周报，告诉它「用 Louise Slides，K 瑞士网格配石墨电蓝」。有自己的品牌色，可以[保存配色](#自由配色)留着下次用。
 
 <details>
 <summary>自己安装，或重新打开模板库</summary>
@@ -56,7 +70,7 @@ cd louise-slides
 
 ## 提案、预算和实验记录
 
-打开 [10 页提案《预约取货改版》](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html)，翻到第 2 页。选「松墨樱粉」，勾上「固定配色」，依次选 D、M、F。
+想看同一份提案换了版式，重点会怎么变？下载 [10 页提案《预约取货改版》](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html)，用浏览器打开。翻到第 2 页，选「松墨樱粉」，勾上「固定配色」，依次选 D、M、F。
 
 [D 极简决策](docs/report-D.jpg) 把验收条件对齐，开会时能一条条过。[M 试味手账](docs/report-M.jpg) 把三件事分成「试做 2 项、保留 1 项」。换到 [F 粉纸剪报](docs/report-F.jpg)，每个提议各占一张纸条。
 
@@ -73,7 +87,7 @@ cd louise-slides
 
 ## 自由配色
 
-「粉纸剪报」这个名字，取自我最早用的那张粉色底纸。你用的时候，一点粉色都不留也行。
+想沿用公司的品牌色，可以保留版式，单独换色。文字、图表、底纸和装饰一起换，实拍照片保留原色。
 
 从 [96 组配色](docs/palette.png)里挑一组就能用。要自己调，选 **F**，点一组推荐色，再打开左侧的「**自由配色**」。点色块挑颜色，或直接填 HEX 色号。
 
@@ -97,7 +111,7 @@ cd louise-slides
 
 点「全部配色」，里面有 12 组首选、48 组撞色、18 组同色渐变、18 组三色组合。可以从一组接近的颜色改起，拖动彩条微调，点「取互补色」或「交换」看另一种搭法。
 
-「比较配色」保留当前版式，换几组颜色看。「同色对比」把同样的颜色用到同一性格的两套设计里。字、底纸、图表和装饰一起换，实拍照片保留原色。
+「比较配色」保留当前版式，换几组颜色看。「同色对比」把同样的颜色用到同一性格的两套设计里。
 
 [比较三组配色](docs/choose.png) · [看整页换色](docs/demo.gif) · [查色号](assets/palettes.json) · [偏好文件](docs/palettes)
 
@@ -105,7 +119,7 @@ cd louise-slides
 
 ## 八种性格
 
-每种性格两套设计。点模板名，可以翻完八页，看看英文封面和字体搭配。
+每种性格两套设计。点模板名看八页样张、英文封面和字体搭配，也可以[直接对比 16 张进度表](docs/progress.md)。
 
 [![同一个黄油可颂，16 种封面排法](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/overview.webp)](docs/gallery.png)
 
@@ -113,7 +127,7 @@ cd louise-slides
 
 <a name="理性"></a>**理性**　[K 瑞士网格](docs/styles/K/README.md) 的柱子从同一条零线起步，方便比高低。[T 技术图解](docs/styles/T/README.md) 用线连起前后两次读数。74% 到 75%，两个点几乎挨在一起。
 
-<a name="沉稳"></a>**沉稳**　[C 财经年鉴](docs/styles/C/README.md) 把待办行铺上浅底色，顺着读就能找到负责人和日期。[R 经典公报](docs/styles/R/README.md) 用细框和编号，会上说「请看第二条」，大家都找得到。
+<a name="沉稳"></a>**沉稳**　[C 财经年鉴](docs/styles/C/README.md) 用浅色隔行区分，顺着一行就能找到负责人和日期。[R 经典公报](docs/styles/R/README.md) 用细框和编号，会上说「请看第二条」，大家都找得到。
 
 <a name="好奇"></a>**好奇**　[A 蓝墨图谱](docs/styles/A/README.md) 像一本摊开的图鉴，竖题靠着书脊，样品和工具各有编号。[M 试味手账](docs/styles/M/README.md) 把观察写成手记，用便签记下还想试什么。
 
@@ -127,9 +141,9 @@ cd louise-slides
 
 ## 中英文字体
 
-做中英文混排，我会拿「[搜索 P95 从 480 ms 降到 320 ms](docs/weekly.png)」这样的句子试字。P95 太矮会陷进中文里，ms 跟数字隔得太远，读起来也别扭。
+做中英文混排，我会拿「[P95 从 480 ms 降至 320 ms](docs/weekly.png)」这样的句子试字。P95 太矮会陷进中文里，ms 跟数字隔得太远，读起来也别扭。
 
-模板库里的「中英字体」能用同一句话试完 16 套搭配。中文标题、英文标题、正文和数字各有自己的字体。HTML 内嵌 35 个字体子集，生僻字会调用设备上的字体。
+点模板库里的「中英字体」，对照 16 套设计怎么排「黄油可颂 / Butter Croissant」和「62% → 76%」。中文标题、英文标题、正文和数字各有自己的字体。HTML 内嵌 35 个字体子集，生僻字会调用设备上的字体。
 
 [看 16 套字样](docs/typography.png) · [查字重和字号](references/styles.md) · [下载英文样例](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html)
 
@@ -174,7 +188,5 @@ python3 scripts/render.py examples/english.json --style T --palette 海盐蓝 -o
 哪一页排坏了？欢迎在 [Issues](https://github.com/louiseboo/louise-slides/issues) 留一份脱敏样例。尽量保留原来的中英文和数字长度，附上模板字母、浏览器和屏幕尺寸，我好照着重现。
 
 [Skill](SKILL.md) · [模板参数](assets/styles.json) · [字体配置](assets/type.json) · [排版基准](references/layout) · [测试方法](tests/README.md)
-
-做 Louise Slides 之前，我用了很久 Zara Zhang 的 [Frontend Slides](https://github.com/zarazhangrui/frontend-slides)。先看样张再选风格的做法，就学自她。
 
 Louise Slides 独立开发，代码采用 [MIT](LICENSE)，内嵌字体遵循 SIL OFL 1.1。[字体与素材说明](NOTICES.md)
