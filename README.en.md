@@ -1,4 +1,6 @@
-<p align="center"><a name="louise-slides" href="#eight-personalities"><picture>
+<p align="center"><strong><a href="https://louiseboo.github.io/louise-slides/en.html">Live preview ↗</a></strong>　<a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html" title="About 47 MB. Open in a browser.">Download HTML</a></p>
+
+<p align="center"><a name="louise-slides" href="https://louiseboo.github.io/louise-slides/en.html" title="Open the interactive gallery"><picture>
   <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/louise-slides-en-mobile-still.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/louise-slides-en-still.webp">
   <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/louise-slides-en-mobile.webp">
@@ -9,7 +11,7 @@
 
 <p align="center">An AI skill for reports, proposals and research notes in HTML.<br>16 layouts and 96 palettes for Chinese, English and mixed text.</p>
 
-<p align="center"><strong><a href="#eight-personalities">Covers</a></strong> · <a href="#custom-colors">Color</a> · <a href="#type-and-layout">Type</a> · <a href="#prompts">Try</a> · <a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html" title="Download the English gallery, about 47 MB">Get</a> · <a href="README.md">中&#8288;文</a></p>
+<p align="center"><a href="#eight-personalities">Covers</a> · <a href="#custom-colors">Color</a> · <a href="#type-and-layout">Type</a> · <a href="#prompts">Prompts</a> · <a href="README.md">中文</a></p>
 
 ## What happens when the copy changes?
 
@@ -284,97 +286,31 @@ These arrangements apply to two or three parallel decisions in a structured repo
 
 ## Prompts
 
-**First time?** Attach your source in Codex, Claude Code or Antigravity and send this prompt.
+Attach your material in Codex, Claude Code or Antigravity, then send one of these prompts. [Copy prompts ↗](https://louiseboo.github.io/louise-slides/prompts-en.html)
 
-```text
-Install louise-slides
-by louiseboo from
-GitHub. Open its
-preview.html first.
-Show the 16 covers.
-Let me pick a layout
-and colors. Make an
-English HTML deck.
-Keep units with data.
-Flag missing details.
-```
+**First time**　Choose a cover and colors
 
-Pick a cover to preview three palettes, then flip through the other slides. Choose **复制给 AI** (Copy for AI) and paste the settings into chat. If you see 确认风格和配色, click it to send your choice directly.
+> Install louiseboo/louise-slides from GitHub and open the bundled preview.html. Show me the 16 standard covers. Once I pick a layout and palette, turn the attachment into an English HTML deck. Keep the original numbers and units. Mark missing details “To confirm.”
 
-To browse first, [download the English gallery](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html) (about 47 MB) and open it in a desktop browser. It contains fictional examples with English slides and Chinese controls.
+Pick a cover in the [gallery](https://louiseboo.github.io/louise-slides/en.html) to try three palettes and turn the pages. Click **复制给 AI** (Copy for AI) and paste the settings into chat. If **确认风格和配色** appears, click it to send your choice directly.
 
-**Already have a favorite?** Give the assistant a letter, a palette name and the point of the meeting.
+**Weekly report**　What didn’t pass review?　[Source](examples/weekly.json)
 
-<details>
-<summary>Weekly report · Start with blockers</summary>
+> Make a weekly report in Louise Slides with K (Swiss Grid) and the 石墨电蓝 palette. Start with items that failed review. Give the reason, owner and next review date for each. Keep API names and units. End by naming who can help and what they need to do.
 
-```text
-Use Louise Slides.
-K · Swiss Grid
-Palette 石墨电蓝
-List blockers first,
-with each owner and
-review date. Preserve
-API names and units.
-End with requests.
-```
+**Proposal**　What do we need to decide?　[Source](examples/report.md)
 
-[Sample weekly report](examples/weekly.json)
+> Turn the attachment into a Louise Slides proposal using D (Executive Brief) and the 山岚墨绿 palette. Open with the decision we need to make. Compare cost, deadlines and acceptance criteria in one table. Show quotes and budget limits separately.
 
-</details>
+**Field notes**　Pair each photo with a direct quote
 
-<details>
-<summary>Proposal · Ask for a decision</summary>
+> Use Louise Slides to turn my field notes into a deck with M (Tasting Journal) and the 苔绿浅藤 palette. Give each finding its own slide with a photo and a direct quote. Keep the full photo in its original colors. Put my interpretation in a separate paragraph.
 
-```text
-Use Louise Slides.
-D · Executive Brief
-Palette 山岚墨绿
-Lead with a decision.
-Align costs, dates
-and approval rules.
-Keep quotes separate
-from spending limits.
-```
+**Brand colors**　Keep the design for next week
 
-[Sample proposal](examples/report.md)
+> Use Louise Slides to update last week’s deck with the layout and colors in my preferences file. Use the same metric definitions for both weeks. Skip growth rates if last week’s value is missing. Check long headings and dense tables. Keep amounts and units on the same line.
 
-</details>
-
-<details>
-<summary>Field notes · Put the photo next to the quote</summary>
-
-```text
-Use Louise Slides.
-M · Tasting Journal
-Palette 苔绿浅藤
-Show one finding per
-slide. Pair a full
-photo with a quote
-in the speaker’s
-own words.
-Keep colors natural.
-Keep my comments
-apart from quotes.
-```
-
-</details>
-
-<details>
-<summary>Next week · Reuse my brand colors</summary>
-
-```text
-Use Louise Slides.
-Reuse my saved style
-and colors. Use new
-notes to update last
-week’s deck. Check
-long titles and dense
-tables. Keep numbers
-and units together.
-```
-
-</details>
+You can also [download the English gallery](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html) (about 47 MB) and open it on your computer. Sample slides use fictional data and the controls are in Chinese.
 
 <details>
 <summary>Install from a terminal or reopen the gallery</summary>

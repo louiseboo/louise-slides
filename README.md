@@ -1,4 +1,6 @@
-<p align="center"><a name="louise-slides" href="#八种性格"><picture>
+<p align="center"><strong><a href="https://louiseboo.github.io/louise-slides/">在线预览 16 套模板 ↗</a></strong>　<a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html" title="约 47 MB，用浏览器打开">下载 HTML</a></p>
+
+<p align="center"><a name="louise-slides" href="https://louiseboo.github.io/louise-slides/" title="在线预览 16 套模板"><picture>
   <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/louise-slides-mobile-still.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/louise-slides-still.webp">
   <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/louise-slides-mobile.webp">
@@ -9,7 +11,7 @@
 
 <p align="center">Louise Slides 把周报、提案、调研笔记等排成 HTML 幻灯片。<br>这款 AI Skill 为中英混排设计。16 套版式与 96 组配色自由搭配。</p>
 
-<p align="center"><strong><a href="#八种性格">封面</a></strong> · <a href="#自由配色">配色</a> · <a href="#字体与排版">字体</a> · <a href="#提示词">提示词</a> · <a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html" title="下载模板库，约 47 MB">下载</a> · <a href="README.en.md">EN</a></p>
+<p align="center"><a href="#八种性格">封面</a> · <a href="#自由配色">配色</a> · <a href="#字体与排版">字体</a> · <a href="#提示词">提示词</a> · <a href="README.en.md">EN</a></p>
 
 ## 改几个字，又得重排？
 
@@ -286,91 +288,31 @@
 
 ## 提示词
 
-**第一次用**，在 Codex、Claude Code 或 Antigravity 里附上原稿，发这段提示词。
+在 Codex、Claude Code 或 Antigravity 里附上原稿，任选一段。[逐条复制 ↗](https://louiseboo.github.io/louise-slides/prompts.html)
 
-```text
-请从 GitHub 安装
-louiseboo 开源的
-louise-slides。
-打开自带的 preview.html，
-先看 16 张标准封面，
-等我选好版式和配色，
-再用附件生成
-HTML 幻灯片。
-保留数字和单位，
-缺失信息标为待确认。
-```
+**第一次用**　先看封面，再选配色
 
-从 16 张标准封面里点一张，先看三组配色，再翻内页。选好后点「**复制给 AI**」，把设置贴回对话。如果浏览器里有「确认风格和配色」，点它就能把选择传回去。
+> 从 GitHub 安装 louiseboo/louise-slides，打开自带的 preview.html，先让我看 16 张标准封面。等我选好版式和配色，再把附件做成 HTML 幻灯片。保留数字和单位，缺失项标为「待确认」。
 
-想先自己看，可以直接[下载模板库](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html)（约 47 MB），用电脑浏览器打开。样张使用模拟数据。
+在[模板库](https://louiseboo.github.io/louise-slides/)里选好后，点「**复制给 AI**」并粘贴到对话。看到「**确认风格和配色**」时，直接点它即可。
 
-**已经选好了**，把模板字母、颜色和这次要讲的重点写在一起。
+**项目周报**　哪些还没通过验收？　[原稿](examples/weekly.json)
 
-<details>
-<summary>项目周报 · 先讲卡在哪里</summary>
+> 用 Louise Slides 做项目周报，选 K「瑞士网格」配「石墨电蓝」。先列出未通过验收的项目，写清原因、负责人和复查日期。保留 API 名称和单位，最后说明需要谁做什么。
 
-```text
-用 Louise Slides
-做这周的项目汇报。
-K 瑞士网格配石墨电蓝。
-先讲未通过的项目，
-写明原因、负责人
-和下次复查日期。
-保留 API 名称和单位。
-结尾写清需要谁帮忙。
-```
+**提案**　这次会上要定什么？　[原稿](examples/report.md)
 
-[查看周报原稿](examples/weekly.json)
+> 用 Louise Slides 把附件做成提案，选 D「极简决策」配「山岚墨绿」。第一页写清这次要做的决定，再用一张表对比各方案的成本、期限和验收条件。报价和预算上限分开列。
 
-</details>
+**调研笔记**　把照片和受访者原话放在一起
 
-<details>
-<summary>提案 · 让大家当场做选择</summary>
+> 用 Louise Slides 整理这次调研，选 M「试味手账」配「苔绿浅藤」。每页讲一个发现，配一张现场照片和一句受访者原话。照片保留原色和完整画面，我的判断另起一段。
 
-```text
-用 Louise Slides
-把附件做成提案。
-D 极简决策配山岚墨绿。
-开头说清要做什么决定。
-把成本、期限和验收条件
-按方案排成一张表。
-报价和预算上限分开写。
-```
+**沿用品牌色**　下次只换内容
 
-[查看提案原稿](examples/report.md)
+> 用 Louise Slides 更新上周的汇报，沿用附件里保存的版式和品牌色。两周的数据按同一口径比较，缺上周数据就不算增幅。检查长标题和最密的表格，金额和单位放在同一行。
 
-</details>
-
-<details>
-<summary>调研笔记 · 让照片和原话一起说话</summary>
-
-```text
-用 Louise Slides
-做一份调研分享。
-M 试味手账配苔绿浅藤。
-每页只讲一个发现，
-配原图和受访者原话。
-我的判断另起一段。
-照片保留原色，不裁边。
-```
-
-</details>
-
-<details>
-<summary>沿用品牌色 · 下次只换内容</summary>
-
-```text
-用 Louise Slides
-更新上周的汇报。
-沿用附上的偏好文件。
-本周数据按上期口径排。
-缺上期数据就不算增幅。
-检查长标题和最密的表，
-金额与单位要读得完整。
-```
-
-</details>
+也可以[下载 HTML 模板库](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html)（约 47 MB），用电脑浏览器打开。样张使用模拟数据。
 
 <details>
 <summary>自己安装，或重新打开模板库</summary>
