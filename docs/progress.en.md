@@ -1,10 +1,10 @@
-# One table, 16 layouts
+# 16 table layouts
 
 This fictional report in Chinese tracks five checks before a pilot launch. **Two are open.** Operations needs two more stores by Dec 22. The store manager will time two reheating options on Dec 23.
 
 Compare the first two slides. **K** highlights the two rows to follow up on. **X** leads with the number left. Click a slide to enlarge it or a name to see all eight sample slides.
 
-[Make your own deck](../README.en.md#your-first-weekly-deck) · [English gallery](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html) · [中文](progress.md)
+[Use a layout](../README.en.md#your-first-weekly-deck) · [Download](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html) · [中文](progress.md)
 
 <table>
 <tr>

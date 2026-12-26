@@ -5,12 +5,12 @@
   <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides.webp" width="100%" alt="Louise Slides · 粉纸剪报、瑞士网格、试味手账、财经年鉴和蓝墨图谱">
 </picture></a></p>
 
-<p align="center"><strong>让 AI 把周报、提案和调研笔记排成幻灯片</strong><br>
+<p align="center"><strong>让 AI 把周报和提案做成幻灯片</strong><br>
 Louise Slides 是一款中英文排版 Skill，生成的 HTML 可以离线放映。</p>
 
 <p align="center"><strong><a href="docs/progress.md">一张表，16 种排法</a></strong> · <a href="#把周报做成幻灯片">怎么用</a> · <a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html">下载</a> · <a href="README.en.md">EN</a></p>
 
-## 选模板时，我先翻到第 7 页
+## 选模板，我先看第 7 页
 
 做周报，我最怕封面挑好了，五行项目进度一放进去，负责人和日期挤成两行，又得回头调字号、改列宽。
 

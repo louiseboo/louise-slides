@@ -1,10 +1,10 @@
-# 同一张进度表，16 种排法
+# 一张表，16 种排法
 
 这份模拟周报有五件事，**两件待跟进**。营运要在 12 月 22 日前补齐两家社区店，门店经理要在 23 日实测两种复烤时长。
 
 **K** 标出两行待办，**X** 放大待办数。点图放大，点模板名看完整八页。
 
-[用自己的周报试试](../README.md#把周报做成幻灯片) · [下载模板库](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html) · [English](progress.en.md)
+[用自己的周报试试](../README.md#把周报做成幻灯片) · [下载模板库](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html) · [EN](progress.en.md)
 
 <table>
 <tr>
