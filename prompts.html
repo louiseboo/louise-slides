@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汇报提示词 · Louise Slides</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23203832%22%2F%3E%3Cg%20transform%3D%22translate%285%205%29%22%20fill%3D%22%23fff9ee%22%3E%3Crect%20x%3D%221%22%20width%3D%226%22%20height%3D%2222%22%2F%3E%3Cpath%20d%3D%22M10%200h12L10%2012zM22%2010v12H10z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><style>
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:300 800;font-display:swap;src:url('assets/fonts/newsreader.woff2') format('woff2')}
+*{box-sizing:border-box}body{--ink:#1a3730;--body:#283b37;--dim:#52635f;--rule:#d6ddd6;--accent:#ea537e;--page:#fbfaf6;margin:0;background:var(--page);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.25em}a:focus-visible,button:focus-visible{outline:3px solid #2866ce;outline-offset:4px}
+header,nav,.brand,.label,.copy,footer,.heading,.meta{display:flex;align-items:center}
+header,footer,.heading{justify-content:space-between}header,footer,main{max-width:930px;margin-inline:auto}
+header{min-height:76px;border-bottom:1px solid var(--rule);gap:16px}nav{gap:25px}nav a{text-decoration:none;font-size:14px;font-weight:550}nav a:hover{text-decoration:underline}
+.brand{font-family:Newsreader,Georgia,serif;font-size:24px;font-weight:700;letter-spacing:-.04em;line-height:1;gap:8px;text-decoration:none}.brand span{padding-top:5px}.brand svg{flex:none}
+main{padding:48px 0 8px}h1,h2,p{margin:0}h1{font-size:clamp(34px,5vw,48px);line-height:1.22;letter-spacing:-.04em;font-weight:770;display:inline-block;position:relative}
+h1 svg{position:absolute;width:52%;height:14px;bottom:-9px;right:0;overflow:visible}.lede{margin:24px 0 34px;color:var(--dim);max-width:46em;text-wrap:pretty}
+section{display:grid;grid-template-columns:68px minmax(0,1fr);position:relative;scroll-margin-top:18px;border-top:1px solid var(--rule);padding:28px 0 32px}
+section:first-of-type{border-color:currentColor}.num{font:400 26px/1.3 Newsreader,Georgia,serif;color:var(--dim);margin-top:7px;font-variant-numeric:tabular-nums}
+.heading{gap:16px;min-height:42px}.label{gap:14px;flex-wrap:wrap;row-gap:2px}h2{font-size:21px;letter-spacing:-.015em;line-height:1.45}
+.meta{color:var(--dim);font-size:14px;gap:5px}
+.prompt{color:var(--body);font-size:17px;line-height:1.88;max-width:47em;margin-top:10px;overflow-wrap:break-word;text-wrap:balance;white-space:normal}.keep{white-space:nowrap}
+.copy{display:inline-flex;justify-content:center;gap:7px;border:1px solid var(--ink);border-radius:7px;background:transparent;color:var(--ink);line-height:1.2;font-family:inherit;font-size:14px;font-weight:600;min-width:93px;min-height:41px;padding:8px 10px;cursor:pointer;flex-shrink:0}
+section:first-of-type .copy,.copy:hover{background:var(--ink);color:var(--page)}.copy[data-ok]{background:#e3eee6;color:#174838;border-color:transparent}
+footer{font-size:14px;color:var(--dim);border-top:1px solid var(--rule);padding:28px 0 36px}
+@media(max-width:1000px){body{padding:0 5vw}}
+@media(max-width:660px){header{min-height:64px}.brand{font-size:20px;gap:6px}.brand svg{width:17px}nav{gap:15px}nav a{font-size:13px}
+main{padding:32px 0 10px}.lede{font-size:15px;margin:18px 0 25px}section{display:block;padding:22px 0}.num{display:none}.copy{min-width:83px;min-height:44px;font-size:14px}
+.label{display:block}.meta{font-size:13px;margin-top:3px;line-height:1.5}h2{font-size:18px}.prompt{font-size:16px;line-height:1.8;margin-top:14px}.heading{gap:12px}footer{font-size:13px}}
+@media(max-width:360px){.brand{font-size:18px}.copy{min-width:70px;padding:7px;font-size:13px}.meta{font-size:12px}nav{gap:12px}nav a{font-size:12px}}
+@media(prefers-color-scheme:dark){body{--ink:#e2f3e8;--body:#d3e0d7;--dim:#b7c9c2;--rule:#40564e;--page:#13231f;--accent:#ff80a9}}
+</style></head>
+<body><header><a href="./" class="brand"><svg viewBox="0 0 23 22" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="1" width="6" height="22"/><path d="M10 0h12L10 12zM22 10v12H10z"/></svg><span>Louise Slides</span></a><nav><a href="prompts-en.html" lang="en">EN</a><a href="./">在线预览 ↗</a></nav></header>
+<main><h1>汇报提示词<svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--accent)" d="M2 10 Q45 0 114 1 Q124 3 113 6 L62 14 L90 6 Q43 7 3 13 Q0 13 2 10"/></svg></h1><p class="lede">选一段复制到 Codex、Claude Code 或 Antigravity，附上原稿即可。</p>
+<section id="start" aria-labelledby="t0"><span class="num" aria-hidden="true">01</span><div>
+<div class="heading"><div class="label"><h2 id="t0">第一次用</h2><span class="meta">先看封面，再选配色</span></div>
+<button class="copy" aria-label="复制第一次用提示词" type="button" aria-controls="p0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6.1" y="6.1" width="9.6" height="9.6" rx="2.1"/><path d="M3.8 12H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v.8"/></svg><span aria-live="polite">复制</span></button></div>
+<p id="p0" class="prompt">从 GitHub 安装 <span class="keep">louiseboo/louise-slides</span>，打开自带的 <span class="keep">preview.html</span>，先让我看 <span class="keep">16 张标准封面</span>。等我选好版式和配色，再把附件做成 <span class="keep">HTML 幻灯片</span>。保留数字和单位，缺失项标为<span class="keep">「待确认」</span>。</p></div></section><section id="weekly" aria-labelledby="t1"><span class="num" aria-hidden="true">02</span><div>
+<div class="heading"><div class="label"><h2 id="t1">项目周报</h2><span class="meta">哪些还没通过验收？</span></div>
+<button class="copy" aria-label="复制项目周报提示词" type="button" aria-controls="p1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6.1" y="6.1" width="9.6" height="9.6" rx="2.1"/><path d="M3.8 12H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v.8"/></svg><span aria-live="polite">复制</span></button></div>
+<p id="p1" class="prompt">用 <span class="keep">Louise Slides</span> 做项目周报，选 <span class="keep">K「瑞士网格」</span>配<span class="keep">「石墨电蓝」</span>。先列出未通过验收的项目，写清原因、负责人和复查日期。保留 <span class="keep">API 名称</span>和单位，最后说明需要谁做什么。</p></div></section><section id="proposal" aria-labelledby="t2"><span class="num" aria-hidden="true">03</span><div>
+<div class="heading"><div class="label"><h2 id="t2">提案</h2><span class="meta">这次会上要定什么？</span></div>
+<button class="copy" aria-label="复制提案提示词" type="button" aria-controls="p2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6.1" y="6.1" width="9.6" height="9.6" rx="2.1"/><path d="M3.8 12H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v.8"/></svg><span aria-live="polite">复制</span></button></div>
+<p id="p2" class="prompt">用 <span class="keep">Louise Slides</span> 把附件做成提案，选 <span class="keep">D「极简决策」</span>配<span class="keep">「山岚墨绿」</span>。第一页写清这次要做的决定，再用一张表对比各方案的成本、期限和验收条件。报价和预算上限分开列。</p></div></section><section id="field" aria-labelledby="t3"><span class="num" aria-hidden="true">04</span><div>
+<div class="heading"><div class="label"><h2 id="t3">调研笔记</h2><span class="meta">把照片和受访者原话放在一起</span></div>
+<button class="copy" aria-label="复制调研笔记提示词" type="button" aria-controls="p3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6.1" y="6.1" width="9.6" height="9.6" rx="2.1"/><path d="M3.8 12H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v.8"/></svg><span aria-live="polite">复制</span></button></div>
+<p id="p3" class="prompt">用 <span class="keep">Louise Slides</span> 整理这次调研，选 <span class="keep">M「试味手账」</span>配<span class="keep">「苔绿浅藤」</span>。每页讲一个发现，配一张现场照片和一句受访者原话。照片保留原色和完整画面，我的判断另起一段。</p></div></section><section id="brand" aria-labelledby="t4"><span class="num" aria-hidden="true">05</span><div>
+<div class="heading"><div class="label"><h2 id="t4">沿用品牌色</h2><span class="meta">下次只换内容</span></div>
+<button class="copy" aria-label="复制沿用品牌色提示词" type="button" aria-controls="p4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6.1" y="6.1" width="9.6" height="9.6" rx="2.1"/><path d="M3.8 12H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v.8"/></svg><span aria-live="polite">复制</span></button></div>
+<p id="p4" class="prompt">用 <span class="keep">Louise Slides</span> 更新上周的汇报，沿用附件里保存的版式和品牌色。两周的数据按同一口径比较，缺上周数据就不算增幅。检查长标题和最密的表格，金额和单位放在同一行。</p></div></section></main>
+<footer><a href="https://github.com/louiseboo/louise-slides#提示词">GitHub ↗</a><a href="./">预览 16 套模板 ↗</a></footer>
+<script>
+const en = document.documentElement.lang === 'en';
+for (const button of document.querySelectorAll('.copy')){
+  const label=button.querySelector('span'), original=label.textContent;
+  const text=document.getElementById(button.getAttribute('aria-controls'));
+  let reset;
+  button.addEventListener('click',async()=>{
+    clearTimeout(reset);
+    try{
+      await navigator.clipboard.writeText(text.textContent);
+      button.dataset.ok='true';
+      label.textContent=en?'Copied':'已复制';
+    }catch{
+      const range=document.createRange(),current=getSelection();
+      range.selectNodeContents(text);
+      current.removeAllRanges();
+      current.addRange(range);
+      label.textContent=en?'Copy selection':'请手动复制';
+    }
+    reset=setTimeout(()=>{label.textContent=original;delete button.dataset.ok},2200);
+  });
+}
+</script></body></html>
