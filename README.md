@@ -11,7 +11,7 @@
 
 <p align="center">Louise Slides 把周报、提案、调研笔记等排成 HTML 幻灯片。<br>这款 AI Skill 为中英混排设计。16 套版式与 96 组配色自由搭配。</p>
 
-<p align="center"><a href="#八种性格">封面</a> · <a href="#自由配色">配色</a> · <a href="#字体与排版">字体</a> · <a href="#提示词">提示词</a> · <a href="README.en.md">EN</a></p>
+<p align="center"><a href="#八种性格">封面</a> · <a href="#翻开内页">内页</a> · <a href="#字体与排版">字体</a> · <a href="#自由配色">配色</a> · <a href="#提示词">提示词</a> · <a href="README.en.md">EN</a></p>
 
 ## 改几个字，又得重排？
 
@@ -203,11 +203,59 @@
 
 </details>
 
+## 翻开内页
+
+**[打开轮播 ↗](https://louiseboo.github.io/louise-slides/inside.html)**　七张内页，七种版式。可暂停、放大，或对比同一页的 16 种排法。
+
+<p><a href="https://louiseboo.github.io/louise-slides/inside.html" title="打开内页轮播"><picture>
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@53f360c781149df34d797b1781dab0df9eb56cbf/docs/design/inside-mobile-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@53f360c781149df34d797b1781dab0df9eb56cbf/docs/design/inside-still.webp">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@53f360c781149df34d797b1781dab0df9eb56cbf/docs/design/inside-mobile.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@53f360c781149df34d797b1781dab0df9eb56cbf/docs/design/inside.webp" width="100%" alt="从粉纸剪报的步骤图到试味手账的下周安排。七张样例依次展示图解、现场、数据、决策、复盘、进度和安排。">
+</picture></a></p>
+
+<p align="center"><a href="https://louiseboo.github.io/louise-slides/inside.html#02">图解</a> · <a href="https://louiseboo.github.io/louise-slides/inside.html#03">现场</a> · <a href="https://louiseboo.github.io/louise-slides/inside.html#04">数据</a> · <a href="https://louiseboo.github.io/louise-slides/inside.html#05">决策</a> · <a href="https://louiseboo.github.io/louise-slides/inside.html#06">复盘</a> · <a href="https://louiseboo.github.io/louise-slides/inside.html#07">进度</a> · <a href="https://louiseboo.github.io/louise-slides/inside.html#08">安排</a></p>
+
+<a name="中英文字体"></a>
+
+## 字体与排版
+
+**M 试味手账**用手写标题，**T 技术图解**用等宽数字，**L 时装画册**用细宋体配 Bodoni Moda。
+
+<p><a href="https://louiseboo.github.io/louise-slides/#type" title="对照 16 套中英文字体"><picture>
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@53f360c781149df34d797b1781dab0df9eb56cbf/docs/design/specimen-mobile.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@53f360c781149df34d797b1781dab0df9eb56cbf/docs/design/specimen.webp" width="100%" alt="黄油可颂、Butter Croissant 和 62% 至 76% 的三组字体对照。M 用 Folio Note、Caveat、Work Sans，T 用 Chill DIN Gothic、IBM Plex Sans、Roboto Mono，L 用 ZCOOL XiaoWei、Bodoni Moda、Manrope。">
+</picture></a></p>
+
+正文按字体微调英文和数字大小。换行时，250 mL、12.5 g 的数字和单位不拆开。
+
+**看一页提案怎么排。** 这份[预约取货提案](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html)里有三项建议。翻到决策页，切换版式试试。
+
+| 想让大家先看什么 | 版式 |
+|---|---|
+| [逐条核对验收条件](docs/report-D.jpg) | D、B、K、T、C、R、N 用对照表，条件排在同一列。 |
+| [先看分组和数量](docs/report-M.jpg) | A、M、L、G 把分组放左边，右边列出每项行动。 |
+| [分别讨论每个方案](docs/report-F.jpg) | J、F、H、X、V 一项占一栏，行动和条件放在一起。 |
+
+通用报告有两三项并列决策时，版式按上表变化。超过三项就用表格。HTML 内嵌 35 个字体子集，缺字时调用设备字体。
+
+[对照 16 套字样 ↗](https://louiseboo.github.io/louise-slides/#type) · [静态图](docs/typography.png) · [查字重与字距](references/styles.md) · [下载英文样例](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html) · [查看更多进度页](docs/progress.md)
+
 <a name="配色"></a>
 
 ## 自由配色
 
 **喜欢粉纸剪报，也可以不用粉色。** 换一组颜色，文字、图表、底纸和装饰一起变。实拍照片保留原色。
+
+<p><a href="https://louiseboo.github.io/louise-slides/#colors" title="在粉纸剪报上试 96 组配色"><picture>
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@53f360c781149df34d797b1781dab0df9eb56cbf/docs/design/swatches-mobile.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@53f360c781149df34d797b1781dab0df9eb56cbf/docs/design/swatches.webp" width="100%" alt="四类配色各选六组展示。首选 12 组，撞色 48 组，同色渐变 18 组，三色组合 18 组。">
+</picture></a></p>
+
+[在粉纸剪报上试 96 组配色 ↗](https://louiseboo.github.io/louise-slides/#colors)
+
+<details>
+<summary>展开配色用法和 96 组色卡</summary>
 
 | 配色 | 怎么用 |
 |---|---|
@@ -215,9 +263,6 @@
 | **撞色**<br>48 组 | 一张表里只有两行要跟进？用「石墨电蓝」，深色排文字，蓝色标待办。 |
 | **同⁠色⁠渐⁠变**<br>18 组 | 手头只有一个品牌色，填一个色号就能拉开标题、图表和底纸的深浅。 |
 | **三⁠色⁠组⁠合**<br>18 组 | 主色、强调色和底色各用一个色号。想保留标题和标记的配色，就调第三个。 |
-
-<details>
-<summary>展开 96 组色卡，按名字找配色</summary>
 
 ![12 组首选、48 组撞色、18 组同色渐变、18 组三色组合](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/palettes.webp)
 
@@ -243,43 +288,6 @@
 点表里的名称下载文件，再到模板库点「**导入偏好**」。想看哪套更合适，点「**比较配色**」保留版式换颜色，点「**同色对比**」保留颜色看两套版式。
 
 调好后点「**保存偏好**」→「下载偏好文件」。文件只存设计设置，下一次直接导入就行。
-
-## 翻开内页
-
-每套模板都能翻看八页。这里从同一份产品汇报里，挑了四张不同风格的内页。
-
-<table>
-<tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/styles/F/02.jpg" width="100%" alt="F · 图解"><br><a href="docs/styles/F/README.md"><strong>F · 图解</strong></a>　三步操作各配一幅小图</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/styles/G/03.jpg" width="100%" alt="G · 现场"><br><a href="docs/styles/G/README.md"><strong>G · 现场</strong></a>　照片铺开，观察写在图下</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/styles/D/04.jpg" width="100%" alt="D · 数据"><br><a href="docs/styles/D/README.md"><strong>D · 数据</strong></a>　两组数字并排，差值单列</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/styles/K/07.jpg" width="100%" alt="K · 进度"><br><a href="docs/styles/K/README.md"><strong>K · 进度</strong></a>　蓝底标出还要跟进的两行</td>
-</tr>
-</table>
-
-[查看更多进度页](docs/progress.md)
-
-<a name="中英文字体"></a>
-
-## 字体与排版
-
-**把字放在一起看。** 点「中英字体」，对比同一个品名和规格。混排正文会按字体微调英文和数字的大小。遇到换行，250 mL、12.5 g 这样的数值会和单位留在一起。
-
-比如 **M 试味手账**，英文标题用手写体 Caveat，英文正文和数字换成 Work Sans。**T 技术图解** 的数字用等宽的 Roboto Mono，读一列测量值时更容易对齐。长段中文和表格优先用 Folio Sans。
-
-**看一页提案怎么排。** 这份[预约取货提案](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html)里有三项建议。翻到决策页，切换版式试试。
-
-| 想让大家先看什么 | 版式 |
-|---|---|
-| [逐条核对验收条件](docs/report-D.jpg) | D、B、K、T、C、R、N 用对照表，条件排在同一列。 |
-| [先看分组和数量](docs/report-M.jpg) | A、M、L、G 把分组放左边，右边列出每项行动。 |
-| [分别讨论每个方案](docs/report-F.jpg) | J、F、H、X、V 一项占一栏，行动和条件放在一起。 |
-
-通用报告有两三项并列决策时，版式按上表变化。超过三项就用表格。HTML 内嵌 35 个字体子集，缺字时调用设备字体。
-
-[看 16 套字样](docs/typography.png) · [查字重与字距](references/styles.md) · [下载英文样例](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html)
 
 <a name="安装"></a>
 <a name="把周报做成幻灯片"></a>

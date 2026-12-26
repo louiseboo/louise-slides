@@ -11,7 +11,7 @@
 
 <p align="center">An AI skill for reports, proposals and research notes in HTML.<br>16 layouts and 96 palettes for Chinese, English and mixed text.</p>
 
-<p align="center"><a href="#eight-personalities">Covers</a> · <a href="#custom-colors">Color</a> · <a href="#type-and-layout">Type</a> · <a href="#prompts">Prompts</a> · <a href="README.md">中文</a></p>
+<p align="center"><a href="#eight-personalities">Covers</a> · <a href="#inside-the-deck">Inside</a> · <a href="#type-and-layout">Type</a> · <a href="#custom-colors">Color</a> · <a href="#prompts">Prompts</a> · <a href="README.md">中文</a></p>
 
 ## What happens when the copy changes?
 
@@ -203,9 +203,57 @@ I built **Louise Slides** so I could keep those choices. Each design pairs Chine
 
 </details>
 
+## Inside the deck
+
+**[Open the slideshow ↗](https://louiseboo.github.io/louise-slides/inside-en.html)**　Seven slides from one brief. Pause, zoom in or compare all 16 layouts for the same page.
+
+<p><a href="https://louiseboo.github.io/louise-slides/inside-en.html" title="Open the slideshow"><picture>
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@53f360c781149df34d797b1781dab0df9eb56cbf/docs/design/inside-en-mobile-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@53f360c781149df34d797b1781dab0df9eb56cbf/docs/design/inside-en-still.webp">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@53f360c781149df34d797b1781dab0df9eb56cbf/docs/design/inside-en-mobile.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@53f360c781149df34d797b1781dab0df9eb56cbf/docs/design/inside-en.webp" width="100%" alt="Seven slides from one brief, from illustrated steps in Paper Collage to the weekly plan in Tasting Journal.">
+</picture></a></p>
+
+<p align="center"><a href="https://louiseboo.github.io/louise-slides/inside-en.html#02">Steps</a> · <a href="https://louiseboo.github.io/louise-slides/inside-en.html#03">Photo</a> · <a href="https://louiseboo.github.io/louise-slides/inside-en.html#04">Data</a> · <a href="https://louiseboo.github.io/louise-slides/inside-en.html#05">Decision</a> · <a href="https://louiseboo.github.io/louise-slides/inside-en.html#06">Review</a> · <a href="https://louiseboo.github.io/louise-slides/inside-en.html#07">Status</a> · <a href="https://louiseboo.github.io/louise-slides/inside-en.html#08">Plan</a></p>
+
+<a name="chinese-english-and-numbers"></a>
+
+## Type and layout
+
+**M · Tasting Journal** uses handwritten headings. **T · Technical Drawing** lines up the digits. **L · Fashion Spread** pairs a light Chinese serif with Bodoni Moda.
+
+<p><a href="https://louiseboo.github.io/louise-slides/en.html#type" title="Compare all 16 type pairings"><picture>
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@53f360c781149df34d797b1781dab0df9eb56cbf/docs/design/specimen-mobile.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@53f360c781149df34d797b1781dab0df9eb56cbf/docs/design/specimen.webp" width="100%" alt="Butter Croissant in Chinese, English and numbers. M uses Folio Note, Caveat and Work Sans. T uses Chill DIN Gothic, IBM Plex Sans and Roboto Mono. L uses ZCOOL XiaoWei, Bodoni Moda and Manrope.">
+</picture></a></p>
+
+Each pairing adjusts the size of Latin text and figures. Measurements like 250 mL and 12.5 g stay together at line breaks.
+
+**Try the decision slide** in the [pickup proposal](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html). Switch styles to see three ways to arrange the same recommendations.
+
+| Reading order | Designs |
+|---|---|
+| [Check criteria row by row](docs/report-D.jpg) | D, B, K, T, C, R and N align the criteria in one column. |
+| [Start with counts and groups](docs/report-M.jpg) | A, M, L and G put groups on the left and actions on the right. |
+| [Discuss one option at a time](docs/report-F.jpg) | J, F, H, X and V give each option its own column with its action and criterion. |
+
+These arrangements apply to two or three parallel decisions in a structured report. Longer lists use a table. HTML files embed 35 font subsets. Missing characters fall back to fonts on the device.
+
+[Compare all 16 ↗](https://louiseboo.github.io/louise-slides/en.html#type) · [Type specimens](docs/typography.png) · [Weights and spacing](references/styles.md) · [Chinese gallery](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html) · [More progress slides](docs/progress.en.md)
+
 ## Custom colors
 
 **Paper Collage works in more than pink.** Pair any of the 16 designs with any palette. Text, charts, paper and decorative details change together. Original photos keep their colors.
+
+<p><a href="https://louiseboo.github.io/louise-slides/en.html#colors" title="Try 96 palettes on Paper Collage"><picture>
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@53f360c781149df34d797b1781dab0df9eb56cbf/docs/design/swatches-en-mobile.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@53f360c781149df34d797b1781dab0df9eb56cbf/docs/design/swatches-en.webp" width="100%" alt="Six examples per row from 12 favorites, 48 contrasting pairs, 18 tonal gradients and 18 trios.">
+</picture></a></p>
+
+[Try all 96 palettes on Paper Collage ↗](https://louiseboo.github.io/louise-slides/en.html#colors)
+
+<details>
+<summary>See all 96 palettes and how to use them</summary>
 
 | Palette | When to use it |
 |---|---|
@@ -213,9 +261,6 @@ I built **Louise Slides** so I could keep those choices. Each design pairs Chine
 | **48 pairs** | Only two rows need attention. 石墨电蓝 sets the text in charcoal and marks those rows in blue. |
 | **18 tonal gradients** | Have one brand color? Use its lighter and darker tones for type, charts and paper. |
 | **18 trios** | Choose a primary, an accent and a background. Change the third color to try a different paper tone. |
-
-<details>
-<summary>Show all 96 palettes with their names</summary>
 
 ![12 favorites, 48 pairs, 18 tonal gradients and 18 trios](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/palettes.webp)
 
@@ -241,43 +286,6 @@ Pick a design, open 自由配色 (Custom colors), then click a swatch or type a 
 Download a file above, then choose **导入偏好** (Import preferences). **比较配色** compares palettes on one layout. **同色对比** shows two related designs in the same colors.
 
 To reuse your own settings, choose **保存偏好** → 下载偏好文件. The file stores design choices only.
-
-<a name="chinese-english-and-numbers"></a>
-
-## Inside the deck
-
-Each design has eight sample slides. Here are four pages from the same product brief in the Chinese gallery.
-
-<table>
-<tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/styles/F/02.jpg" width="100%" alt="F · Method"><br><a href="docs/styles/F/README.md"><strong>F · Method</strong></a>　Each step gets its own illustration</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/styles/G/03.jpg" width="100%" alt="G · Field notes"><br><a href="docs/styles/G/README.md"><strong>G · Field notes</strong></a>　The photograph leads, with notes below</td>
-</tr>
-<tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/styles/D/04.jpg" width="100%" alt="D · Data"><br><a href="docs/styles/D/README.md"><strong>D · Data</strong></a>　Two values sit beside their difference</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/styles/K/07.jpg" width="100%" alt="K · Progress"><br><a href="docs/styles/K/README.md"><strong>K · Progress</strong></a>　Two shaded rows show what’s still open</td>
-</tr>
-</table>
-
-[See more progress slides](docs/progress.en.md)
-
-## Type and layout
-
-**Read a full line.** Open 中英字体 to compare the same product name and measurements across designs. Each type pairing has its own size adjustments for mixed body text. Values such as 250 mL or 12.5 g stay with their units at a line break.
-
-**M · Tasting Journal** uses the handwritten Caveat for English headings and Work Sans for body text and numbers. **T · Technical Drawing** uses Roboto Mono to line up measurements. Long Chinese passages and tables generally use Folio Sans.
-
-**Try the decision slide** in the [pickup proposal](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html). Switch styles to see three ways to arrange the same recommendations.
-
-| Reading order | Designs |
-|---|---|
-| [Check criteria row by row](docs/report-D.jpg) | D, B, K, T, C, R and N align the criteria in one column. |
-| [Start with counts and groups](docs/report-M.jpg) | A, M, L and G put groups on the left and actions on the right. |
-| [Discuss one option at a time](docs/report-F.jpg) | J, F, H, X and V give each option its own column with its action and criterion. |
-
-These arrangements apply to two or three parallel decisions in a structured report. Longer lists use a table. HTML files embed 35 font subsets. Missing characters fall back to fonts on the device.
-
-[Type specimens](docs/typography.png) · [Weights and spacing](references/styles.md) · [Chinese gallery](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html)
 
 <a name="try-it"></a>
 <a name="your-first-weekly-deck"></a>
