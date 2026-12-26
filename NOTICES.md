@@ -55,3 +55,7 @@ The following display typefaces are bundled for offline use. Files named title-*
 - Louise Title J · [Chill Round M](https://github.com/Warren2060/ChillRound) · v1.805
 - Louise Title X · [Chill K Sans](https://github.com/Warren2060/ChillKSans) · v2.002
 - Louise Title V · [Smiley Sans](https://github.com/atelier-anchor/smiley-sans) · v2.0.1
+
+## Web gallery
+
+The small Louise Sample subsets in [assets/samples](assets/samples/) contain the characters used in the sample deck. They were derived from the corresponding files in [assets/fonts](assets/fonts/) and renamed for this preview. The same font copyrights and licenses apply. Saving an editable copy or a presentation embeds the original web subsets.
