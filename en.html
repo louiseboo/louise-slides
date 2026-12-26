@@ -6712,6 +6712,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 // original embedded files before an editable copy or a show leaves the browser.
 (() => {
   document.currentScript.remove();
+  // A link to a specific page keeps the same sample and the same layout.
+  // Only interpret known fragments at startup, never in an exported deck.
+  if (d.sample && homeMode && !d.picker) {
+    const target = /^#slide-0?([1-8])(?:-([A-Z]))?$/.exec(location.hash);
+    if (target && plan[Number(target[1])-1] !== undefined) {
+      const k = target[2];
+      if (!k || pathKeys.includes(k)) {
+        selectedGroup = -1;
+        homePage(plan[Number(target[1])-1]);
+        if (k) { firstLook = false; openTemplate(k); }
+      }
+    } else if (location.hash === '#type') {
+      showTypeBook();
+    } else if (location.hash === '#colors' && pathKeys.includes('F')) {
+      firstLook = false;
+      openTemplate('F');
+      $('#palbook').click();
+    }
+  }
   const writeFile = download;
   const media = Object.values(JSON.parse($('#assets').textContent));
   const fonts = [...document.querySelector('style').textContent.matchAll(/url\((assets\/fonts\/[\w-]+\.woff2)\)/g)].map(m => m[1]);
