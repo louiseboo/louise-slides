@@ -288,29 +288,49 @@
 
 ## 提示词
 
-在 Codex、Claude Code 或 Antigravity 里附上原稿，任选一段。[逐条复制 ↗](https://louiseboo.github.io/louise-slides/prompts.html)
+复制下面任意一段，和原稿一起发给 Codex、Claude Code 或 Antigravity。 [手机阅读版 ↗](https://louiseboo.github.io/louise-slides/prompts.html)
 
 **第一次用**　先看封面，再选配色
 
-> 从 GitHub 安装 louiseboo/louise-slides，打开自带的 preview.html，先让我看 16 张标准封面。等我选好版式和配色，再把附件做成 HTML 幻灯片。保留数字和单位，缺失项标为「待确认」。
+```text
+从 GitHub 安装 louiseboo/louise-slides，打开自带的 preview.html，
+先让我看 16 张标准封面。等我选好版式和配色，再把附件做成 HTML 幻灯片。
+保留数字和单位，缺失项标为「待确认」。
+```
 
 在[模板库](https://louiseboo.github.io/louise-slides/)里选好后，点「**复制给 AI**」并粘贴到对话。看到「**确认风格和配色**」时，直接点它即可。
 
 **项目周报**　哪些还没通过验收？　[原稿](examples/weekly.json)
 
-> 用 Louise Slides 做项目周报，选 K「瑞士网格」配「石墨电蓝」。先列出未通过验收的项目，写清原因、负责人和复查日期。保留 API 名称和单位，最后说明需要谁做什么。
+```text
+用 Louise Slides 做项目周报，选 K「瑞士网格」配「石墨电蓝」。
+先列出未通过验收的项目，写清原因、负责人和复查日期。
+保留 API 名称和单位，最后说明需要谁做什么。
+```
 
 **提案**　这次会上要定什么？　[原稿](examples/report.md)
 
-> 用 Louise Slides 把附件做成提案，选 D「极简决策」配「山岚墨绿」。第一页写清这次要做的决定，再用一张表对比各方案的成本、期限和验收条件。报价和预算上限分开列。
+```text
+用 Louise Slides 把附件做成提案，选 D「极简决策」配「山岚墨绿」。
+第一页写清这次要做的决定，再用一张表对比各方案的成本、期限和验收条件。
+报价和预算上限分开列。
+```
 
 **调研笔记**　把照片和受访者原话放在一起
 
-> 用 Louise Slides 整理这次调研，选 M「试味手账」配「苔绿浅藤」。每页讲一个发现，配一张现场照片和一句受访者原话。照片保留原色和完整画面，我的判断另起一段。
+```text
+用 Louise Slides 整理这次调研，选 M「试味手账」配「苔绿浅藤」。
+每页讲一个发现，配一张现场照片和一句受访者原话。
+照片保留原色和完整画面，我的判断另起一段。
+```
 
 **沿用品牌色**　下次只换内容
 
-> 用 Louise Slides 更新上周的汇报，沿用附件里保存的版式和品牌色。两周的数据按同一口径比较，缺上周数据就不算增幅。检查长标题和最密的表格，金额和单位放在同一行。
+```text
+用 Louise Slides 更新上周的汇报，沿用附件里保存的版式和品牌色。
+两周的数据按同一口径比较，缺上周数据就不算增幅。
+检查长标题和最密的表格，金额和单位放在同一行。
+```
 
 也可以[下载 HTML 模板库](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html)（约 47 MB），用电脑浏览器打开。样张使用模拟数据。
 

@@ -286,29 +286,61 @@ These arrangements apply to two or three parallel decisions in a structured repo
 
 ## Prompts
 
-Attach your material in Codex, Claude Code or Antigravity, then send one of these prompts. [Copy prompts ↗](https://louiseboo.github.io/louise-slides/prompts-en.html)
+Copy a prompt and send it with your material in Codex, Claude Code or Antigravity. [Mobile view ↗](https://louiseboo.github.io/louise-slides/prompts-en.html)
 
 **First time**　Choose a cover and colors
 
-> Install louiseboo/louise-slides from GitHub and open the bundled preview.html. Show me the 16 standard covers. Once I pick a layout and palette, turn the attachment into an English HTML deck. Keep the original numbers and units. Mark missing details “To confirm.”
+```text
+Install louiseboo/louise-slides from GitHub
+and open the bundled preview.html. Show me the 16 standard covers.
+Once I pick a layout and palette,
+turn the attachment into an English HTML deck.
+Keep the original numbers and units. Mark missing details “To confirm.”
+```
 
 Pick a cover in the [gallery](https://louiseboo.github.io/louise-slides/en.html) to try three palettes and turn the pages. Click **复制给 AI** (Copy for AI) and paste the settings into chat. If **确认风格和配色** appears, click it to send your choice directly.
 
 **Weekly report**　What didn’t pass review?　[Source](examples/weekly.json)
 
-> Make a weekly report in Louise Slides with K (Swiss Grid) and the 石墨电蓝 palette. Start with items that failed review. Give the reason, owner and next review date for each. Keep API names and units. End by naming who can help and what they need to do.
+```text
+Make a weekly report in Louise Slides
+with K (Swiss Grid) and the 石墨电蓝 palette.
+Start with items that failed review.
+Give the reason, owner and next review date for each.
+Keep API names and units.
+End by naming who can help and what they need to do.
+```
 
 **Proposal**　What do we need to decide?　[Source](examples/report.md)
 
-> Turn the attachment into a Louise Slides proposal using D (Executive Brief) and the 山岚墨绿 palette. Open with the decision we need to make. Compare cost, deadlines and acceptance criteria in one table. Show quotes and budget limits separately.
+```text
+Turn the attachment into a Louise Slides proposal
+using D (Executive Brief) and the 山岚墨绿 palette.
+Open with the decision we need to make.
+Compare cost, deadlines and acceptance criteria in one table.
+Show quotes and budget limits separately.
+```
 
 **Field notes**　Pair each photo with a direct quote
 
-> Use Louise Slides to turn my field notes into a deck with M (Tasting Journal) and the 苔绿浅藤 palette. Give each finding its own slide with a photo and a direct quote. Keep the full photo in its original colors. Put my interpretation in a separate paragraph.
+```text
+Use Louise Slides to turn my field notes into a deck
+with M (Tasting Journal) and the 苔绿浅藤 palette.
+Give each finding its own slide with a photo and a direct quote.
+Keep the full photo in its original colors.
+Put my interpretation in a separate paragraph.
+```
 
 **Brand colors**　Keep the design for next week
 
-> Use Louise Slides to update last week’s deck with the layout and colors in my preferences file. Use the same metric definitions for both weeks. Skip growth rates if last week’s value is missing. Check long headings and dense tables. Keep amounts and units on the same line.
+```text
+Use Louise Slides to update last week’s deck
+with the layout and colors in my preferences file.
+Use the same metric definitions for both weeks.
+Skip growth rates if last week’s value is missing.
+Check long headings and dense tables.
+Keep amounts and units on the same line.
+```
 
 You can also [download the English gallery](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html) (about 47 MB) and open it on your computer. Sample slides use fictional data and the controls are in Chinese.
 
