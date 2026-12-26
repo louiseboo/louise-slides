@@ -5,25 +5,32 @@
   <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides.webp" width="100%" alt="Louise Slides · 粉纸剪报、瑞士网格、试味手账、财经年鉴和蓝墨图谱">
 </picture></a></p>
 
-<p align="center"><strong>让 AI 把周报和提案做成幻灯片</strong><br>
-Louise Slides 是一款中英文排版 Skill，生成的 HTML 可以离线放映。</p>
+<h3 align="center">AI 做的汇报，一看就是你的。</h3>
 
-<p align="center"><strong><a href="docs/progress.md">一张表，16 种排法</a></strong> · <a href="#把周报做成幻灯片">怎么用</a> · <a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html">下载</a> · <a href="README.en.md">EN</a></p>
+<p align="center">Louise Slides 把周报、提案和调研笔记排成可离线放映的 HTML 幻灯片。<br>中文、英文和数字各有字体搭配。存下版式和品牌色，下次只换内容。</p>
+
+<p align="center"><strong><a href="#八种性格">挑风格</a></strong> · <a href="#自由配色">试配色</a> · <a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html" title="下载离线模板库，约 47 MB">下载</a> · <a href="#把周报做成幻灯片">安装</a> · <a href="README.en.md">EN</a></p>
 
 ## 选模板，我先看第 7 页
 
-做周报，我最怕封面挑好了，五行项目进度一放进去，负责人和日期挤成两行，又得回头调字号、改列宽。
+光看封面，两套配色我都喜欢。换成周报就不纠结了，两套都不好看。
 
-[Frontend Slides](https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/SKILL.md#L134-L189) 默认先给三版封面。用 **Louise Slides**，点第 7 页「进度」，就能拿同一张示例表对照 16 套版式。
+[Frontend Slides](https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/SKILL.md#L134-L189) 默认先给三版封面。用 Louise Slides，我先点第 7 页「[进度](docs/progress.md)」。五个项目排在一起，哪两项没过、谁跟进、哪天复查，得一眼就能找到。
 
-- **逐项核对，选 K 瑞士网格**。顺着两行蓝底，找到负责人和复查日期。
-- **先报总数，选 X 巨字海报**。待办数 **02** 放大靠左，后排也看得清。
+做提案，我先看数据页。下面是同一场模拟盲测。你第一眼注意到的是哪个数字？
 
-每套有八页样张。做调研，先看「现场」的照片和图注。做技术周报，看看[「P95 从 480 ms 降至 320 ms」](docs/weekly.png)怎么混排。每套版式都能搭配 [96 组配色](#自由配色)，也能用自己的品牌色。
+<table>
+<tr>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/F/04.jpg" width="100%" alt="粉纸剪报把酥脆度好评率的增幅圈在左边，右侧保留三项原始数据"><br><a href="docs/styles/F/README.md"><strong>F 粉纸剪报</strong></a><br>酥脆度好评率涨了 14 个百分点。</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/K/04.jpg" width="100%" alt="瑞士网格并排展示酥脆度、黄油香气和整体喜好，分别增加 14、1、5 个百分点"><br><a href="docs/styles/K/README.md"><strong>K 瑞士网格</strong></a><br>黄油香气几乎没变，只差 1 个百分点。</td>
+</tr>
+</table>
+
+喜欢「粉纸剪报」的手绘圈，想把底纸换成杏黄色？[看这页怎么换色](#自由配色)。16 套版式都能用这 96 组配色，也能直接填品牌色号。
 
 ## <a name="安装"></a>把周报做成幻灯片
 
-**1. 把原稿发给 AI。** 在 Codex、Claude Code 或 Antigravity 里附上周报或 Markdown 文件，复制这段话一起发。
+**1. 安装 Skill，附上原稿。** 在 Codex、Claude Code 或 Antigravity 里附上周报或 Markdown 文件，复制这段话一起发。
 
 ```text
 请从 GitHub 安装
@@ -37,9 +44,9 @@ louiseboo/louise-slides
 
 **2. 选版式和配色。** 在弹出的模板库里点「进度」，选一套，再选颜色。预览用的是模拟数据。想先自己试，可以[下载离线模板库](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html)（约 47 MB），用电脑浏览器打开。
 
-**3. 把选择贴回对话。** 点「**复制给 AI**」，把版式、字体和配色发给助手。拿到 HTML 文件后，用浏览器打开，按方向键翻页。
+**3. 拿到幻灯片。** 点「**复制给 AI**」，把版式、字体和配色贴回对话。助手会生成一个 HTML 文件。用浏览器打开，按方向键翻页，离线也能放映。
 
-下周直接发新周报，告诉它「用 Louise Slides，K 瑞士网格配石墨电蓝」。有自己的品牌色，可以[保存配色](#自由配色)留着下次用。
+**下周换稿**，直接说「用 Louise Slides，K 瑞士网格配石墨电蓝」。调过品牌色，就用「保存偏好」下载文件，下次「导入偏好」即可。
 
 <details>
 <summary>自己安装，或重新打开模板库</summary>
@@ -119,9 +126,9 @@ cd louise-slides
 
 ## 八种性格
 
-每种性格两套设计。点模板名看八页样张、英文封面和字体搭配，也可以[直接对比 16 张进度表](docs/progress.md)。
+每种性格两套设计。点模板名看完整八页、英文封面和字体搭配。点图放大。
 
-[![同一个黄油可颂，16 种封面排法](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/overview.webp)](docs/gallery.png)
+![同一个黄油可颂，16 种封面排法](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/overview.webp)
 
 <a name="干练"></a>**干练**　[D 极简决策](docs/styles/D/README.md) 把「建议先试两周」放在最上面，下面留给试点、指标和通过条件。[B 商业快报](docs/styles/B/README.md) 连封面也用来报数，报头下面就能读到三组结果。
 

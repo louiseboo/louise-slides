@@ -5,25 +5,32 @@
   <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides-en.webp" width="100%" alt="Louise Slides · Paper Collage, Swiss Grid, Tasting Journal, Financial Yearbook and Ink Atlas">
 </picture></a></p>
 
-<p align="center"><strong>Turn weekly updates, proposals and field notes into slides in English, Chinese or both.</strong><br>
-Louise Slides is a skill for AI assistants. Pick a layout and colors, then get one HTML file you can present offline.</p>
+<h3 align="center">AI slides in your own style.</h3>
 
-<p align="center"><strong><a href="docs/progress.en.md">16 layouts</a></strong> · <a href="#your-first-weekly-deck">Start</a> · <a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html">Download</a> · <a href="README.md">中文</a></p>
+<p align="center">Louise Slides turns notes and reports into offline HTML slides.<br>Mix Chinese and English. Save your layout and colors for the next deck.</p>
+
+<p align="center"><strong><a href="#eight-personalities">Styles</a></strong> · <a href="#custom-colors">Colors</a> · <a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html" title="Download the offline gallery, about 47 MB">Gallery</a> · <a href="#your-first-weekly-deck">Start</a> · <a href="README.md">中文</a></p>
 
 ## I start with slide 7
 
-I usually spend more time fixing the status table than choosing the cover. Five project updates go in, names and dates wrap, and I’m back to adjusting column widths.
+I couldn’t choose between two palettes until I saw them on my weekly report. I liked both on the cover and neither on the table.
 
-[Frontend Slides](https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/SKILL.md#L134-L189) offers three title slides by default. With **Louise Slides**, I click **Status**, the seventh sample slide, to compare the same table in 16 layouts.
+[Frontend Slides](https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/SKILL.md#L134-L189) shows three title slides by default. In Louise Slides I go straight to slide 7, [Status](docs/progress.en.md). With five projects on the page, can I spot the two open items, the owners and the next review dates?
 
-- **For a team check-in**, I use **K · Swiss Grid**. Follow the two blue rows to find who owns each open item and when it’s due.
-- **For a quick count**, I use **X · Type Poster**. The **02** on the left is big enough to read from the back row.
+For a proposal, I start with the results. Here’s the same sample taste test in two layouts. Which number catches your eye first?
 
-Each design has eight sample slides. Try **Photo** to check captions, or see [how Chinese text, P95 and milliseconds fit on one line](docs/weekly.png). You can try [96 palettes](#custom-colors) without switching layouts.
+<table>
+<tr>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/F/04.jpg" width="100%" alt="A hand-drawn circle around the 14-point gain in crispness, next to the original scores"><br><a href="docs/styles/F/README.md"><strong>F · Paper Collage</strong></a><br>Crispness ratings rose 14 points.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/K/04.jpg" width="100%" alt="Three pairs of bars show gains of 14, 1 and 5 percentage points for crispness, butter aroma and overall liking"><br><a href="docs/styles/K/README.md"><strong>K · Swiss Grid</strong></a><br>Butter aroma rose just one point.</td>
+</tr>
+</table>
+
+Like the hand-drawn circle but prefer apricot paper? [Watch the colors change](#custom-colors). All 16 designs work with any of the 96 palettes or your own brand colors.
 
 ## <a name="try-it"></a>Your first weekly deck
 
-**1. Share your notes.** Attach a weekly update or Markdown file in Codex, Claude Code or Antigravity and send this prompt.
+**1. Install the skill and share your notes.** Attach a weekly update or Markdown file in Codex, Claude Code or Antigravity and send this prompt.
 
 ```text
 Install from GitHub
@@ -41,7 +48,7 @@ owners and review dates.
 
 **3. Send your choice back.** Click **复制给 AI** (Copy for AI) and paste the settings into the chat. If you used the Chinese gallery, ask for the final slides in English. Open the finished HTML file in a browser and use the arrow keys to present.
 
-Next week, send fresh notes with “Use Louise Slides, K · Swiss Grid, palette 石墨电蓝.” You can also [save your brand colors](#custom-colors) for reuse.
+**Next week**, send fresh notes with “Use Louise Slides, K · Swiss Grid, palette 石墨电蓝.” For custom colors, download your settings with 保存偏好 and load them next time with 导入偏好.
 
 <details>
 <summary>Install from a terminal or reopen the gallery</summary>
@@ -119,9 +126,9 @@ Download one of the files above and use 导入偏好 (Import preferences) in the
 
 ## Eight personalities
 
-Two designs share each personality. Click a name for its English cover, eight Chinese sample slides and type settings. [Compare the status tables](docs/progress.en.md)
+Two designs share each personality. Click a name for its English cover, eight Chinese sample slides and type settings. Click the image to enlarge it.
 
-[![One butter croissant on 16 different covers](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/overview.webp)](docs/gallery.png)
+![One butter croissant on 16 different covers](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/overview.webp)
 
 <a name="direct"></a>**Direct**　[D · Executive Brief](docs/styles/D/README.md) puts a proposal for a two-week trial above the sites, metrics and success criteria. [B · Business Bulletin](docs/styles/B/README.md) fits three results under the masthead on the cover.
 
