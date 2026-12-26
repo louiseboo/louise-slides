@@ -1,38 +1,36 @@
 <p align="center"><a name="louise-slides" href="#八种性格"><picture>
-  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides-mobile-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides-still.webp">
-  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides-mobile.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides.webp" width="100%" alt="Louise Slides · 粉纸剪报、瑞士网格、试味手账、财经年鉴和蓝墨图谱">
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/louise-slides-mobile-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/louise-slides-still.webp">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/louise-slides-mobile.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/louise-slides.webp" width="100%" alt="Louise Slides · 粉纸剪报、瑞士网格、烘焙纪实、时装画册和蓝墨图谱的产品封面">
 </picture></a></p>
 
 <h3 align="center">AI 做的汇报，一看就是你的。</h3>
 
-<p align="center">Louise Slides 把周报、提案、调研笔记等排成 HTML 幻灯片。<br>这款 Skill 为中英文混排设计。16 套版式和 96 组配色可自由搭配。</p>
+<p align="center">Louise Slides 把周报、提案、调研笔记等排成 HTML 幻灯片。<br>这款 AI Skill 为中英混排设计。16 套版式与 96 组配色自由搭配。</p>
 
-<p align="center"><strong><a href="#八种性格">风格</a></strong> · <a href="#自由配色">配色</a> · <a href="#字体与排版">字体</a> · <a href="#提示词">提示词</a> · <a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html" title="下载模板库，约 47 MB">下载</a> · <a href="README.en.md">EN</a></p>
+<p align="center"><strong><a href="#八种性格">封面</a></strong> · <a href="#自由配色">配色</a> · <a href="#字体与排版">字体</a> · <a href="#提示词">提示词</a> · <a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html" title="下载模板库，约 47 MB">下载</a> · <a href="README.en.md">EN</a></p>
 
-## 封面好看，换成周报呢？
+## 改几个字，又得重排？
 
-我用了很久 [Frontend Slides](https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/SKILL.md#L134-L189)。做英文提案时，三张封面摆在一起，选风格很直观。
+我用了很久 [Frontend Slides](https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/SKILL.md#L134-L189)，很喜欢它做出来的英文封面。可我平时做汇报，中文标题、英文品名和带单位的数字，常常得放在同一页。
 
-有次做中文周报，光看封面，两套配色我都喜欢。放上进度表，两套都不想用了。
+明明设了同样的字号，英文看起来却小了一圈。标题多加几个字，“250”留在行尾，“mL”跑到了下一行。上周刚调好的细节，这周换份材料又得调一遍。
 
-一行里有「搜索 API」「P95 从 480 ms 降至 320 ms」，还有负责人和复查日期。开会时，我想让大家一眼就看出哪两项没过、接下来找谁。
-
-所以我做了 **Louise Slides**。先用[同一张进度表挑版式](docs/progress.md)，再配上品牌色。保存偏好，下周只换内容。
+我做 **Louise Slides**，就是想把这些细节一次调好，留到下次用。每套版式都配好了中文、英文和数字字体。挑一张喜欢的封面，换上自己的颜色，保存偏好就行。
 
 ## 八种性格
 
 [理&#8288;性](#理性)　[有&#8288;趣](#有趣)　[干&#8288;练](#干练)　[沉&#8288;稳](#沉稳)　[好&#8288;奇](#好奇)　[优&#8288;雅](#优雅)　[温&#8288;暖](#温暖)　[大&#8288;胆](#大胆)
 
-每种性格两套设计。图下是同一句话的中英文字样、数字和默认配色。点图放大，点名字看完整八页。
+**同一份产品汇报，16 张标准封面。** 每种性格两套设计。点图放大看字体和配色，点模板名翻看八页。
 
 ### 理性
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/K.webp" alt="瑞士网格 · 项目进度 / Project Update / 60% · 石墨电蓝" width="100%"><br><a href="docs/styles/K/README.md"><strong>K 瑞士网格</strong></a><br>两行蓝底标出待办。顺着一行往右看，谁跟进、哪天复查，都找得到。</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/T.webp" alt="技术图解 · 项目进度 / Project Update / 60% · 海盐蓝" width="100%"><br><a href="docs/styles/T/README.md"><strong>T 技术图解</strong></a><br>刻度环绕剖面，编号排在图外。步骤和图片可以对着看，细节也留得住。</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/K.webp" alt="瑞士网格 · 黄油可颂 / Butter Croissant / 15 min · 石墨电蓝" width="100%"><br><a href="docs/styles/K/README.md"><strong>K 瑞士网格</strong></a><br>粗黑标题靠左，亮蓝圆形托住产品。标题、横线和署名共用一条左边线，整页干净利落。</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/T.webp" alt="技术图解 · 黄油可颂 / Butter Croissant / 15 min · 海盐蓝" width="100%"><br><a href="docs/styles/T/README.md"><strong>T 技术图解</strong></a><br>细刻度围着剖面，三步操作沿着横线展开。想让人注意到产品内部的细节，可以从这里开始。</td>
 </tr>
 </table>
 
@@ -53,8 +51,8 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/F.webp" alt="粉纸剪报 · 项目进度 / Project Update / 60% · 松墨樱粉" width="100%"><br><a href="docs/styles/F/README.md"><strong>F 粉纸剪报</strong></a><br>白色撕边把主体从粉纸上托起来。墨绿纸条压住一句提问，适合拿它开场。</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/H.webp" alt="漫画分镜 · 项目进度 / Project Update / 60% · 墨黑朱红暖黄" width="100%"><br><a href="docs/styles/H/README.md"><strong>H 漫画分镜</strong></a><br>三格讲完本周进展。多少项通过了，哪两项卡住了，需要谁帮忙。</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/F.webp" alt="粉纸剪报 · 黄油可颂 / Butter Croissant / 15 min · 松墨樱粉" width="100%"><br><a href="docs/styles/F/README.md"><strong>F 粉纸剪报</strong></a><br>白色撕边勾出产品轮廓，墨绿纸条上只写一句提问。照片像刚贴上去，还带点手作的痕迹。</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/H.webp" alt="漫画分镜 · 黄油可颂 / Butter Croissant / 15 min · 墨黑朱红暖黄" width="100%"><br><a href="docs/styles/H/README.md"><strong>H 漫画分镜</strong></a><br>左边两格画步骤，右边一大格揭晓主角。对话框里留一个问题，让人想翻到下一页。</td>
 </tr>
 </table>
 
@@ -75,8 +73,8 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/D.webp" alt="极简决策 · 项目进度 / Project Update / 60% · 山岚墨绿" width="100%"><br><a href="docs/styles/D/README.md"><strong>D 极简决策</strong></a><br>三个日期各占一栏，下面写动作和负责人。扫过一行大字，就知道下一步的节奏。</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/B.webp" alt="商业快报 · 项目进度 / Project Update / 60% · 勃艮第红" width="100%"><br><a href="docs/styles/B/README.md"><strong>B 商业快报</strong></a><br>先读报头下的结论，再看右边三条红线。上周、本周、目标放在一起，差距一目了然。</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/D.webp" alt="极简决策 · 黄油可颂 / Butter Croissant / 15 min · 山岚墨绿" width="100%"><br><a href="docs/styles/D/README.md"><strong>D 极简决策</strong></a><br>短横、标题、问句排在左边，产品特写占右半页。视线从标题落到问题，再移到照片。</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/B.webp" alt="商业快报 · 黄油可颂 / Butter Croissant / 15 min · 勃艮第红" width="100%"><br><a href="docs/styles/B/README.md"><strong>B 商业快报</strong></a><br>像一张报纸的头版。报头下放大标题，三组数字并排放在版底，开场就能交代结果。</td>
 </tr>
 </table>
 
@@ -97,8 +95,8 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/C.webp" alt="财经年鉴 · 项目进度 / Project Update / 60% · 松绿薄荷" width="100%"><br><a href="docs/styles/C/README.md"><strong>C 财经年鉴</strong></a><br>左侧放大本周的 60%，右侧三条横杠从同一起点出发。既能报结果，也能比进度。</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/R.webp" alt="经典公报 · 项目进度 / Project Update / 60% · 樱桃苔青" width="100%"><br><a href="docs/styles/R/README.md"><strong>R 经典公报</strong></a><br>日期沿左边排成一列，右边单列待决事项和暂停条件。翻到这一页就能逐条确认。</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/C.webp" alt="财经年鉴 · 黄油可颂 / Butter Croissant / 15 min · 松绿薄荷" width="100%"><br><a href="docs/styles/C/README.md"><strong>C 财经年鉴</strong></a><br>深色整版衬出浅色宋体，双环和圆形底色框住产品。左边的两行大字，远看也很清楚。</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/R.webp" alt="经典公报 · 黄油可颂 / Butter Croissant / 15 min · 樱桃苔青" width="100%"><br><a href="docs/styles/R/README.md"><strong>R 经典公报</strong></a><br>细边框里只放一幅小插画和居中的标题。上下留白像一张正式的邀请函。</td>
 </tr>
 </table>
 
@@ -119,8 +117,8 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/A.webp" alt="蓝墨图谱 · 项目进度 / Project Update / 60% · 莓粉靛蓝" width="100%"><br><a href="docs/styles/A/README.md"><strong>A 蓝墨图谱</strong></a><br>竖排标题紧靠书脊，手绘主体留在纸面中央。用编号串起一组样品，翻页也能认出顺序。</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/M.webp" alt="试味手账 · 项目进度 / Project Update / 60% · 苔绿浅藤" width="100%"><br><a href="docs/styles/M/README.md"><strong>M 试味手账</strong></a><br>方格纸上贴一张浅紫便签。把还在跟进的两件事写在中间，结果和协作分列两旁。</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/A.webp" alt="蓝墨图谱 · 黄油可颂 / Butter Croissant / 15 min · 莓粉靛蓝" width="100%"><br><a href="docs/styles/A/README.md"><strong>A 蓝墨图谱</strong></a><br>竖排题字靠着书脊，手绘产品铺在白纸上。沿用右侧的小编号，就能把一组样品排成图谱。</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/M.webp" alt="试味手账 · 黄油可颂 / Butter Croissant / 15 min · 苔绿浅藤" width="100%"><br><a href="docs/styles/M/README.md"><strong>M 试味手账</strong></a><br>方格纸、手写标题和胶带固定的照片，像翻开一本随身手账。右下角再添一枚小速写。</td>
 </tr>
 </table>
 
@@ -141,8 +139,8 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/L.webp" alt="时装画册 · 项目进度 / Project Update / 60% · 鸢尾紫" width="100%"><br><a href="docs/styles/L/README.md"><strong>L 时装画册</strong></a><br>竖幅照片放中间，标题从两侧读过去。细笔画和宽字距，给产品轮廓留出空间。</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/N.webp" alt="展览图录 · 项目进度 / Project Update / 60% · 墨灰米白" width="100%"><br><a href="docs/styles/N/README.md"><strong>N 展览图录</strong></a><br>左边是编号和展签，右边是一整幅静物。连看几件产品，视线都能落在同一个位置。</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/L.webp" alt="时装画册 · 黄油可颂 / Butter Croissant / 15 min · 鸢尾紫" width="100%"><br><a href="docs/styles/L/README.md"><strong>L 时装画册</strong></a><br>竖幅照片放在中间，标题从两侧读过去。细笔画和宽字距，给产品轮廓留出空间。</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/N.webp" alt="展览图录 · 黄油可颂 / Butter Croissant / 15 min · 墨灰米白" width="100%"><br><a href="docs/styles/N/README.md"><strong>N 展览图录</strong></a><br>左边是编号和展签，右边是一幅静物。连续介绍几件产品时，每件都能有自己的展位。</td>
 </tr>
 </table>
 
@@ -163,8 +161,8 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/J.webp" alt="早餐特集 · 项目进度 / Project Update / 60% · 朱红墨黑" width="100%"><br><a href="docs/styles/J/README.md"><strong>J 早餐特集</strong></a><br>把桌布、咖啡和碎屑都留在画面里。朱红斜签写问题，读者先看到产品怎么被享用。</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/G.webp" alt="烘焙纪实 · 项目进度 / Project Update / 60% · 深海陶粉" width="100%"><br><a href="docs/styles/G/README.md"><strong>G 烘焙纪实</strong></a><br>光落在金黄的酥皮上，手和面粉留在暗处。标题落在左侧阴影里，不挡住动作。</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/J.webp" alt="早餐特集 · 黄油可颂 / Butter Croissant / 15 min · 朱红墨黑" width="100%"><br><a href="docs/styles/J/README.md"><strong>J 早餐特集</strong></a><br>桌布、咖啡和碎屑都留在画面里。朱红斜签写着问题，先带人坐到早餐桌前。</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/G.webp" alt="烘焙纪实 · 黄油可颂 / Butter Croissant / 15 min · 深海陶粉" width="100%"><br><a href="docs/styles/G/README.md"><strong>G 烘焙纪实</strong></a><br>手和面粉隐入暗处，金黄酥皮正好接住光。标题落在左侧阴影里，给手上的动作留出位置。</td>
 </tr>
 </table>
 
@@ -185,8 +183,8 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/X.webp" alt="巨字海报 · 项目进度 / Project Update / 60% · 黑莓青柠" width="100%"><br><a href="docs/styles/X/README.md"><strong>X 巨字海报</strong></a><br>青柠色块里只放一个大数字。坐在后排也能读到 60%，旁边还能查到是 5 项过了 3 项。</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/V.webp" alt="先锋视觉 · 项目进度 / Project Update / 60% · 油墨玫粉" width="100%"><br><a href="docs/styles/V/README.md"><strong>V 先锋视觉</strong></a><br>一条玫粉斜线把窄体标题和特写分开。想让人看清纹理，可以把照片推得很近。</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/X.webp" alt="巨字海报 · 黄油可颂 / Butter Croissant / 15 min · 黑莓青柠" width="100%"><br><a href="docs/styles/X/README.md"><strong>X 巨字海报</strong></a><br>粗黑大字几乎铺满整行。青柠色纸斜着切进来，产品一角越过分界线，像一张街头海报。</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/V.webp" alt="先锋视觉 · 黄油可颂 / Butter Croissant / 15 min · 油墨玫粉" width="100%"><br><a href="docs/styles/V/README.md"><strong>V 先锋视觉</strong></a><br>玫粉斜线把窄体标题和特写分开。照片推到画面边缘，能看清酥皮一层层的纹理。</td>
 </tr>
 </table>
 
@@ -219,7 +217,7 @@
 <details>
 <summary>展开 96 组色卡，按名字找配色</summary>
 
-![12 组首选、48 组撞色、18 组同色渐变、18 组三色组合](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/palettes.webp)
+![12 组首选、48 组撞色、18 组同色渐变、18 组三色组合](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/palettes.webp)
 
 [查色号](assets/palettes.json) · [查看偏好文件](docs/palettes)
 
@@ -227,28 +225,45 @@
 
 ### 用自己的品牌色
 
-选好版式，打开「**自由配色**」。点色块或填 HEX 色号。下面这页周报从靛蓝开始，加粉色强调，最后把底纸调成杏黄。
+选好版式，打开「**自由配色**」。点色块或填 HEX 色号。看「粉纸剪报」这张封面，先用靛蓝做渐变，再加莓粉做剪纸，最后把底纸换成杏黄。
 
 <p><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/palette-still.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/palette-motion.webp" width="100%" alt="同一页周报依次换成靛蓝渐变、靛蓝莓粉撞色，再加杏黄色底纸">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/palette-still.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/palette-motion.webp" width="100%" alt="同一张粉纸剪报封面依次换成靛蓝渐变、靛蓝莓粉撞色，再加杏黄色底纸">
 </picture></p>
 
 | 下载这页的配色 | 色号顺序 |
 |---|---|
-| [同色渐变](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/mono.json) | `#3347A4` |
-| [撞色](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/pair.json) | `#3347A4` `#FF83AC` |
-| [三色组合](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/trio.json) | `#3347A4` `#FF83AC` `#FFD880` |
+| [同色渐变](https://github.com/louiseboo/louise-slides/releases/latest/download/mono.json) | `#3347A4` |
+| [撞色](https://github.com/louiseboo/louise-slides/releases/latest/download/pair.json) | `#3347A4` `#FF83AC` |
+| [三色组合](https://github.com/louiseboo/louise-slides/releases/latest/download/trio.json) | `#3347A4` `#FF83AC` `#FFD880` |
 
 点表里的名称下载文件，再到模板库点「**导入偏好**」。想看哪套更合适，点「**比较配色**」保留版式换颜色，点「**同色对比**」保留颜色看两套版式。
 
 调好后点「**保存偏好**」→「下载偏好文件」。文件只存设计设置，下一次直接导入就行。
 
+## 翻开内页
+
+每套模板都能翻看八页。这里从同一份产品汇报里，挑了四张不同风格的内页。
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/styles/F/02.jpg" width="100%" alt="F · 图解"><br><a href="docs/styles/F/README.md"><strong>F · 图解</strong></a>　三步操作各配一幅小图</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/styles/G/03.jpg" width="100%" alt="G · 现场"><br><a href="docs/styles/G/README.md"><strong>G · 现场</strong></a>　照片铺开，观察写在图下</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/styles/D/04.jpg" width="100%" alt="D · 数据"><br><a href="docs/styles/D/README.md"><strong>D · 数据</strong></a>　两组数字并排，差值单列</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/styles/K/07.jpg" width="100%" alt="K · 进度"><br><a href="docs/styles/K/README.md"><strong>K · 进度</strong></a>　蓝底标出还要跟进的两行</td>
+</tr>
+</table>
+
+[查看更多进度页](docs/progress.md)
+
 <a name="中英文字体"></a>
 
 ## 字体与排版
 
-**把字放在一起看。** 点「中英字体」，对照同一句话。留意英文小写字母会不会显得太矮，数字会不会比旁边的汉字重一截。
+**把字放在一起看。** 点「中英字体」，对比同一个品名和规格。混排正文会按字体微调英文和数字的大小。遇到换行，250 mL、12.5 g 这样的数值会和单位留在一起。
 
 比如 **M 试味手账**，英文标题用手写体 Caveat，英文正文和数字换成 Work Sans。**T 技术图解** 的数字用等宽的 Roboto Mono，读一列测量值时更容易对齐。长段中文和表格优先用 Folio Sans。
 
@@ -277,7 +292,8 @@
 请从 GitHub 安装
 louiseboo 开源的
 louise-slides。
-先打开 preview.html，
+打开自带的 preview.html，
+先看 16 张标准封面，
 等我选好版式和配色，
 再用附件生成
 HTML 幻灯片。
@@ -285,7 +301,7 @@ HTML 幻灯片。
 缺失信息标为待确认。
 ```
 
-在模板库里点「数据」或「进度」看看内页。选好后点「**复制给 AI**」，把设置贴回对话。如果浏览器里有「确认风格和配色」，点它就能把选择传回去。
+从 16 张标准封面里点一张，先看三组配色，再翻内页。选好后点「**复制给 AI**」，把设置贴回对话。如果浏览器里有「确认风格和配色」，点它就能把选择传回去。
 
 想先自己看，可以直接[下载模板库](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html)（约 47 MB），用电脑浏览器打开。样张使用模拟数据。
 

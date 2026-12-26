@@ -96,7 +96,8 @@ const paletteTokens=(()=>{
 })();
 
 /* PALETTE_END */
-const tok=/Top\s*2\s*Box|[A-Za-z]\s*组|[A-Za-z]{1,5}\s?\d+(?:[.,]\d+)?(?:\s?(?:克|秒|分钟|%))|(?:[A-Za-z][A-Za-z0-9]*(?:(?:[.&/’'\-])[A-Za-z0-9]+)*)(?:[ \u00a0]?[+−-]?\d+(?:[.,]\d+)*(?:%|％)?)?|(?:[￥¥$]?[-+−]?\d+(?:[.,]\d+)*(?:[–~\-]\d+(?:\.\d+)?)?)(?:[ \u00a0]?(?:个百分[点]|分钟|小时|家写字楼店|家社区店|家门店|千克|公斤|毫升|万元|元|人|份|分|秒|日|周|月|年|克|杯|家|个|%|％|℃|°C|[kK]?[gmL]{1,2}|SKU|pp|[A-Za-z]+))?|模拟案例|复烤|盲评|静置|装袋|试行两周|酥脆度|好评率|交付时间|百分点/g;
+const tok=new RegExp([String.raw`Top\s*2\s*Box|[A-Za-z]\s*组`,SlideType.quantity,SlideType.latin,
+ '模拟案例|复烤|盲评|静置|装袋|试行两周|酥脆度|好评率|交付时间|百分点'].join('|'),'gi');
 const chinese=c=>/[\u3400-\u9fff]/.test(c||'');
 function typeRun(value){
  const s=String(value??'');let out='',at=0;
@@ -104,24 +105,20 @@ function typeRun(value){
  const before=m.index,word=m[0],end=before+word.length;
  out+=esc(s.slice(at,before));
  const glued=chinese(s[before-1])&&/^[a-zA-Z0-9%+￥¥$−]/.test(word),trail=chinese(s[end])&&/[a-zA-Z0-9%％]$/.test(word);
- let html=word.replace(/([A-Za-z0-9%％$￥¥°℃+−.,&’'/-]+(?:[ ]?[A-Za-z0-9%％$￥¥°℃+−.,&’'/-]+)*)/g,a=>'<span class="roman'+(/^\d{1,2}$/.test(a)?' twin':'')+'">'+esc(a).replace(/(?:[+−-]?\d+(?:[.,:/–-]\d+)*(?:%|％)?)/g,t=>'<span class="digits">'+t+'</span>')+'</span>');
- out+='<span class="unit'+(glued?' pre':'')+(trail?' post':'')+'">'+html+'</span>';at=end
+ // Escape after splitting so an apostrophe's HTML entity never becomes a digit run.
+ const html=word.split(/([A-Za-z0-9%％$￥¥£€°℃℉+−.,&’'/:–-]+)/g).map((part,i)=>{
+  // A spaced range separator keeps the surrounding text face.
+  if(!(i%2)||part==='–'||part==='—')return esc(part);
+  const pieces=part.split(/([+−-]?\d+(?:[.,:/–-]\d+)*(?:%|％)?)/g)
+    .map((v,j)=>j%2?'<span class="digits">'+esc(v)+'</span>':esc(v)).join('');
+  return '<span class="roman'+(/^\d{1,2}$/.test(part)?' twin':'')+'">'+pieces+'</span>';
+ }).join('');
+ const mix=/[\u3400-\u9fff]/.test(s)&&/[A-Za-z]{2}/.test(word)?(/\d/.test(word)?' data-num':' data-latin'):'';
+ out+='<span class="unit'+(glued?' pre':'')+(trail?' post':'')+'"'+mix+'>'+html+'</span>';at=end
  }
  return out+esc(s.slice(at))
 }
-function pairTitle(t){
- const a=Array.from(t);
- if(a.length<2)return [t,''];
- const options=[];
- for(let i=1;i<a.length;i++){
- const x=a.slice(0,i).join(''),z=a.slice(i).join('');if(/[a-zA-Z0-9&'’-]$/.test(x)&&/^[a-zA-Z0-9&'’-]/.test(z))continue;
- if(/\d$/.test(x)&&/^(?:%|％|克|份|分钟|秒|杯|月|年|℃)/.test(z))continue;
- const score=str=>Array.from(str).reduce((n,c)=>n+(chinese(c)?1:/[ ]/.test(c)?.24:.61),0);
- if(x.trim()&&z.trim())options.push([Math.abs(score(x)-score(z))-(x.endsWith(' ')||z.startsWith(' ')?1.15:0),x.trim(),z.trim()])
- }
- const choice=options.sort((a,b)=>a[0]-b[0])[0];
- return choice?choice.slice(1):[t,'']
-}
+const pairTitle=SlideType.splitTitle;
 const fit=(t,cl='',tag='span')=>'<'+tag+' class="fit '+cl+'">'+typeRun(t)+'</'+tag+'>';
 const semantic=s=>typeRun(s);
 
@@ -199,15 +196,24 @@ const rgb=h=>h.slice(1).match(/../g).map(x=>parseInt(x,16));
 function hue(h){let [r,g,b]=rgb(h),m=Math.max(r,g,b),v=m-Math.min(r,g,b);return v===0?0:((m===r?(g-b)/v:m===g?2+(b-r)/v:4+(r-g)/v)*60+360)%360}
 const blend=(h,k)=>'#'+rgb(h).map(n=>Math.round(n*k+255*(1-k)).toString(16).padStart(2,'0')).join('');
 const y=h=>rgb(h).map(c=>c/255).reduce((a,x,i)=>a+[.2126,.7152,.0722][i]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4),0);
-function paperInk(ink,hot){
- const ident='paper'+ink.slice(1)+hot.slice(1);
+function paperInk(ink,hot,stock=''){
+ const ident='paper'+ink.slice(1)+hot.slice(1)+stock.slice(1);
  if(!$('#inks'))document.body.insertAdjacentHTML('beforeend','<svg aria-hidden="true" width="0" height="0" id="inks" style="position:absolute;pointer-events:none"><defs></defs></svg>');
  if(!document.getElementById(ident)){
  const rows=rgb(hot).map((v,i)=>{
  const a=v/255-.08,b=rgb(ink)[i]/255-.3,x=(.7*a-.22*b)/.7056,z=(.28*a+.92*b)/.7056;
  return [x,1-x-z,z,0,0].map(t=>t.toFixed(4)).join(' ')
  }).join(' ');
- $('#inks defs').insertAdjacentHTML('beforeend','<filter id="'+ident+'" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="'+rows+' 0 0 0 1 0"/></filter>')
+ // The collage texture is opaque. Its pale paper is encoded near G=.81,
+ // separate from the red and blue ink masks. Preserve the grain and leave
+ // the foreground photo and the other transparent scraps untouched.
+ let layer='';
+ if(stock){
+  const grain=rgb(stock).map(v=>'0 .87 0 0 '+(v/255-.705).toFixed(4)).join(' ');
+  layer='<feColorMatrix in="SourceGraphic" type="matrix" values="'+grain+' 0 4 0 0 -2" result="stock"/>'+
+   '<feComposite in="stock" in2="inks" operator="over"/>';
+ }
+ $('#inks defs').insertAdjacentHTML('beforeend','<filter id="'+ident+'" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="'+rows+' 0 0 0 1 0" result="inks"/>'+layer+'</filter>')
  }
  return 'url(#'+ident+')'
 }
@@ -235,6 +241,14 @@ function measure(){
  if(f.querySelector('.slide:not(.cover).J.s0,.slide.cover.l1,.slide.cover.l5,.slide.cover.l9,.slide.L.s0'))unify('.word,.issue,.silk');unify('.npFirst,.npLast');
  }
 }
+// The gallery displays sixteen covers or the eight thumbnails of one design.
+window.louiseSlidesCheck=()=>{
+ if(homeMode)return SlideType.inspect(all('#tiles .slide'));
+ const thumbs=all('#thumbs .slide');
+ if(thumbs.some(e=>e.clientWidth))return SlideType.inspect(thumbs);
+ // The mobile editor hides the thumbnail strip and shows a single page.
+ return SlideType.inspect(all('#big .slide'),Math.max(0,plan.indexOf(page)),plan.length);
+};
 function resize(){cancelAnimationFrame(pass);pass=requestAnimationFrame(measure)}
 const watch=new ResizeObserver(resize);
 function modal(title,body,act=''){const m=$('#modal');m.innerHTML='<div class="box"><h2>'+title+'</h2>'+body+'<div class="action"><button id="cancel" class="btn">'+(act?'取消':'关闭')+'</button>'+(act?'<button class="btn dark" id="apply">'+act+'</button>':'')+'</div></div>';$('#cancel').onclick=()=>m.close();m.showModal();m.scrollTop=0}
@@ -426,7 +440,8 @@ function paint(p,root=document.documentElement){
  const t=paletteTokens(p),a=t.ink,b=t.accent;
  const filter=paperInk(a,(p.mode==='mono'&&y(b)>.55)?t.hot:b),h=hue(a);
  const duotone=p.mode==='mono';
- const dict={...t,...themeFilters(t,p),third:p.mode==='trio'?p.c[2]:t.accent,side:p.mode==='trio'?p.c[2]:t.paper,spark:p.mode==='trio'?p.c[2]:duotone?t.paper:t.onAccent,flare:p.mode==='trio'?p.c[2]:t.accent,rail:p.mode==='trio'?'16px':'0px',grid:blend(a,.2),blue:(h-232)+'deg',rose:(hue(b)-345)+'deg',tape:(h-226)+'deg',paperink:filter,quiet:duotone?t.wash:t.paper,deepwash:duotone?'linear-gradient(135deg,'+t.paper+','+t.tint+')':t.paper,guide:blend(a,.36)};
+ const stock=p.mode==='trio'?paperInk(a,b,t.tint):filter;
+ const dict={...t,...themeFilters(t,p),third:p.mode==='trio'?p.c[2]:t.accent,side:p.mode==='trio'?p.c[2]:t.paper,spark:p.mode==='trio'?p.c[2]:duotone?t.paper:t.onAccent,flare:p.mode==='trio'?p.c[2]:t.accent,rail:p.mode==='trio'?'16px':'0px',grid:blend(a,.2),blue:(h-232)+'deg',rose:(hue(b)-345)+'deg',tape:(h-226)+'deg',paperink:filter,stockink:stock,quiet:duotone?t.wash:t.paper,deepwash:duotone?'linear-gradient(135deg,'+t.paper+','+t.tint+')':t.paper,guide:blend(a,.36)};
  for(const [k,val] of Object.entries(dict))root.style.setProperty('--'+k,val)
 }
 function showDesign(k,n,state=ui){
@@ -489,6 +504,7 @@ function themeFilters(t,p){
 
 // Narrow screens retain the canvas and a readable text view of the current slide.
 function readingPage(id){
+ const mixed=v=>SlideType.format(v,esc);
  let heading='',groups=[],foot='';
  if(id===0){heading=d.title;groups=[[d.sub,d.team,d.name]]}
  if(id===1){heading=d.sceneTitle;groups=d.obs}
@@ -502,9 +518,9 @@ function readingPage(id){
  if(id===6){heading=weekly.detailTitle;groups=weekly.projects.map(([project,phase,detail,status,owner,date])=>[project,phase+' · '+status,detail,owner+' · '+date]);foot=weekly.boundary}
  if(id===7){heading=weekly.planTitle;groups=weekly.plans.map(([date,act,detail,owner])=>[act,date+' · '+owner,detail]);foot=weekly.decision}
  const tag=demo();
- return '<article class="readingPage"><div class="readPageNo">'+esc(tabs[id])+'　'+num(plan.indexOf(id)+1)+' / '+num(plan.length)+(tag?'　'+esc(tag):'')+'</div><h2>'+esc(heading)+'</h2>'+
- groups.map(([first,...rest])=>'<div class="readItem"><strong>'+esc(first)+'</strong>'+rest.filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>').join('')+
- (foot?'<p class="readSummary">'+esc(foot)+'</p>':'')+'</article>'
+ return '<article class="readingPage"><div class="readPageNo">'+esc(tabs[id])+'　'+num(plan.indexOf(id)+1)+' / '+num(plan.length)+(tag?'　'+esc(tag):'')+'</div><h2>'+mixed(heading)+'</h2>'+
+ groups.map(([first,...rest])=>'<div class="readItem"><strong>'+mixed(first)+'</strong>'+rest.filter(Boolean).map(x=>'<p>'+mixed(x)+'</p>').join('')+'</div>').join('')+
+ (foot?'<p class="readSummary">'+mixed(foot)+'</p>':'')+'</article>'
 }
 function mobileReading(){
  const area=$('#mobileReading');
@@ -941,7 +957,7 @@ function showTypeBook(){
    '<span class="typeLabel">'+k+'　'+flowName(k)+'</span>'+
    '<span class="typeZh">黄油可颂</span><span class="typeEn">Butter Croissant</span>'+
    '<span class="typeNum">62% → 76%</span>'+
-   '<span class="typeBody">Batch B · Taste test</span>'+
+   '<span class="typeBody">'+SlideType.format('净含量 250 mL · Batch B',esc)+'</span>'+
    '<span class="typeNames">中文标题　'+ (t.source||t.zh) +'<br>英文标题　'+t.en+'<br>英文正文　'+t.body+'<br>数字　　　'+t.numbers+'</span></button>';
  }).join('');
  previewDialog('中英文字体 · 点选模板','<div class="typeGrid">'+examples+'</div>');
@@ -953,7 +969,6 @@ function showTypeBook(){
 $('#typeBook').onclick=showTypeBook;
 function validArt(v){return Array.isArray(v)&&v.length===3&&v.every(n=>Number.isInteger(n)&&n>=0&&n<24)}
 if(d.suggest&&!d.design)selectedGroup=attributes.findIndex(g=>g[0]===d.suggest);
-if(d.suggest&&!d.design&&!d.startStyle&&plan[0]===5)homeView=6;
 if(d.picker && location.hostname==='127.0.0.1'){
  const confirm=$('#confirmChoice');
  confirm.hidden=false;$('#edit').hidden=true;

@@ -1,6 +1,6 @@
 interface:
   display_name: "Louise Slides"
   short_description: "预览 16 种风格与 96 组配色，按材料编排中英文汇报"
-  default_prompt: "请用 $louise-slides 做一份中文汇报，先运行 scripts/render.py --open-preview 打开自带的 preview.html，不要另做预览，我选好后按内容安排版式，生成离线 HTML。"
+  default_prompt: "请用 $louise-slides 做一份中文汇报，先运行 scripts/render.py --open-preview 打开自带的 preview.html，从 16 张标准产品封面里选一张，再看配色和内页。不要另做预览。我选好后按内容生成 HTML 幻灯片。"
 policy:
   allow_implicit_invocation: true

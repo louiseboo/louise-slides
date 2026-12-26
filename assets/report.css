@@ -2977,3 +2977,30 @@ body[data-style='V'] .cover .coreTitle {
     white-space: nowrap;
   }
 }
+
+/* Optical corrections apply to mixed body copy only. Keep native heading metrics. */
+.sheet :is(h1, .lead h2) {
+  text-wrap: balance;
+  line-break: strict;
+}
+:is(.sheet .body, #reader, #printExtra) :is(p, td) {
+  text-wrap: pretty;
+  line-break: strict;
+}
+:is(.sheet .body, #reader, #printExtra) .ls-latin {
+  font-family: var(--bodyfont);
+  font-size: calc(1em * var(--mix-body, 1));
+}
+:is(.sheet .body, #reader, #printExtra) .num.ls-mixed {
+  font-size: calc(1em * var(--mix-digit, 1));
+}
+:is(#reader, #printExtra) .num {
+  font-family: var(--digit);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+:is(.sheet, #reader, #printExtra) :is(.ls-latin, .num) {
+  text-autospace: no-autospace;
+}
+.ls-left { margin-inline-start: .125em; }
+.ls-right { margin-inline-end: .125em; }

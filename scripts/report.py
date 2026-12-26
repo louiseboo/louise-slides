@@ -7,6 +7,7 @@ import re
 
 from layouts import INTENTS, _width, design_group, plan
 from markdown_input import private_line, safe_url
+from typography import browser_code
 
 ROW_TEXT = (
     "name",
@@ -225,6 +226,6 @@ def assemble(data, assets, styles, palettes, uri, script_data):
         license=license_text,
         data=script_data(d),
         engine=palette,
-        js=read("report.js"),
+        js=browser_code(assets) + read("report.js"),
     )
     return re.sub(r"@@(\w+)@@", lambda m: values[m[1]], read("report.html"))

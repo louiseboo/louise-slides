@@ -8,6 +8,8 @@ import re
 import sys
 from pathlib import Path
 
+from typography import browser_code
+
 ROOT = Path(__file__).resolve().parents[1]
 A = ROOT / 'assets'
 DEMO = ROOT / 'examples/product.json'
@@ -193,12 +195,13 @@ def assemble(data):
         catalog[code]['type'] = t
         css += (f'\n.slide[data-style="{code}"],.typeCard[data-style="{code}"]{{--cn-title:"{t["zh"]}";'
                 f'--en-title:"{t["en"]}";--en-body:"{t["body"]}";--digits:"{t["numbers"]}";'
+                f'--mix-body:{t["bodyScale"]};--mix-digit:{t["numberScale"]};'
                 f'--title-w:{t["weight"]};--track:{t["tracking"]}em;'
                 f'--latin-track:{min(t["tracking"] / 2, .012):.4f}em;--latin-weight:{t["latinWeight"]}}}')
     for p in sorted((A/'fonts').glob('*.woff2')):
         css = css.replace('@@'+p.stem+'@@', uri(p))
     imgs = {p.stem:uri(p) for p in sorted((A/'images').iterdir()) if p.suffix in ('.webp','.svg')}
-    tokens = dict(css=css, js=read(A/'app.js'), images=script_data(imgs), data=script_data(data),
+    tokens = dict(css=css, js=browser_code(A) + read(A/'app.js'), images=script_data(imgs), data=script_data(data),
                   palettes=script_data(PALETTES), catalog=script_data(catalog))
     for k in ('fontLicense','typeLicense'):
         tokens[k] = read(A/f'fonts/{k}.txt')

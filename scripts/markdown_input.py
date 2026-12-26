@@ -5,6 +5,7 @@ import sys
 from urllib.parse import urlsplit
 
 from layouts import _width
+from typography import break_before
 
 _HEAD = re.compile(r"^(#{1,6})[ \t]+(.+?)\s*#*$")
 _LINK = re.compile(r"!?\[([^\]]*)\]\(([^)\s]+)(?:\s+[^)]*)?\)")
@@ -61,6 +62,7 @@ def split_text(text, limit=104):
         hints = [m.end() for m in re.finditer(r"[。！？、，；,!?;]|\.\s|\s+", text[:cut])]
         if hints and hints[-1] > cut * 0.44:
             cut = hints[-1]
+        cut = break_before(text, cut)
         yield text[:cut].strip()
         text = text[cut:].strip()
     if text:

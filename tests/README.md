@@ -50,3 +50,15 @@ CHROME=1 node tests/exports.cjs example.html gallery.html
 The first browser check exercises every slide in 16 designs at nine window sizes, including phone portrait and landscape. It checks font sizes, visible text bounds, navigation, the palette engine, an empty search and reset. Use `SINGLE=M` during development. The second check saves and reopens an editable report and a single-design show, tests the reader and print media, and optionally exports three gallery templates. Use an example that contains no private data. Test custom material offline before sharing.
 
 Compare `python3 scripts/layouts.py tests/complete.json` with `python3 scripts/layouts.py tests/incomplete.json`. Dates, explicit dependencies, complete trend data and comparable costs enable visual layouts. Missing inputs fall back to durations or text. Keep tests for both paths whenever adding a layout. Automated geometry checks complement visual inspection, especially for SVG labels, photographs, fonts and PDF pagination.
+
+## Standard covers and mixed text
+
+Build the official gallery and the sample specification table. Use a recent Playwright with Chrome or its bundled Chromium.
+
+```sh
+python3 scripts/render.py --preview -o gallery.html
+python3 scripts/render.py tests/units.md --style K -o units.html
+CHROME=1 node tests/typography.cjs gallery.html units.html
+```
+
+Check that the first view has 16 product covers and choosing F opens three palette previews. The test changes the third color on the collage stock, verifies that the photo stays unchanged and returns to the original pair. It then checks four measurements across 16 styles at two viewport sizes. See [mixed type](../references/typography.md) for the review steps. Inspect the visible slide on narrow screens even if the full set of desktop thumbnails passed.

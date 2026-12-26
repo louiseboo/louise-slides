@@ -1,38 +1,36 @@
 <p align="center"><a name="louise-slides" href="#eight-personalities"><picture>
-  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides-en-mobile-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides-en-still.webp">
-  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides-en-mobile.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/louise-slides-en.webp" width="100%" alt="Louise Slides · Paper Collage, Swiss Grid, Tasting Journal, Financial Yearbook and Ink Atlas">
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/louise-slides-en-mobile-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/louise-slides-en-still.webp">
+  <source media="(max-width: 640px)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/louise-slides-en-mobile.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/louise-slides-en.webp" width="100%" alt="Louise Slides · Product covers in Paper Collage, Swiss Grid, Bakery Documentary, Fashion Spread and Ink Atlas">
 </picture></a></p>
 
 <h3 align="center">AI slides in your own style.</h3>
 
 <p align="center">An AI skill for reports, proposals and research notes in HTML.<br>16 layouts and 96 palettes for Chinese, English and mixed text.</p>
 
-<p align="center"><strong><a href="#eight-personalities">Styles</a></strong> · <a href="#custom-colors">Color</a> · <a href="#type-and-layout">Type</a> · <a href="#prompts">Try</a> · <a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html" title="Download the English gallery, about 47 MB">Get</a> · <a href="README.md">中&#8288;文</a></p>
+<p align="center"><strong><a href="#eight-personalities">Covers</a></strong> · <a href="#custom-colors">Color</a> · <a href="#type-and-layout">Type</a> · <a href="#prompts">Try</a> · <a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html" title="Download the English gallery, about 47 MB">Get</a> · <a href="README.md">中&#8288;文</a></p>
 
-## How does the table look?
+## What happens when the copy changes?
 
-I used [Frontend Slides](https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/SKILL.md#L134-L189) for a long time. Three cover previews usually settled the design for a pitch in English.
+I used [Frontend Slides](https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/SKILL.md#L134-L189) for a long time and loved its English covers. My own reports often put Chinese headlines, English product names and measurements on the same page.
 
-For a weekly update in Chinese, I loved two palettes on the cover. Then I added the status table and ruled out both.
+At the same font size, the English could look a size smaller. A few more words in the title would leave “250” on one line and “mL” on the next. I kept making the same fixes from one deck to the next.
 
-One row had to fit 搜索 API, “P95 从 480 ms 降至 320 ms,” an owner and a date. In the meeting, everyone wanted to find the two items still open.
-
-That’s why I built **Louise Slides**. You can [see the same table in 16 layouts](docs/progress.en.md), pick the one you can read at a glance, then apply your own colors.
+I built **Louise Slides** so I could keep those choices. Each design pairs Chinese and English type with a face for numbers. Pick a cover, try your colors and save the combination for your next report.
 
 ## Eight personalities
 
 [Analytical](#analytical) · [Playful](#playful) · [Direct](#direct) · [Measured](#measured) · [Curious](#curious) · [Elegant](#elegant) · [Warm](#warm) · [Bold](#bold)
 
-Each pair shares a personality. Compare the same title, number and color swatch below each sample. Click the image to zoom or the name for all eight slides.
+**One product brief, 16 covers.** Each personality has two designs. Compare the Chinese, English, numerals and swatches below each cover. Click an image to zoom or a name for all eight slides.
 
 ### Analytical
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/K.webp" alt="Swiss Grid · 项目进度 / Project Update / 60% · 石墨电蓝" width="100%"><br><a href="docs/styles/K/README.md"><strong>K · Swiss Grid</strong></a><br>Two blue rows flag the open issues. Read across for the owner and review date.</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/T.webp" alt="Technical Drawing · 项目进度 / Project Update / 60% · 海盐蓝" width="100%"><br><a href="docs/styles/T/README.md"><strong>T · Technical Drawing</strong></a><br>A fine scale frames the cross section. Numbered steps sit outside it so the detail stays visible.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/K.webp" alt="Swiss Grid · 黄油可颂 / Butter Croissant / 15 min · 石墨电蓝" width="100%"><br><a href="docs/styles/K/README.md"><strong>K · Swiss Grid</strong></a><br>A cobalt circle frames the subject. The headline, rule and credit share a crisp left edge.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/T.webp" alt="Technical Drawing · 黄油可颂 / Butter Croissant / 15 min · 海盐蓝" width="100%"><br><a href="docs/styles/T/README.md"><strong>T · Technical Drawing</strong></a><br>A calibrated ring surrounds the cross section. Three steps below the headline explain how the sample was made.</td>
 </tr>
 </table>
 
@@ -53,8 +51,8 @@ Each pair shares a personality. Compare the same title, number and color swatch 
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/F.webp" alt="Paper Collage · 项目进度 / Project Update / 60% · 松墨樱粉" width="100%"><br><a href="docs/styles/F/README.md"><strong>F · Paper Collage</strong></a><br>A torn white edge lifts the subject off the pink paper. A dark green strip carries the opening question.</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/H.webp" alt="Comic Panels · 项目进度 / Project Update / 60% · 墨黑朱红暖黄" width="100%"><br><a href="docs/styles/H/README.md"><strong>H · Comic Panels</strong></a><br>Three panels give the result, the two open issues and the request for help. Yellow marks where to start.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/F.webp" alt="Paper Collage · 黄油可颂 / Butter Croissant / 15 min · 松墨樱粉" width="100%"><br><a href="docs/styles/F/README.md"><strong>F · Paper Collage</strong></a><br>A torn white edge lifts the photo off the pink paper. A strip of green tape carries the opening question.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/H.webp" alt="Comic Panels · 黄油可颂 / Butter Croissant / 15 min · 墨黑朱红暖黄" width="100%"><br><a href="docs/styles/H/README.md"><strong>H · Comic Panels</strong></a><br>Two small panels set up the process. A larger panel reveals the subject, with the question in a speech bubble.</td>
 </tr>
 </table>
 
@@ -75,8 +73,8 @@ Each pair shares a personality. Compare the same title, number and color swatch 
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/D.webp" alt="Executive Brief · 项目进度 / Project Update / 60% · 山岚墨绿" width="100%"><br><a href="docs/styles/D/README.md"><strong>D · Executive Brief</strong></a><br>Three dates set the pace. Each column pairs one action with the person responsible.</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/B.webp" alt="Business Bulletin · 项目进度 / Project Update / 60% · 勃艮第红" width="100%"><br><a href="docs/styles/B/README.md"><strong>B · Business Bulletin</strong></a><br>The headline gives the result. Burgundy bars put last week, this week and the target on one scale.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/D.webp" alt="Executive Brief · 黄油可颂 / Butter Croissant / 15 min · 山岚墨绿" width="100%"><br><a href="docs/styles/D/README.md"><strong>D · Executive Brief</strong></a><br>A short rule sets the headline and question on the left. A close crop gives the product the entire right half.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/B.webp" alt="Business Bulletin · 黄油可颂 / Butter Croissant / 15 min · 勃艮第红" width="100%"><br><a href="docs/styles/B/README.md"><strong>B · Business Bulletin</strong></a><br>A masthead and bold headline give this cover the feel of a front page. Three figures run along the bottom.</td>
 </tr>
 </table>
 
@@ -97,8 +95,8 @@ Each pair shares a personality. Compare the same title, number and color swatch 
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/C.webp" alt="Financial Yearbook · 项目进度 / Project Update / 60% · 松绿薄荷" width="100%"><br><a href="docs/styles/C/README.md"><strong>C · Financial Yearbook</strong></a><br>Lead with 60%, then read across. Three bars share a baseline so the target and the shortfall stay in view.</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/R.webp" alt="Classic Bulletin · 项目进度 / Project Update / 60% · 樱桃苔青" width="100%"><br><a href="docs/styles/R/README.md"><strong>R · Classic Bulletin</strong></a><br>Dates run down the left. A separate margin keeps the decision and the stop condition in sight.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/C.webp" alt="Financial Yearbook · 黄油可颂 / Butter Croissant / 15 min · 松绿薄荷" width="100%"><br><a href="docs/styles/C/README.md"><strong>C · Financial Yearbook</strong></a><br>A pale serif headline stands out on deep teal. Two fine rings and a mint disc frame the product.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/R.webp" alt="Classic Bulletin · 黄油可颂 / Butter Croissant / 15 min · 樱桃苔青" width="100%"><br><a href="docs/styles/R/README.md"><strong>R · Classic Bulletin</strong></a><br>A fine border encloses a small illustration and a centered title. Generous margins give it the formality of an invitation.</td>
 </tr>
 </table>
 
@@ -119,8 +117,8 @@ Each pair shares a personality. Compare the same title, number and color swatch 
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/A.webp" alt="Ink Atlas · 项目进度 / Project Update / 60% · 莓粉靛蓝" width="100%"><br><a href="docs/styles/A/README.md"><strong>A · Ink Atlas</strong></a><br>Vertical lettering hugs the spine. Small plate numbers keep a series of watercolor studies in order.</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/M.webp" alt="Tasting Journal · 项目进度 / Project Update / 60% · 苔绿浅藤" width="100%"><br><a href="docs/styles/M/README.md"><strong>M · Tasting Journal</strong></a><br>A lavender note puts work in progress between results and requests. The grid keeps the handwritten title in line.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/A.webp" alt="Ink Atlas · 黄油可颂 / Butter Croissant / 15 min · 莓粉靛蓝" width="100%"><br><a href="docs/styles/A/README.md"><strong>A · Ink Atlas</strong></a><br>The title runs along the spine beside a hand-drawn study. Numbered plates turn a set of samples into an atlas.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/M.webp" alt="Tasting Journal · 黄油可颂 / Butter Croissant / 15 min · 苔绿浅藤" width="100%"><br><a href="docs/styles/M/README.md"><strong>M · Tasting Journal</strong></a><br>A handwritten title, a taped photograph and a tiny sketch share a sheet of graph paper.</td>
 </tr>
 </table>
 
@@ -141,8 +139,8 @@ Each pair shares a personality. Compare the same title, number and color swatch 
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/L.webp" alt="Fashion Spread · 项目进度 / Project Update / 60% · 鸢尾紫" width="100%"><br><a href="docs/styles/L/README.md"><strong>L · Fashion Spread</strong></a><br>The headline straddles a portrait photograph. Fine strokes and wide spacing leave the silhouette clear.</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/N.webp" alt="Exhibition Catalogue · 项目进度 / Project Update / 60% · 墨灰米白" width="100%"><br><a href="docs/styles/N/README.md"><strong>N · Exhibition Catalogue</strong></a><br>A numbered label faces a still life. Keep that placement across a series and the eye knows where to look.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/L.webp" alt="Fashion Spread · 黄油可颂 / Butter Croissant / 15 min · 鸢尾紫" width="100%"><br><a href="docs/styles/L/README.md"><strong>L · Fashion Spread</strong></a><br>The headline straddles a portrait photograph. Fine strokes and wide spacing leave the silhouette clear.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/N.webp" alt="Exhibition Catalogue · 黄油可颂 / Butter Croissant / 15 min · 墨灰米白" width="100%"><br><a href="docs/styles/N/README.md"><strong>N · Exhibition Catalogue</strong></a><br>A numbered label faces a still life. Repeat the arrangement to give every item its own place in a collection.</td>
 </tr>
 </table>
 
@@ -163,8 +161,8 @@ Each pair shares a personality. Compare the same title, number and color swatch 
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/J.webp" alt="Breakfast Magazine · 项目进度 / Project Update / 60% · 朱红墨黑" width="100%"><br><a href="docs/styles/J/README.md"><strong>J · Breakfast Magazine</strong></a><br>A red strip carries the question. Coffee, crumbs and gingham show the product in its everyday setting.</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/G.webp" alt="Bakery Docu­mentary · 项目进度 / Project Update / 60% · 深海陶粉" width="100%"><br><a href="docs/styles/G/README.md"><strong>G · Bakery Docu­mentary</strong></a><br>The golden crust catches the light. Type sits in the shadow on the left, clear of the baker’s hands.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/J.webp" alt="Breakfast Magazine · 黄油可颂 / Butter Croissant / 15 min · 朱红墨黑" width="100%"><br><a href="docs/styles/J/README.md"><strong>J · Breakfast Magazine</strong></a><br>A red strip carries the question. Coffee, crumbs and a hand reaching into the frame bring the viewer to the table.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/G.webp" alt="Bakery Docu­mentary · 黄油可颂 / Butter Croissant / 15 min · 深海陶粉" width="100%"><br><a href="docs/styles/G/README.md"><strong>G · Bakery Docu­mentary</strong></a><br>The golden crust catches the light. Type sits in the shadow on the left, clear of the baker’s hands.</td>
 </tr>
 </table>
 
@@ -185,8 +183,8 @@ Each pair shares a personality. Compare the same title, number and color swatch 
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/X.webp" alt="Type Poster · 项目进度 / Project Update / 60% · 黑莓青柠" width="100%"><br><a href="docs/styles/X/README.md"><strong>X · Type Poster</strong></a><br>A lime block makes 60% visible from the back row. The headline gives the count, three passes out of five.</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/V.webp" alt="Avant-Garde · 项目进度 / Project Update / 60% · 油墨玫粉" width="100%"><br><a href="docs/styles/V/README.md"><strong>V · Avant-Garde</strong></a><br>A rose diagonal separates condensed type from a tight crop. Move close enough to see the texture.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/X.webp" alt="Type Poster · 黄油可颂 / Butter Croissant / 15 min · 黑莓青柠" width="100%"><br><a href="docs/styles/X/README.md"><strong>X · Type Poster</strong></a><br>The heavy headline stretches across the cover. A tilted sheet of lime paper cuts across the photograph.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/V.webp" alt="Avant-Garde · 黄油可颂 / Butter Croissant / 15 min · 油墨玫粉" width="100%"><br><a href="docs/styles/V/README.md"><strong>V · Avant-Garde</strong></a><br>A rose diagonal separates condensed type from a tight crop. The photograph runs to the edge so you can see each layer.</td>
 </tr>
 </table>
 
@@ -217,7 +215,7 @@ Each pair shares a personality. Compare the same title, number and color swatch 
 <details>
 <summary>Show all 96 palettes with their names</summary>
 
-![12 favorites, 48 pairs, 18 tonal gradients and 18 trios](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/palettes.webp)
+![12 favorites, 48 pairs, 18 tonal gradients and 18 trios](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/palettes.webp)
 
 [HEX codes](assets/palettes.json) · [Saved preferences](docs/palettes)
 
@@ -225,18 +223,18 @@ Each pair shares a personality. Compare the same title, number and color swatch 
 
 ### Use your brand colors
 
-Pick a design, open 自由配色 (Custom colors), then click a swatch or type a HEX code. Watch the same weekly update start in indigo, add a pink accent and finish on apricot paper.
+Pick a design, open 自由配色 (Custom colors), then click a swatch or type a HEX code. On this Paper Collage cover, start with indigo, add a pink cutout and finish with apricot paper.
 
 <p><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/palette-still.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/palette-motion.webp" width="100%" alt="The same weekly slide with an indigo gradient, a pink accent, then apricot paper">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/palette-still.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/design/palette-motion.webp" width="100%" alt="The Paper Collage cover with an indigo gradient, a pink accent, then apricot paper">
 </picture></p>
 
 | Download a preset | HEX codes in order |
 |---|---|
-| [Tonal](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/mono.json) | `#3347A4` |
-| [Pair](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/pair.json) | `#3347A4` `#FF83AC` |
-| [Trio](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/trio.json) | `#3347A4` `#FF83AC` `#FFD880` |
+| [Tonal](https://github.com/louiseboo/louise-slides/releases/latest/download/mono.json) | `#3347A4` |
+| [Pair](https://github.com/louiseboo/louise-slides/releases/latest/download/pair.json) | `#3347A4` `#FF83AC` |
+| [Trio](https://github.com/louiseboo/louise-slides/releases/latest/download/trio.json) | `#3347A4` `#FF83AC` `#FFD880` |
 
 Download a file above, then choose **导入偏好** (Import preferences). **比较配色** compares palettes on one layout. **同色对比** shows two related designs in the same colors.
 
@@ -244,9 +242,26 @@ To reuse your own settings, choose **保存偏好** → 下载偏好文件. The 
 
 <a name="chinese-english-and-numbers"></a>
 
+## Inside the deck
+
+Each design has eight sample slides. Here are four pages from the same product brief in the Chinese gallery.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/styles/F/02.jpg" width="100%" alt="F · Method"><br><a href="docs/styles/F/README.md"><strong>F · Method</strong></a>　Each step gets its own illustration</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/styles/G/03.jpg" width="100%" alt="G · Field notes"><br><a href="docs/styles/G/README.md"><strong>G · Field notes</strong></a>　The photograph leads, with notes below</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/styles/D/04.jpg" width="100%" alt="D · Data"><br><a href="docs/styles/D/README.md"><strong>D · Data</strong></a>　Two values sit beside their difference</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@4457854639f48ed1c75cd7b09766d1281820ce7f/docs/styles/K/07.jpg" width="100%" alt="K · Progress"><br><a href="docs/styles/K/README.md"><strong>K · Progress</strong></a>　Two shaded rows show what’s still open</td>
+</tr>
+</table>
+
+[See more progress slides](docs/progress.en.md)
+
 ## Type and layout
 
-**Read a full line.** Open 中英字体 to compare the same text across designs. The height of lowercase letters, the weight of the Chinese characters and the width of the figures all affect how that line reads.
+**Read a full line.** Open 中英字体 to compare the same product name and measurements across designs. Each type pairing has its own size adjustments for mixed body text. Values such as 250 mL or 12.5 g stay with their units at a line break.
 
 **M · Tasting Journal** uses the handwritten Caveat for English headings and Work Sans for body text and numbers. **T · Technical Drawing** uses Roboto Mono to line up measurements. Long Chinese passages and tables generally use Folio Sans.
 
@@ -276,6 +291,7 @@ Install louise-slides
 by louiseboo from
 GitHub. Open its
 preview.html first.
+Show the 16 covers.
 Let me pick a layout
 and colors. Make an
 English HTML deck.
@@ -283,7 +299,7 @@ Keep units with data.
 Flag missing details.
 ```
 
-Try 数据 (Data) or 进度 (Status) in the gallery. Choose **复制给 AI** (Copy for AI) and paste the settings into chat. If you see 确认风格和配色, click it to send your choice directly.
+Pick a cover to preview three palettes, then flip through the other slides. Choose **复制给 AI** (Copy for AI) and paste the settings into chat. If you see 确认风格和配色, click it to send your choice directly.
 
 To browse first, [download the English gallery](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html) (about 47 MB) and open it in a desktop browser. It contains fictional examples with English slides and Chinese controls.
 

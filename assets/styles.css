@@ -791,6 +791,7 @@ button,select,input{font-family:var(--hei)}
 .slide .bloom,.slide .sprig,.slide .branch,.A .spine img,.A .bag img{filter:var(--reink)}
 .slide .bloom{opacity:.16}
 .slide .scrap.tape,.slide .scrap.circle,.slide .torn{filter:var(--paperink)}
+.slide.F .torn{filter:var(--stockink,var(--paperink))}
 .slide .real{filter:none;mix-blend-mode:normal}
 .slide.F .table{background:var(--paper)}
 .slide.F .line:not(:last-child){border-bottom-color:var(--guide)}
@@ -2079,3 +2080,14 @@ body.solo .live{width:min(100vw,177.77777778dvh);margin:auto;min-width:0}
  .readNav button:disabled{opacity:.45}
 }
 @media print{#mobileShow,#mobileReading{display:none!important}}
+
+/* Keep the original cover metrics. Balance English and digits inside mixed body text. */
+.slide[data-style] .flow .unit[data-latin]>.roman,.typeCard .typeBody .ls-latin{font-size:calc(1em * var(--mix-body,1))}
+.slide[data-style] .flow .unit[data-num] .digits,.typeCard .typeBody .num.ls-mixed{font-size:calc(1em * var(--mix-digit,1))}
+.typeCard .typeBody .num{font-family:var(--digits),var(--hei);font-variant-numeric:lining-nums tabular-nums}
+.readingPage :is(p,h2),.slide .flow{line-break:strict}
+.readingPage h2{text-wrap:balance}
+.readingPage p{text-wrap:pretty}
+:is(.typeCard,.readingPage) .num{white-space:nowrap;font-variant-numeric:tabular-nums}
+:is(.typeCard,.readingPage) .ls-left{margin-inline-start:.125em}
+:is(.typeCard,.readingPage) .ls-right{margin-inline-end:.125em}

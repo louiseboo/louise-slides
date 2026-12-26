@@ -15,7 +15,7 @@ Generate the actual HTML with the bundled renderer. Work from the directory cont
 python3 scripts/render.py --open-preview
 ```
 
-2. This opens the installed [preview.html](preview.html). File-copy installs without it use the bundled product sample automatically. Keep all 16 covers and 8 pages. Never author a preview, make sample JSON, preselect a trait, substitute report content, or start a local server for this first step. If browser launch is blocked, attach the same file. In a remote sandbox without Python use the [official download](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html). Never claim a window opened without evidence.
+2. This opens the installed [preview.html](preview.html). File-copy installs without it use the bundled product sample automatically. Start on the 16 standard product covers, one per template. Keep all eight sample pages. Let users open a cover to compare three palettes. Offer an inside page such as data or progress as an optional follow-up. Keep progress out of the opening view unless the user explicitly requests it. Never author a preview, make sample JSON, preselect a trait, substitute report content, or start a local server for this first step. If browser launch is blocked, attach the same file. In a remote sandbox without Python use the [official download](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html). Never claim a window opened without evidence.
 3. Ask for the template letter and palette name or the editor’s 复制给 AI text. The offline file does not send selections automatically. Wait for the reply. Skip the gallery if the user already supplied both choices or explicitly delegates both. Only if automatic selection return is explicitly requested and verified input is ready, use `--choose` instead of opening a second window. It shows the same official sample with a confirmation button. Keep the process alive until confirmation. Timeout is not confirmation.
 4. After the visual choice, read the authorized material. Keep the chosen template and palette across pages. Never infer a personality from a job title or change templates when switching topics. Preserve the user's language, codes, numbers, units, names, dates and source links. Use `--lang en` for English labels. Use `--list` to resolve a name to a template letter.
 
@@ -42,6 +42,8 @@ Replace the source with the user's .md file for direct import. Add `--presentati
 
 The 中英字体 button shows all 16 templates with the same text on white. Choose a tile to preview it. Use the chosen [typography profile](assets/type.json) as shipped, including Chinese heading, English heading, English body and numeric roles. Distinguish actual automatic font selection from translating text. The gallery controls are in Chinese. The report controls follow the output language, with the same design IDs and Chinese palette names.
 
+For mixed copy, keep the shipped per-face size corrections and spacing. Check an actual line of the user's text at presentation size. Keep a measurement such as 250 mL, a signed change or a price range together. Avoid a closing mark at the start of a line or a single character stranded on a line. Shorten or split a crowded title before shrinking type. See [mixed-type checks](references/typography.md).
+
 ## Preserve design
 
 Consult [the style index](references/styles.md) for the chosen template. Each design has a single trait, its own cover and weekly layouts, and a preset chart and diagram. Treat the [geometry snapshots](references/layout) as regression fixtures for the supplied demo. Use the shipped CSS, JS, font subsets and color engine. Never redraw a look from a prompt or change the theme to fit copy. Shorten text, keep units with numbers, and retain the actual meaning. Keep evidence photos uncropped. No decorative overlays on data. Use only authorized image files. Keep natural food color, texture and lighting. Distinguish diagrams from field evidence. File paths must resolve inside the input folder.
@@ -49,5 +51,7 @@ Consult [the style index](references/styles.md) for the chosen template. Each de
 ## Deliver
 
 Open the actual HTML in a browser when possible. Check the cover, densest table, longest mixed-language heading, an action, the final page and every photo. Inspect desktop and phone widths, navigation, chart labels, numeric units, evidence links, print and reopening the selected palette. For a report, confirm full text is available via 阅读 or Read. Filtering must never silently remove records from a saved copy or printout.
+
+After the fonts and layout settle, use `window.louiseSlidesCheck()` when available. Compare `checked` with `total` and inspect flagged pages visually. A phone may show only the active page. Recheck after any content or design change.
 
 Report the real output path, scope of any summary, unresolved checks and validation gaps. Both report exports and editable files can contain notes, links, original images and metadata. A presentation export is **not a redaction tool**. Inspect embedded data before sharing. Never publish a report or upload source photos without authorization.

@@ -15,35 +15,20 @@ const safe = (s) =>
     /[<>&"']/g,
     (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;' })[c],
   );
-const token =
-  /((?:NT\$|US\$|CNY\s?|USD\s?|[¥$￥£€≥≤+-]\s?)?\d+(?:[.,:–\-\/]\d+)*(?:\s?(?:万[元件]|家店|百分[点比]|分钟|公斤|小时|[个周日天家元万件份条年月秒页人倍次单分店张瓶场杯包%‰％℃]|ms\b|px\b|GB\b|kg\b|pp\b|km\b))?)/gi;
-const fmt = (s) =>
-  String(s ?? '')
-    .split(token)
-    .map((part, i) => (i % 2 ? '<span class="num">' + safe(part) + '</span>' : safe(part)))
-    .join('');
+const fmt = (s) => SlideType.format(s, safe);
 const join = (items, sep = ' · ') => items.filter((x) => x !== '' && x !== undefined && x !== null).join(sep);
 const measure = (s) => Array.from(String(s || '')).reduce((n, x) => n + (x.charCodeAt(0) < 128 ? 0.55 : 1), 0);
 function short(s, n = 28) {
   const str = String(s ?? '');
   if (measure(str) <= n) return str;
-  let val = '',
-    width = 0;
-  for (const word of str.split(token)) {
-    if (width + measure(word) <= n) {
-      val += word;
-      width += measure(word);
-      continue;
-    }
-    if (!/^\s*[+\-¥$≥≤]?\s*\d/.test(word))
-      for (const letter of word) {
-        width += measure(letter);
-        if (width > n) break;
-        val += letter;
-      }
-    break;
+  let width = 0, offset = 0;
+  for (const letter of str) {
+    width += measure(letter);
+    if (width > n) break;
+    offset += letter.length;
   }
-  return (val.trim() || tr('详见阅读', 'See reader')) + '…';
+  const end = SlideType.boundary(str, offset);
+  return (str.slice(0, end).trimEnd() || tr('详见阅读', 'See reader')) + '…';
 }
 const qty = (v) => (typeof v === 'number' ? v.toLocaleString('en-US', { maximumFractionDigits: 15 }) : '—');
 const code2 = (n) => String(n).padStart(2, '0');
@@ -923,6 +908,8 @@ function render() {
     weight: t.weight,
     latinw: t.latinWeight,
     tracking: t.tracking + 'em',
+    'mix-body': t.bodyScale,
+    'mix-digit': t.numberScale,
   }))
     root.style.setProperty('--' + key, val);
   const prev = state.sequence[state.page - 1];
@@ -1105,6 +1092,16 @@ function download(readOnly) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
+// Inspect all laid-out sheets on demand, including the ones outside the viewport.
+window.louiseSlidesCheck = () => {
+  const visible = stage.classList.contains('measuring');
+  if (!visible) stage.classList.add('measuring');
+  try {
+    return SlideType.inspect(els('.sheet'));
+  } finally {
+    if (!visible) stage.classList.remove('measuring');
+  }
+};
 function fitAll() {
   // Sizes derive from the current container. No child retains a viewport scale.
   const pages = els('.sheet');
