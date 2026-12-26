@@ -272,14 +272,14 @@ These arrangements apply to two or three parallel decisions in a structured repo
 **First time?** Attach your source in Codex, Claude Code or Antigravity and send this prompt.
 
 ```text
-Install from GitHub
-louiseboo/louise-slides
-Open its preview.html.
-Wait for my layout
-and color choices.
-Turn my notes into an
+Install louise-slides
+by louiseboo from
+GitHub. Open its
+preview.html first.
+Let me pick a layout
+and colors. Make an
 English HTML deck.
-Keep numbers and units.
+Keep units with data.
 Flag missing details.
 ```
 
@@ -296,11 +296,11 @@ To browse first, [download the English gallery](https://github.com/louiseboo/lou
 Use Louise Slides.
 K · Swiss Grid
 Palette 石墨电蓝
-Lead with open issues.
-Show the owner and
-review date for each.
-Keep API names and units.
-End with who can help.
+List blockers first,
+with each owner and
+review date. Preserve
+API names and units.
+End with requests.
 ```
 
 [Sample weekly report](examples/weekly.json)
@@ -314,9 +314,9 @@ End with who can help.
 Use Louise Slides.
 D · Executive Brief
 Palette 山岚墨绿
-Open with the decision.
-Line up costs, dates
-and acceptance criteria.
+Lead with a decision.
+Align costs, dates
+and approval rules.
 Keep quotes separate
 from spending limits.
 ```
@@ -332,12 +332,14 @@ from spending limits.
 Use Louise Slides.
 M · Tasting Journal
 Palette 苔绿浅藤
-One finding per slide.
-Pair a full photo with
-a verbatim quote.
+Show one finding per
+slide. Pair a full
+photo with a quote
+in the speaker’s
+own words.
 Keep colors natural.
-Separate my comments
-from the speaker’s words.
+Keep my comments
+apart from quotes.
 ```
 
 </details>
@@ -346,14 +348,14 @@ from the speaker’s words.
 <summary>Next week · Reuse my brand colors</summary>
 
 ```text
-Use Louise Slides with
-the attached preferences.
-Update last week’s deck
-using the new notes.
-Check the longest title
-and the densest table.
-Keep values and units
-together on one line.
+Use Louise Slides.
+Reuse my saved style
+and colors. Use new
+notes to update last
+week’s deck. Check
+long titles and dense
+tables. Keep numbers
+and units together.
 ```
 
 </details>
