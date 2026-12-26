@@ -7,30 +7,269 @@
 
 <h3 align="center">AI slides in your own style.</h3>
 
-<p align="center">Louise Slides turns notes and reports into offline HTML slides.<br>Mix Chinese and English. Save your layout and colors for the next deck.</p>
+<p align="center">An AI skill for reports, proposals and research notes in HTML.<br>16 layouts and 96 palettes for Chinese, English and mixed text.</p>
 
-<p align="center"><strong><a href="#eight-personalities">Styles</a></strong> · <a href="#custom-colors">Colors</a> · <a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html" title="Download the offline gallery, about 47 MB">Gallery</a> · <a href="#your-first-weekly-deck">Start</a> · <a href="README.md">中文</a></p>
+<p align="center"><strong><a href="#eight-personalities">Styles</a></strong> · <a href="#custom-colors">Color</a> · <a href="#type-and-layout">Type</a> · <a href="#prompts">Try</a> · <a href="https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html" title="Download the English gallery, about 47 MB">Get</a> · <a href="README.md">中&#8288;文</a></p>
 
-## I start with slide 7
+## How does the table look?
 
-I couldn’t choose between two palettes until I saw them on my weekly report. I liked both on the cover and neither on the table.
+I used [Frontend Slides](https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/SKILL.md#L134-L189) for a long time. Three cover previews usually settled the design for a pitch in English.
 
-[Frontend Slides](https://github.com/zarazhangrui/frontend-slides/blob/9906a34d640d2111f724544cbc50f7f130569ae1/SKILL.md#L134-L189) shows three title slides by default. In Louise Slides I go straight to slide 7, [Status](docs/progress.en.md). With five projects on the page, can I spot the two open items, the owners and the next review dates?
+For a weekly update in Chinese, I loved two palettes on the cover. Then I added the status table and ruled out both.
 
-For a proposal, I start with the results. Here’s the same sample taste test in two layouts. Which number catches your eye first?
+One row had to fit 搜索 API, “P95 从 480 ms 降至 320 ms,” an owner and a date. In the meeting, everyone wanted to find the two items still open.
+
+That’s why I built **Louise Slides**. You can [see the same table in 16 layouts](docs/progress.en.md), pick the one you can read at a glance, then apply your own colors.
+
+## Eight personalities
+
+[Analytical](#analytical) · [Playful](#playful) · [Direct](#direct) · [Measured](#measured) · [Curious](#curious) · [Elegant](#elegant) · [Warm](#warm) · [Bold](#bold)
+
+Each pair shares a personality. Compare the same title, number and color swatch below each sample. Click the image to zoom or the name for all eight slides.
+
+### Analytical
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/F/04.jpg" width="100%" alt="A hand-drawn circle around the 14-point gain in crispness, next to the original scores"><br><a href="docs/styles/F/README.md"><strong>F · Paper Collage</strong></a><br>Crispness ratings rose 14 points.</td>
-<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/styles/K/04.jpg" width="100%" alt="Three pairs of bars show gains of 14, 1 and 5 percentage points for crispness, butter aroma and overall liking"><br><a href="docs/styles/K/README.md"><strong>K · Swiss Grid</strong></a><br>Butter aroma rose just one point.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/K.webp" alt="Swiss Grid · 项目进度 / Project Update / 60% · 石墨电蓝" width="100%"><br><a href="docs/styles/K/README.md"><strong>K · Swiss Grid</strong></a><br>Two blue rows flag the open issues. Read across for the owner and review date.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/T.webp" alt="Technical Drawing · 项目进度 / Project Update / 60% · 海盐蓝" width="100%"><br><a href="docs/styles/T/README.md"><strong>T · Technical Drawing</strong></a><br>A fine scale frames the cross section. Numbered steps sit outside it so the detail stays visible.</td>
 </tr>
 </table>
 
-Like the hand-drawn circle but prefer apricot paper? [Watch the colors change](#custom-colors). All 16 designs work with any of the 96 palettes or your own brand colors.
+<details>
+<summary>K and T · Type and colors</summary>
 
-## <a name="try-it"></a>Your first weekly deck
+| Role | Type and palette |
+|---|---|
+| Chinese title | **K** Folio Sans<br>**T** Chill DIN Gothic |
+| English title | **K** Inter<br>**T** IBM Plex Sans |
+| English body | **K** Inter<br>**T** IBM Plex Sans |
+| Numbers | **K** Inter<br>**T** Roboto Mono |
+| Palette | **K** 石墨电蓝<br>**T** 海盐蓝 |
 
-**1. Install the skill and share your notes.** Attach a weekly update or Markdown file in Codex, Claude Code or Antigravity and send this prompt.
+</details>
+
+### Playful
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/F.webp" alt="Paper Collage · 项目进度 / Project Update / 60% · 松墨樱粉" width="100%"><br><a href="docs/styles/F/README.md"><strong>F · Paper Collage</strong></a><br>A torn white edge lifts the subject off the pink paper. A dark green strip carries the opening question.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/H.webp" alt="Comic Panels · 项目进度 / Project Update / 60% · 墨黑朱红暖黄" width="100%"><br><a href="docs/styles/H/README.md"><strong>H · Comic Panels</strong></a><br>Three panels give the result, the two open issues and the request for help. Yellow marks where to start.</td>
+</tr>
+</table>
+
+<details>
+<summary>F and H · Type and colors</summary>
+
+| Role | Type and palette |
+|---|---|
+| Chinese title | **F** ZCOOL QingKe HuangYou<br>**H** ZCOOL KuaiLe |
+| English title | **F** Bricolage Grotesque<br>**H** Nunito |
+| English body | **F** Nunito<br>**H** Nunito |
+| Numbers | **F** Nunito<br>**H** Nunito |
+| Palette | **F** 松墨樱粉<br>**H** 墨黑朱红暖黄 |
+
+</details>
+
+### Direct
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/D.webp" alt="Executive Brief · 项目进度 / Project Update / 60% · 山岚墨绿" width="100%"><br><a href="docs/styles/D/README.md"><strong>D · Executive Brief</strong></a><br>Three dates set the pace. Each column pairs one action with the person responsible.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/B.webp" alt="Business Bulletin · 项目进度 / Project Update / 60% · 勃艮第红" width="100%"><br><a href="docs/styles/B/README.md"><strong>B · Business Bulletin</strong></a><br>The headline gives the result. Burgundy bars put last week, this week and the target on one scale.</td>
+</tr>
+</table>
+
+<details>
+<summary>D and B · Type and colors</summary>
+
+| Role | Type and palette |
+|---|---|
+| Chinese title | **D** Chill G Sans<br>**B** Chill Duan Hei Song |
+| English title | **D** Manrope<br>**B** Newsreader |
+| English body | **D** Manrope<br>**B** Work Sans |
+| Numbers | **D** Inter<br>**B** Roboto Mono |
+| Palette | **D** 山岚墨绿<br>**B** 勃艮第红 |
+
+</details>
+
+### Measured
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/C.webp" alt="Financial Yearbook · 项目进度 / Project Update / 60% · 松绿薄荷" width="100%"><br><a href="docs/styles/C/README.md"><strong>C · Financial Yearbook</strong></a><br>Lead with 60%, then read across. Three bars share a baseline so the target and the shortfall stay in view.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/R.webp" alt="Classic Bulletin · 项目进度 / Project Update / 60% · 樱桃苔青" width="100%"><br><a href="docs/styles/R/README.md"><strong>R · Classic Bulletin</strong></a><br>Dates run down the left. A separate margin keeps the decision and the stop condition in sight.</td>
+</tr>
+</table>
+
+<details>
+<summary>C and R · Type and colors</summary>
+
+| Role | Type and palette |
+|---|---|
+| Chinese title | **C** Folio Serif<br>**R** Chill Huo Fang Song |
+| English title | **C** Libre Baskerville<br>**R** Lora |
+| English body | **C** Libre Baskerville<br>**R** Lora |
+| Numbers | **C** Inter<br>**R** Manrope |
+| Palette | **C** 松绿薄荷<br>**R** 樱桃苔青 |
+
+</details>
+
+### Curious
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/A.webp" alt="Ink Atlas · 项目进度 / Project Update / 60% · 莓粉靛蓝" width="100%"><br><a href="docs/styles/A/README.md"><strong>A · Ink Atlas</strong></a><br>Vertical lettering hugs the spine. Small plate numbers keep a series of watercolor studies in order.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/M.webp" alt="Tasting Journal · 项目进度 / Project Update / 60% · 苔绿浅藤" width="100%"><br><a href="docs/styles/M/README.md"><strong>M · Tasting Journal</strong></a><br>A lavender note puts work in progress between results and requests. The grid keeps the handwritten title in line.</td>
+</tr>
+</table>
+
+<details>
+<summary>A and M · Type and colors</summary>
+
+| Role | Type and palette |
+|---|---|
+| Chinese title | **A** Ma Shan Zheng<br>**M** Folio Note |
+| English title | **A** Alegreya<br>**M** Caveat |
+| English body | **A** Newsreader<br>**M** Work Sans |
+| Numbers | **A** IBM Plex Sans<br>**M** Work Sans |
+| Palette | **A** 莓粉靛蓝<br>**M** 苔绿浅藤 |
+
+</details>
+
+### Elegant
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/L.webp" alt="Fashion Spread · 项目进度 / Project Update / 60% · 鸢尾紫" width="100%"><br><a href="docs/styles/L/README.md"><strong>L · Fashion Spread</strong></a><br>The headline straddles a portrait photograph. Fine strokes and wide spacing leave the silhouette clear.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/N.webp" alt="Exhibition Catalogue · 项目进度 / Project Update / 60% · 墨灰米白" width="100%"><br><a href="docs/styles/N/README.md"><strong>N · Exhibition Catalogue</strong></a><br>A numbered label faces a still life. Keep that placement across a series and the eye knows where to look.</td>
+</tr>
+</table>
+
+<details>
+<summary>L and N · Type and colors</summary>
+
+| Role | Type and palette |
+|---|---|
+| Chinese title | **L** ZCOOL XiaoWei<br>**N** Chill Jinshu Song |
+| English title | **L** Bodoni Moda<br>**N** Cormorant Garamond |
+| English body | **L** Bodoni Moda<br>**N** Lora |
+| Numbers | **L** Manrope<br>**N** Roboto Mono |
+| Palette | **L** 鸢尾紫<br>**N** 墨灰米白 |
+
+</details>
+
+### Warm
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/J.webp" alt="Breakfast Magazine · 项目进度 / Project Update / 60% · 朱红墨黑" width="100%"><br><a href="docs/styles/J/README.md"><strong>J · Breakfast Magazine</strong></a><br>A red strip carries the question. Coffee, crumbs and gingham show the product in its everyday setting.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/G.webp" alt="Bakery Docu­mentary · 项目进度 / Project Update / 60% · 深海陶粉" width="100%"><br><a href="docs/styles/G/README.md"><strong>G · Bakery Docu­mentary</strong></a><br>The golden crust catches the light. Type sits in the shadow on the left, clear of the baker’s hands.</td>
+</tr>
+</table>
+
+<details>
+<summary>J and G · Type and colors</summary>
+
+| Role | Type and palette |
+|---|---|
+| Chinese title | **J** Chill Round M<br>**G** LXGW ZhenKai |
+| English title | **J** Archivo<br>**G** Fraunces |
+| English body | **J** DM Sans<br>**G** Newsreader |
+| Numbers | **J** Archivo<br>**G** Work Sans |
+| Palette | **J** 朱红墨黑<br>**G** 深海陶粉 |
+
+</details>
+
+### Bold
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/X.webp" alt="Type Poster · 项目进度 / Project Update / 60% · 黑莓青柠" width="100%"><br><a href="docs/styles/X/README.md"><strong>X · Type Poster</strong></a><br>A lime block makes 60% visible from the back row. The headline gives the count, three passes out of five.</td>
+<td width="50%" valign="top"><img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/V.webp" alt="Avant-Garde · 项目进度 / Project Update / 60% · 油墨玫粉" width="100%"><br><a href="docs/styles/V/README.md"><strong>V · Avant-Garde</strong></a><br>A rose diagonal separates condensed type from a tight crop. Move close enough to see the texture.</td>
+</tr>
+</table>
+
+<details>
+<summary>X and V · Type and colors</summary>
+
+| Role | Type and palette |
+|---|---|
+| Chinese title | **X** Chill K Sans<br>**V** Smiley Sans |
+| English title | **X** Oswald<br>**V** Space Grotesk |
+| English body | **X** Archivo<br>**V** Space Grotesk |
+| Numbers | **X** Archivo<br>**V** Space Grotesk |
+| Palette | **X** 黑莓青柠<br>**V** 油墨玫粉 |
+
+</details>
+
+## Custom colors
+
+**Paper Collage works in more than pink.** Pair any of the 16 designs with any palette. Text, charts, paper and decorative details change together. Original photos keep their colors.
+
+| Palette | When to use it |
+|---|---|
+| **12 favorites** | Try 松绿薄荷 or 莓粉靛蓝 to get a feel for the contrast you like. |
+| **48 pairs** | Only two rows need attention. 石墨电蓝 sets the text in charcoal and marks those rows in blue. |
+| **18 tonal gradients** | Have one brand color? Use its lighter and darker tones for type, charts and paper. |
+| **18 trios** | Choose a primary, an accent and a background. Change the third color to try a different paper tone. |
+
+<details>
+<summary>Show all 96 palettes with their names</summary>
+
+![12 favorites, 48 pairs, 18 tonal gradients and 18 trios](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/palettes.webp)
+
+[HEX codes](assets/palettes.json) · [Saved preferences](docs/palettes)
+
+</details>
+
+### Use your brand colors
+
+Pick a design, open 自由配色 (Custom colors), then click a swatch or type a HEX code. Watch the same weekly update start in indigo, add a pink accent and finish on apricot paper.
+
+<p><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/palette-still.webp">
+  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@7cf229f9f0b01ec1d824d12a054c50ebe5e94c73/docs/design/palette-motion.webp" width="100%" alt="The same weekly slide with an indigo gradient, a pink accent, then apricot paper">
+</picture></p>
+
+| Download a preset | HEX codes in order |
+|---|---|
+| [Tonal](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/mono.json) | `#3347A4` |
+| [Pair](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/pair.json) | `#3347A4` `#FF83AC` |
+| [Trio](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/trio.json) | `#3347A4` `#FF83AC` `#FFD880` |
+
+Download a file above, then choose **导入偏好** (Import preferences). **比较配色** compares palettes on one layout. **同色对比** shows two related designs in the same colors.
+
+To reuse your own settings, choose **保存偏好** → 下载偏好文件. The file stores design choices only.
+
+<a name="chinese-english-and-numbers"></a>
+
+## Type and layout
+
+**Read a full line.** Open 中英字体 to compare the same text across designs. The height of lowercase letters, the weight of the Chinese characters and the width of the figures all affect how that line reads.
+
+**M · Tasting Journal** uses the handwritten Caveat for English headings and Work Sans for body text and numbers. **T · Technical Drawing** uses Roboto Mono to line up measurements. Long Chinese passages and tables generally use Folio Sans.
+
+**Try the decision slide** in the [pickup proposal](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html). Switch styles to see three ways to arrange the same recommendations.
+
+| Reading order | Designs |
+|---|---|
+| [Check criteria row by row](docs/report-D.jpg) | D, B, K, T, C, R and N align the criteria in one column. |
+| [Start with counts and groups](docs/report-M.jpg) | A, M, L and G put groups on the left and actions on the right. |
+| [Discuss one option at a time](docs/report-F.jpg) | J, F, H, X and V give each option its own column with its action and criterion. |
+
+These arrangements apply to two or three parallel decisions in a structured report. Longer lists use a table. HTML files embed 35 font subsets. Missing characters fall back to fonts on the device.
+
+[Type specimens](docs/typography.png) · [Weights and spacing](references/styles.md) · [Chinese gallery](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html)
+
+<a name="try-it"></a>
+<a name="your-first-weekly-deck"></a>
+<a name="bring-your-own-material"></a>
+<a name="one-proposal-three-ways-to-read-it"></a>
+
+## Prompts
+
+**First time?** Attach your source in Codex, Claude Code or Antigravity and send this prompt.
 
 ```text
 Install from GitHub
@@ -38,17 +277,86 @@ louiseboo/louise-slides
 Open its preview.html.
 Wait for my layout
 and color choices.
-Make an English HTML
-deck from my notes.
-Start with open issues,
-owners and review dates.
+Turn my notes into an
+English HTML deck.
+Keep numbers and units.
+Flag missing details.
 ```
 
-**2. Choose a layout and palette.** The bundled gallery uses Chinese sample data. Click 进度 (Status), choose a design, then pick a palette. For English samples, [download the English gallery](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html) (about 47 MB) and open it in a desktop browser. Its slides are in English and the controls are in Chinese.
+Try 数据 (Data) or 进度 (Status) in the gallery. Choose **复制给 AI** (Copy for AI) and paste the settings into chat. If you see 确认风格和配色, click it to send your choice directly.
 
-**3. Send your choice back.** Click **复制给 AI** (Copy for AI) and paste the settings into the chat. If you used the Chinese gallery, ask for the final slides in English. Open the finished HTML file in a browser and use the arrow keys to present.
+To browse first, [download the English gallery](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-en.html) (about 47 MB) and open it in a desktop browser. It contains fictional examples with English slides and Chinese controls.
 
-**Next week**, send fresh notes with “Use Louise Slides, K · Swiss Grid, palette 石墨电蓝.” For custom colors, download your settings with 保存偏好 and load them next time with 导入偏好.
+**Already have a favorite?** Give the assistant a letter, a palette name and the point of the meeting.
+
+<details>
+<summary>Weekly report · Start with blockers</summary>
+
+```text
+Use Louise Slides.
+K · Swiss Grid
+Palette 石墨电蓝
+Lead with open issues.
+Show the owner and
+review date for each.
+Keep API names and units.
+End with who can help.
+```
+
+[Sample weekly report](examples/weekly.json)
+
+</details>
+
+<details>
+<summary>Proposal · Ask for a decision</summary>
+
+```text
+Use Louise Slides.
+D · Executive Brief
+Palette 山岚墨绿
+Open with the decision.
+Line up costs, dates
+and acceptance criteria.
+Keep quotes separate
+from spending limits.
+```
+
+[Sample proposal](examples/report.md)
+
+</details>
+
+<details>
+<summary>Field notes · Put the photo next to the quote</summary>
+
+```text
+Use Louise Slides.
+M · Tasting Journal
+Palette 苔绿浅藤
+One finding per slide.
+Pair a full photo with
+a verbatim quote.
+Keep colors natural.
+Separate my comments
+from the speaker’s words.
+```
+
+</details>
+
+<details>
+<summary>Next week · Reuse my brand colors</summary>
+
+```text
+Use Louise Slides with
+the attached preferences.
+Update last week’s deck
+using the new notes.
+Check the longest title
+and the densest table.
+Keep values and units
+together on one line.
+```
+
+</details>
 
 <details>
 <summary>Install from a terminal or reopen the gallery</summary>
@@ -60,13 +368,11 @@ git clone https://github.com/louiseboo/louise-slides.git
 cd louise-slides
 ```
 
-| Tool | Command |
-|---|---|
-| Codex | `python3 install.py --agent codex` |
-| Claude Code | `python3 install.py --agent claude` |
-| Antigravity | `python3 install.py --agent antigravity` |
-| Shared skills | `python3 install.py --agent agents` |
-| Custom location | `python3 install.py --dir /path/to/skills` |
+- **Codex**  `python3 install.py --agent codex`
+- **Claude Code**  `python3 install.py --agent claude`
+- **Antigravity**  `python3 install.py --agent antigravity`
+- **Shared skills**  `python3 install.py --agent agents`
+- **Custom location**  `python3 install.py --dir /path/to/skills`
 
 The installer tries to open the gallery. Add `--no-open` to print the path instead. Antigravity uses `~/.gemini/config/skills` by default. The installer stops if the folder already exists. Move your previous copy outside the skills directory before upgrading.
 
@@ -74,98 +380,18 @@ Reload skills or start a new session. If the gallery didn't open, run `python3 s
 
 </details>
 
-<a name="bring-your-own-material"></a>
-<a name="one-proposal-three-ways-to-read-it"></a>
+## From the terminal
 
-## Proposals, budgets and field notes
-
-To try three layouts with one color palette, download the [10-slide pickup proposal](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides-report.html) (in Chinese) and open it in a browser. On slide 2, choose 松墨樱粉 and check 固定配色 (Lock palette). Switch from D to M to F.
-
-[D · Executive Brief](docs/report-D.jpg) lines up the acceptance criteria. [M · Tasting Journal](docs/report-M.jpg) groups the same ideas into two changes to test and one service to keep. [F · Paper Collage](docs/report-F.jpg) gives each idea a slip of paper.
-
-| Source | An example request |
-|---|---|
-| [Email test](examples/campaign.en.md) | B had 160 more [opens](docs/campaign-en.png) and one more [signup](docs/signups-en.png). Give each its own chart. Include the number of delivered emails per group on both. |
-| [Budget](docs/budget.png) | Show the design and development quotes as ranges. The equipment figure is a ceiling. Keep the ≤ sign on the 6,000 CNY cap. |
-| [Engineering notes](examples/weekly.json) | Put the Android crash and iOS double counting on separate lines. Keep the owner and the next test date with each issue. |
-| [Field test](examples/english.json) | Keep the full photo in color. Show both sets of scores and the sample size. |
-
-The examples use fictional data. The original proposal is available as [ten slides of structured input](examples/report.json) or [a shorter Markdown outline](examples/report.md).
-
-## Custom colors
-
-Keep the layout and try your team’s colors. A change of palette updates the type, charts, paper and accents together. Field photos keep their original colors.
-
-Start with one of the [96 palettes](docs/palette.png) or make your own. Pick **F**, choose a suggested palette, then click **自由配色** on the left. Click a swatch or paste a HEX code.
-
-<p><a href="docs/custom-colors.gif"><picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/palette-still.webp">
-  <img src="https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/palette-demo.webp" width="100%" alt="Custom colors in Paper Collage with indigo type, a pink circle and apricot paper">
-</picture></a></p>
-
-Watch the **+14** on the data slide. When you add the third color, the paper turns apricot and the circle stays pink.
-
-| Download | HEX codes in order |
-|---|---|
-| [Gradient](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/mono.json) | `#3347A4` |
-| [Pair](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/pair.json) | `#3347A4` `#FF83AC` |
-| [Trio](https://github.com/louiseboo/louise-slides/releases/download/v1.2.1/trio.json) | `#3347A4` `#FF83AC` `#FFD880` |
-
-Download one of the files above and use 导入偏好 (Import preferences) in the gallery. Save your own with 保存偏好 → 下载偏好文件. The JSON stores design settings only.
-
-<details>
-<summary>Browse all 96 palettes and compare colors</summary>
-
-全部配色 opens 12 favorites, 48 contrasting pairs, 18 gradients and 18 trios. Start with one you like, then drag the hue slider. Click 取互补色 to suggest a complementary accent or 交换 to swap the first two colors.
-
-比较配色 compares palettes on one layout. 同色对比 keeps your colors and shows the two designs in the same pair.
-
-[Three side by side](docs/choose.png) · [Watch a full slide change](docs/demo.gif) · [HEX values](assets/palettes.json) · [Preference files](docs/palettes)
-
-</details>
-
-## Eight personalities
-
-Two designs share each personality. Click a name for its English cover, eight Chinese sample slides and type settings. Click the image to enlarge it.
-
-![One butter croissant on 16 different covers](https://cdn.jsdelivr.net/gh/louiseboo/louise-slides@db7f62ab12c45d03227e4050fb00848b7b1d51b4/docs/overview.webp)
-
-<a name="direct"></a>**Direct**　[D · Executive Brief](docs/styles/D/README.md) puts a proposal for a two-week trial above the sites, metrics and success criteria. [B · Business Bulletin](docs/styles/B/README.md) fits three results under the masthead on the cover.
-
-<a name="analytical"></a>**Analytical**　[K · Swiss Grid](docs/styles/K/README.md) starts the bars at zero so you can compare heights. [T · Technical Drawing](docs/styles/T/README.md) connects before and after readings. The dots for 74% and 75% almost touch.
-
-<a name="measured"></a>**Measured**　[C · Financial Yearbook](docs/styles/C/README.md) shades alternate rows so you can follow an item across to its owner and due date. [R · Classic Bulletin](docs/styles/R/README.md) numbers each proposal so everyone can turn to item two.
-
-<a name="curious"></a>**Curious**　[A · Ink Atlas](docs/styles/A/README.md) pairs a vertical title along the spine with numbered drawings of samples and tools. [M · Tasting Journal](docs/styles/M/README.md) leaves a paper note for the next question beside each observation.
-
-<a name="elegant"></a>**Elegant**　[L · Fashion Spread](docs/styles/L/README.md) splits the headline around a portrait photograph. [N · Exhibition Catalogue](docs/styles/N/README.md) gives each sample a label that follows it to the results page.
-
-<a name="warm"></a>**Warm**　[J · Breakfast Magazine](docs/styles/J/README.md) keeps the table, the coffee and the hand reaching into the picture. [G · Bakery Documentary](docs/styles/G/README.md) lights the layers of pastry and sets captions below the full photograph.
-
-<a name="playful"></a>**Playful**　[F · Paper Collage](docs/styles/F/README.md) circles one finding in ink and keeps the original scores beside it. [H · Comic Panels](docs/styles/H/README.md) saves the last frame for the help you need from a teammate.
-
-<a name="bold"></a>**Bold**　[X · Type Poster](docs/styles/X/README.md) makes 60% visible from the back row, with three out of five in the supporting text. [V · Avant-Garde](docs/styles/V/README.md) carries a diagonal crop from a close-up on the cover into the dividers on the next slide.
-
-## Chinese, English and numbers
-
-[P95 从 480 ms 降至 320 ms](docs/weekly.png) puts Chinese, an abbreviation, two numbers and a unit on one line. Click 中英字体 in the gallery to compare how all 16 designs set a bilingual label and the percentages 62% → 76%.
-
-Each design specifies Chinese and English headings, body text and numerals. The HTML embeds 35 font subsets. Rare characters use fonts on the presenting device.
-
-[Type specimens](docs/typography.png) · [Fonts, weights and sizes](references/styles.md) · [Chinese gallery](https://github.com/louiseboo/louise-slides/releases/latest/download/louise-slides.html)
-
-## Use the renderer directly
-
-From the repository root, build the four-slide [email test](examples/campaign.en.md) using the three colors from the demo.
+Run this in the repository to turn the [sample proposal](examples/report.md) into slides with the three colors from the demo.
 
 ```sh
-python3 scripts/render.py examples/campaign.en.md --lang en --style F \
+python3 scripts/render.py examples/report.md --style F \
   --palette '#3347A4 / #FF83AC / #FFD880' \
-  -o campaign.html
+  -o proposal.html
 ```
 
 <details>
-<summary>Preview layouts, check pagination and export a presentation</summary>
+<summary>Open the gallery, check page breaks or render a deck</summary>
 
 ```sh
 python3 scripts/render.py --open-preview
@@ -174,7 +400,6 @@ python3 scripts/render.py examples/report.md --style M --plan
 python3 scripts/render.py examples/report.md --style M --palette 苔绿浅藤 -o review.html
 python3 scripts/render.py examples/report.json --style F --palette 松墨樱粉 --presentation -o show.html
 python3 scripts/render.py examples/weekly.json --choose -o weekly.html
-python3 scripts/render.py examples/product.json --style F --palette 深海金橘 -o product.html
 python3 scripts/render.py examples/english.json --style T --palette 海盐蓝 -o english.html
 ```
 
